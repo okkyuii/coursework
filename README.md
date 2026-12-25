@@ -1,4 +1,10 @@
+<div align="center">
+
+<img src="branding/header.svg" width="780" alt="UiTM SOW Hub.">
+
 # UiTM SOW Hub
+
+</div>
 
 A personal academic dashboard for organizing schemes of work and keeping track of coursework.
 
@@ -18,3 +24,4 @@ Hosted on GitHub Pages. Open the live link above or serve the HTML locally for d
 ## Note
 
 This is an independent personal planning tool, not an official UiTM system. Always confirm deadlines and assessment details with the relevant lecturers or official university sources.
+
