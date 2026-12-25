@@ -1,14 +1,8 @@
-<div align="center">
-
-<img src="branding/header.svg" width="780" alt="UiTM SOW Hub.">
-
 # UiTM SOW Hub
-
-</div>
 
 A personal academic dashboard for organizing schemes of work and keeping track of coursework.
 
-[![Open SOW Hub](https://img.shields.io/badge/live-SOW_Hub-6046aa?style=for-the-badge)](https://okkyuii.github.io/uitm-sow-hub/)
+[Open SOW Hub ↗](https://okkyuii.github.io/uitm-sow-hub/)
 
 ## About
 
