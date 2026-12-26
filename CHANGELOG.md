@@ -2,13 +2,21 @@
 
 These are preview revisions on the redesign branch, not production releases. The original site remains unchanged. Google sign-in is disabled in previews until the dedicated Firebase provider is configured.
 
+## Revision 4 — 26 December 2026
+
+- Smoothed the glass dock's collapse/expand timing and navigation, sheet and toast transitions while preserving reduced-motion behavior.
+- Refined the empty next-assessment calendar/check mark and the Apple Music-inspired palette.
+- Appearance now follows the device's system light/dark mode and reacts to changes automatically, rather than retaining a manual preference.
+- All existing planner functions and the private-account adapter remain intact. Google sign-in is still disabled in preview until provider setup is verified.
+- [Latest preview](https://sow-hub-redesign.sow-hub-app.pages.dev/)
+
 ## Revision 3 — 26 December 2026
 
 - Rebuilt the visual composition around iOS 26 Apple Music: black-first content surface, system typography, blue active controls, Library-style rows, course-art shelves and dedicated Search categories.
 - Added an adaptive floating glass dock with next-assessment accessory, a collapsed active-tab/assessment/search arrangement, and smooth expansion on upward scroll, selection or focus.
 - Kept independent guest workspaces, optional sanitized semester template, private-account adapter and reduced-motion accessibility.
 - Improved search for courses without assessments, very small screen header behavior and dock behavior on viewport-height changes.
-- [Latest preview](https://sow-hub-redesign.sow-hub-app.pages.dev/)
+- [Archived preview](https://e2c13dbb.sow-hub-app.pages.dev/) · [Source](https://github.com/okkyuii/uitm-sow-hub/commit/158723522664dd37a18b35df8feb9ff52c0d7fab)
 
 ## Revision 2 — 26 December 2026
 
