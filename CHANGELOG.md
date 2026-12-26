@@ -2,6 +2,13 @@
 
 Version labels below describe actual development milestones retrospectively; they are not invented historical GitHub releases. The first public release candidate retains the original project history.
 
+## v1.0.0-rc.3 · Revision 7 — 26 December 2026
+
+- Aligned featured card heights and reserved space for the artwork so headlines, dates and buttons remain readable.
+- Softened the empty-state accessory icon and reduced the unnecessary contrast of its tile in light and dark appearance.
+- Wrapped long countdown labels and shortened only the home-card note preview; full assessment details remain available.
+- No changes to account records, import format, Firebase configuration, or assessment dates.
+
 ## v1.0.0-rc.2 · Revision 6 — 26 December 2026
 
 - Added a month-first calendar with a complete agenda, month navigation and a preserved weekly view. Confirmed and provisional dates are distinguished so no assessment is mistaken for a confirmed deadline.

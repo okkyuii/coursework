@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://coursework-app.pages.dev/"><strong>Open Coursework ↗</strong></a> &nbsp;·&nbsp; <a href="https://github.com/okkyuii/coursework/releases">Releases</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a></p>
 
-<p align="center"><a href="https://github.com/okkyuii/coursework/releases/tag/v1.0.0-rc.2"><img src="https://img.shields.io/badge/version-1.0.0%20RC.2-e83b59?style=flat" alt="Version 1.0.0 RC.2"></a> <img src="https://img.shields.io/badge/revision-06-98989f?style=flat" alt="Revision 6"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-616161?style=flat" alt="MIT code license"></a></p>
+<p align="center"><a href="https://github.com/okkyuii/coursework/releases/tag/v1.0.0-rc.3"><img src="https://img.shields.io/badge/version-1.0.0%20RC.3-e83b59?style=flat" alt="Version 1.0.0 RC.3"></a> <img src="https://img.shields.io/badge/revision-07-98989f?style=flat" alt="Revision 7"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-616161?style=flat" alt="MIT code license"></a></p>
 
 ---
 
@@ -50,7 +50,7 @@ The repository preserves its original development history. See [the changelog](C
 
 ---
 
-<p align="center"><sub>Coursework · v1.0.0 RC.2 · Revision 06</sub></p>
+<p align="center"><sub>Coursework · v1.0.0 RC.3 · Revision 07</sub></p>
 <p align="center"><sub>Independent student project. Not affiliated with Apple or UiTM.<br>Confirm assessment dates with official academic sources.</sub></p>
 
 Original code is licensed under the [MIT License](LICENSE). Third-party assets, course materials, personal data and branding are excluded.
