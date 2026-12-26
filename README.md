@@ -2,12 +2,14 @@
 
 A personal academic planner for organizing semesters, course outlines, assessments and completion progress. Independent student project, not an official UiTM system.
 
-The redesigned experience adapts to desktop, tablet and mobile, with restrained Liquid Glass navigation and accessible controls. Start with a blank workspace or the optional sanitized sample, and always confirm official dates with lecturers.
+The redesigned experience adapts to desktop, tablet and mobile, with iOS 26/27 Music-inspired content shelves, dark system typography, accessible controls, and a floating Liquid Glass dock that minimizes on scroll. Start with a blank workspace or the optional sanitized sample, and always confirm official dates with lecturers.
 
 - Create and edit semesters, courses and assessments.
 - Filter by course/date/category; keep track of completed work.
 - Export/import a backup; guest changes remain on the device.
 - Google account sync is private per account once a dedicated Firebase project is configured.
+
+[Open the latest redesign preview](https://sow-hub-redesign.sow-hub-app.pages.dev/) · [Revision history](CHANGELOG.md)
 
 **Preview only:** Google sign-in will remain disabled while configuration is missing. See [authentication setup](AUTH-SETUP.md) for rules, setup and testing. This branch does not replace the existing GitHub Pages site.
 
