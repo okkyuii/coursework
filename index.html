@@ -268,6 +268,264 @@
     .workspace-status .btn{max-width:100%;white-space:normal;text-align:right}
     @media(pointer:coarse){.btn,.btn-icon,.filter-pill,.icon-mini-btn,.clear-filter{min-height:44px}.btn-icon{min-width:44px}.check-btn{margin:8px 0}.check-btn::after{inset:-10px}.icon-mini-btn{min-width:44px}.dock-actions .btn{min-height:44px}.dock-actions .btn-icon{min-width:44px}}
     @media(prefers-reduced-transparency:reduce){.top-dock,.segmented-nav,.modal-card,.toast{background:var(--glass-bg-elevated);backdrop-filter:none;-webkit-backdrop-filter:none}.ambient-bg{display:none}}
+
+/* Native planner shell — macOS/iOS visual hierarchy. Glass belongs to navigation, not content. */
+:root {
+  --font-sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --bg-base:#f5f5f7;
+  --main-surface:#fff;--sidebar-surface:#f2f2f5;--group-surface:#f6f6f8;
+  --text-primary:#1d1d1f;--text-secondary:#57575d;--text-muted:#76767c;
+  --glass-bg:rgba(250,250,252,.78);--glass-bg-elevated:rgba(255,255,255,.98);
+  --glass-bg-subtle:rgba(110,110,117,.075);--glass-bg-hover:rgba(110,110,117,.12);
+  --glass-border:rgba(0,0,0,.10);--glass-border-strong:rgba(0,0,0,.17);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.9);--glass-shadow:0 1px 2px rgba(0,0,0,.025);
+  --input-bg:#fff;--modal-backdrop:rgba(20,20,23,.30);
+  --pill-indicator-bg:#e0edfc;
+  --accent:#0071e3;--accent-secondary:#21803d;--accent-soft:#e2effd;
+  --radius-xl:16px;--radius-lg:12px;--radius-md:10px;--radius-sm:8px;
+  --spring:cubic-bezier(.25,.75,.25,1);--spring-bouncy:cubic-bezier(.16,.84,.29,1.08);
+}
+[data-theme="dark"] {
+  --bg-base:#1c1c1e;
+  --main-surface:#242426;--sidebar-surface:#202023;--group-surface:#2c2c2e;
+  --text-primary:#f5f5f7;--text-secondary:#bdbdc2;--text-muted:#a1a1a8;
+  --glass-bg:rgba(36,36,38,.82);--glass-bg-elevated:rgba(44,44,46,.98);
+  --glass-bg-subtle:rgba(235,235,245,.09);--glass-bg-hover:rgba(235,235,245,.15);
+  --glass-border:rgba(255,255,255,.11);--glass-border-strong:rgba(255,255,255,.18);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,.08);--glass-shadow:0 1px 2px rgba(0,0,0,.08);
+  --input-bg:#232325;--modal-backdrop:rgba(0,0,0,.50);
+  --pill-indicator-bg:#293e58;
+  --accent:#69acff;--accent-secondary:#73cb8b;--accent-soft:rgba(70,150,255,.17);
+}
+html{scroll-padding-top:95px}
+body{font-family:var(--font-sans);font-weight:400;font-size:14px;line-height:1.45;letter-spacing:0;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{line-height:1.22;letter-spacing:-.022em;font-weight:600}
+button,input,select,textarea{font-family:var(--font-sans);letter-spacing:0}
+.ambient-bg{display:none}
+.container{max-width:1360px;padding:16px 28px 34px}
+.glass{border-radius:12px;box-shadow:none}
+.top-dock{top:max(8px,env(safe-area-inset-top));border-radius:15px;border-color:var(--glass-border);padding:10px 13px;min-height:56px;gap:12px;background:var(--glass-bg);box-shadow:0 7px 26px rgba(0,0,0,.06),var(--glass-highlight);-webkit-backdrop-filter:blur(26px) saturate(175%);backdrop-filter:blur(26px) saturate(175%)}
+.brand{gap:9px}
+.brand-icon{width:32px;height:32px;border-radius:9px;color:var(--accent);background:var(--accent-soft);box-shadow:none}
+.brand-icon svg{width:19px;height:19px;stroke-width:1.9}
+.brand-title{font-size:16px;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.dock-actions{gap:6px}
+.btn{min-height:35px;padding:7px 12px;font-size:12px;font-weight:500;border-radius:8px;border-color:var(--glass-border);background:var(--glass-bg-subtle);box-shadow:none;gap:6px}
+.btn-primary{background:#0071e3!important;border-color:transparent!important;box-shadow:none}
+.btn-auth{background:var(--group-surface);font-size:12px}
+.btn-icon{width:35px;height:35px;padding:0;border-radius:8px}
+.btn-danger{border-color:rgba(220,40,50,.15);background:rgba(220,40,50,.08)}
+.auth-state{padding:6px 3px 13px;min-height:auto;gap:5px}
+.workspace-chip{min-height:24px;padding:0;font-size:11px;font-weight:500;color:var(--text-secondary);background:transparent;border-radius:0}
+.status-dot{width:5px;height:5px;background:var(--text-muted)}
+.auth-state .sync-actions .btn{min-height:30px;font-size:11px;font-weight:500}
+.content-shell{
+  grid-template-columns:226px minmax(0,1fr);gap:0;
+  position:relative;align-items:start;
+  min-height:640px;border:1px solid var(--glass-border);border-radius:16px;
+  background:linear-gradient(to right,var(--sidebar-surface) 0,var(--sidebar-surface) 226px,var(--main-surface) 226px,var(--main-surface) 100%);
+}
+.content-shell::before{content:"";position:absolute;pointer-events:none;inset:0 auto 0 225px;width:1px;background:var(--glass-border)}
+.controls-stack{top:78px;max-height:calc(100dvh - 95px);padding:19px 12px 20px 13px;gap:19px}
+.sidebar-label{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-muted);margin:0 8px 7px}
+.segmented-nav{padding:0;gap:2px;background:transparent;border:0;border-radius:8px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.seg-btn{min-height:37px;padding:7px 10px;border-radius:7px;font-size:13px;font-weight:500;gap:9px}
+.seg-btn svg{width:18px;height:18px;stroke-width:1.65;color:var(--accent)}
+.seg-btn.active{font-weight:600;color:var(--accent)}
+.nav-pill-indicator{border-radius:7px;box-shadow:none;border:0;background:var(--pill-indicator-bg)}
+.search-box svg{left:10px;width:15px;height:15px}
+.search-input{min-height:35px;border-radius:8px;padding:8px 10px 8px 31px;font-size:12px;background:var(--glass-bg-subtle);color:var(--text-primary);border-color:transparent}
+.search-input:focus{background:var(--main-surface);border-color:var(--glass-border-strong)}
+.filter-panel{display:grid;gap:19px}
+.filter-toggle{display:none}
+.filter-row{gap:3px}
+.filter-pill{font-size:11px;font-weight:500;min-height:29px;padding:5px 7px;border-radius:6px;gap:5px}
+.filter-pill.active{border-color:transparent;background:var(--accent-soft)}
+.filters-meta{margin:0 6px 5px}
+.clear-filter{font-size:11px;font-weight:500}
+.content-column{padding:23px clamp(20px,3.2vw,44px) 34px}
+.intro{padding:0 0 19px;gap:13px;align-items:center;animation:intro .32s var(--spring) both}
+.intro h1{margin:0 0 4px;font-size:28px;letter-spacing:-.035em;font-weight:600}
+.intro-copy{font-size:13px;color:var(--text-muted);font-weight:400;line-height:1.4}
+.workspace-status{max-width:285px;gap:4px}
+.workspace-status .btn{min-height:34px;background:var(--glass-bg-subtle);border:0;padding:7px 10px;font-size:12px;color:var(--text-primary);font-weight:500}
+.workspace-note{font-size:11px;font-weight:400;color:var(--text-muted)}
+.hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;margin-bottom:26px}
+.hero-countdown{
+  color:var(--text-primary);background:var(--group-surface);border:1px solid var(--glass-border);
+  border-radius:13px;min-height:164px;padding:16px 18px;gap:11px;box-shadow:none;
+}
+.hero-countdown::after{display:none}
+.hero-countdown .hero-next-meta,.hero-countdown #todayDateLabel{color:var(--text-muted)!important}
+.hero-eyebrow{gap:6px;align-items:center}
+.live-pill{font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text-secondary)}
+.hero-eyebrow #todayDateLabel{font-size:11px!important}
+.hero-next-title{font-size:19px;font-weight:600;line-height:1.26;letter-spacing:-.025em;margin-top:3px}
+.hero-next-meta{font-size:12px;line-height:1.4;gap:5px}
+.countdown-boxes{gap:12px;align-items:baseline}
+.cd-unit{min-width:0;min-height:0;flex:0 0 auto;text-align:left;padding:0;border:0;border-radius:0;background:transparent;display:flex;align-items:baseline;gap:3px}
+.cd-val{font-size:18px;font-weight:600;letter-spacing:-.03em;color:var(--text-primary)}
+.cd-lbl{font-size:11px;text-transform:lowercase;letter-spacing:0;color:var(--text-muted)}
+.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;min-width:0;padding:0;overflow:hidden;background:var(--glass-border);border-radius:13px;border:1px solid var(--glass-border);box-shadow:none}
+.kpi-card,.kpi-card:first-child,.kpi-card:nth-child(2),.kpi-card:nth-child(3),.kpi-card:last-child{min-height:78px;padding:12px 14px;background:var(--main-surface);border:0;border-radius:0;gap:6px}
+.kpi-card .kpi-value{font-size:22px;letter-spacing:-.04em;font-weight:600}
+.kpi-label{font-size:11px;font-weight:400;color:var(--text-muted);margin-top:3px;line-height:1.3}
+.kpi-card>span{color:var(--accent)!important}
+.kpi-card:nth-child(3)>span{color:#8e62c8!important}
+.kpi-card:nth-child(4)>span{color:#d58224!important}
+.kpi-card>span>svg{width:19px;height:19px;stroke-width:1.7}
+.ring-wrap,.ring-wrap svg{width:39px;height:39px}
+.ring-text{font-size:10px;font-weight:600}
+.ring-fg{stroke:var(--accent-secondary)}
+.section-head{padding:0 0 12px;min-height:34px;align-items:baseline}
+.section-head h2{font-size:23px;font-weight:600;letter-spacing:-.025em}
+.section-kicker{font-size:11px;font-weight:400}
+.view-stage{gap:12px}
+.week-card,.column-card,.course-card{padding:15px 16px;background:var(--main-surface);border:1px solid var(--glass-border);border-radius:12px;box-shadow:none}
+.week-card.is-current-week{border-color:var(--glass-border);box-shadow:none}
+.week-header,.col-header,.course-head{gap:8px;padding-bottom:8px}
+.week-title,.col-title{font-size:15px;font-weight:600;letter-spacing:-.015em}
+.week-range{font-size:11px;color:var(--text-muted);font-weight:400}
+.current-week-badge{padding:0;background:none;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);font-weight:500}
+.break-banner{padding:12px 16px;border:0;background:var(--group-surface);border-radius:8px}
+.break-banner .week-title{font-size:13px;font-weight:500}
+.item-row{padding:11px 0;gap:12px;border-top:1px solid var(--glass-border)}
+.item-row:first-child{border-top:1px solid var(--glass-border)}
+.item-left{gap:10px}
+.check-btn{width:21px;height:21px;border-width:1.25px;margin-top:2px}
+.check-btn.checked{background:var(--accent);border-color:var(--accent)}
+.item-top-line{margin-bottom:3px;gap:5px;line-height:1.25;align-items:center}
+.course-pill,.cat-pill,.weight-pill,.hero-countdown .course-pill,.hero-countdown .cat-pill,.hero-countdown .weight-pill{
+  border:0!important;padding:0!important;border-radius:0;background:transparent!important;color:var(--text-muted)!important;font-size:11px;font-weight:400;line-height:1.25;
+}
+.course-pill,.hero-countdown .course-pill{font-weight:600;color:var(--accent)!important}
+.cat-pill::before,.weight-pill::before{content:"·";display:inline-block;color:var(--text-muted);margin-right:4px}
+.item-title{font-size:14px;font-weight:500;line-height:1.4}
+.item-notes{font-size:12px;color:var(--text-muted)}
+.item-right{gap:3px}
+.date-badge{font-size:11px;font-weight:500;color:var(--text-secondary);line-height:1.35}
+.countdown-tag{padding:0 2px;font-size:10px;font-weight:500;background:none!important}
+.cd-urgent{color:#c32e36}
+.cd-soon{color:#a7600c}
+.cd-normal{color:var(--accent)}
+.cd-past{color:var(--text-muted)}
+.icon-mini-btn{width:30px;height:30px;min-width:30px;background:transparent;color:var(--text-muted);border-radius:7px}
+.icon-mini-btn svg{width:14px;height:14px}
+.courses-grid{gap:10px}
+.course-card{gap:11px}
+.course-head{border-bottom:1px solid var(--glass-border)}
+.course-head .color-dot{box-shadow:none!important}
+.course-code-lg{font-size:17px;letter-spacing:-.025em;font-weight:600}
+.course-name{font-size:12px;font-weight:400;color:var(--text-secondary)}
+.course-lecturer{font-size:11px;color:var(--text-muted)}
+.weight-bar-track{height:4px;border-radius:99px}
+.course-card .item-right{padding-left:31px}
+.pending-prompt{border:0;background:var(--group-surface);border-radius:8px;padding:14px}
+.collapse-toggle{padding:13px 16px;font-size:13px;font-weight:500}
+.collapse-body{padding:0 16px 13px}
+.empty-state{padding:45px 24px;border:1px solid var(--glass-border);background:var(--main-surface);border-radius:11px;gap:9px}
+.empty-state strong{font-size:18px;font-weight:600;letter-spacing:-.025em}
+.empty-state p{font-size:13px;line-height:1.5}
+.empty-state-actions{gap:6px;margin-top:2px}
+.stagger-in{animation:intro .32s var(--spring) both}
+@keyframes intro{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.modal-card{border-radius:15px;padding:21px 23px;box-shadow:0 20px 60px rgba(0,0,0,.17),var(--glass-highlight)}
+.modal-header{margin-bottom:15px}
+.modal-title{font-size:20px;letter-spacing:-.025em;font-weight:600}
+.form-grid{gap:12px}
+.form-label{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.form-control{border-radius:7px;padding:8px 10px;min-height:38px;font-size:13px;background:var(--input-bg)}
+.modal-tabs{border-radius:8px;padding:3px}
+.modal-tab{min-height:33px;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:500}
+.modal-tab.active{background:var(--main-surface);color:var(--text-primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.modal-footer{margin-top:18px;padding-top:12px}
+.workspace-settings{gap:10px}
+.workspace-settings section{gap:8px;padding:12px 0}
+.workspace-settings h3{font-size:14px;font-weight:600}
+.workspace-settings p{font-size:12px}
+.toast{border-radius:12px;font-size:13px;font-weight:500;background:var(--glass-bg);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%)}
+.site-footer{font-size:11px;line-height:1.5;margin-top:15px;padding:12px 1px 0;border:0;gap:7px}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:var(--glass-bg-hover);transform:none}
+  .btn-primary:hover{background:#0060c7!important}
+  .check-btn:hover{border-color:var(--accent);transform:none}
+  .item-row:hover .item-title{color:var(--text-primary)}
+  .seg-btn:hover{color:var(--accent)}
+  .icon-mini-btn:hover{color:var(--accent);background:var(--glass-bg-subtle)}
+}
+@media(min-width:1100px){.split-grid{gap:10px}.column-card .item-right{padding-left:31px}}
+@media(max-width:900px){
+  .container{padding:11px 17px 104px}
+  .content-shell{display:flex;flex-direction:column;gap:16px;background:transparent;border:0;border-radius:0;min-height:0}
+  .content-shell::before{display:none}
+  .content-column{display:contents}
+  .intro{order:1;align-items:center;width:100%;padding:3px 2px 0}
+  .hero-grid{order:2;width:100%;margin:0}
+  .controls-stack{order:3;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0;width:100%;overflow:visible;position:static;max-height:none;align-items:center}
+  .controls-stack .search-section{grid-column:auto}
+  .search-input{min-height:44px;font-size:16px;background:var(--glass-bg-subtle)}
+  .filter-toggle{display:flex;min-height:44px;gap:6px;align-items:center;justify-content:space-between;background:var(--group-surface);border:1px solid var(--glass-border);padding:9px 11px;border-radius:10px;font-size:13px}
+  .filter-chevron{font-size:13px}
+  .filter-toggle[aria-expanded=true] .filter-chevron{transform:rotate(180deg)}
+  .filter-panel{display:none;grid-column:1/-1;gap:10px;padding:11px 12px;border-radius:12px;background:var(--group-surface);border:1px solid var(--glass-border)}
+  .filter-panel.expanded{display:grid}
+  .filter-row{gap:4px}
+  .filter-pill{min-height:34px;padding:6px 9px;font-size:12px}
+  .section-head{order:4;width:100%;padding:1px 2px 0;min-height:0}
+  .section-head h2{font-size:21px}
+  .view-stage{order:5;width:100%;gap:11px}
+  .segmented-nav{background:var(--glass-bg);border:1px solid var(--glass-border-strong);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);padding:5px;border-radius:24px;gap:2px;box-shadow:0 8px 28px rgba(0,0,0,.13),var(--glass-highlight)}
+  .seg-btn{border-radius:19px;padding:7px 3px;min-height:54px;font-size:10px;gap:4px}
+  .seg-btn svg{width:22px;height:22px;stroke-width:1.7}
+  .seg-btn:not(.active) svg{color:var(--text-muted)}
+  .nav-pill-indicator{border-radius:19px;background:var(--glass-bg-subtle)}
+  .week-card,.column-card,.course-card,.empty-state{background:var(--main-surface)}
+  .site-footer{margin-top:15px}
+}
+@media(max-width:640px){
+  .container{padding:8px 13px 94px}
+  .top-dock{padding:9px 10px;gap:7px;border-radius:14px}
+  .brand-title{font-size:16px}
+  .brand-icon{width:30px;height:30px}
+  .dock-actions{width:100%;gap:5px;padding:2px 0 0}
+  .dock-actions .btn{min-height:36px;padding:7px 9px;font-size:11px;gap:4px}
+  .dock-actions .btn-icon{width:36px;min-width:36px;padding:0}
+  .auth-state{padding:3px 3px 10px;font-size:11px}
+  .intro{flex-direction:column;align-items:flex-start;gap:7px;padding:5px 2px 0}
+  .intro h1{font-size:27px;font-weight:600}
+  .intro-copy{font-size:13px}
+  .workspace-status{justify-content:flex-start;gap:3px}
+  .workspace-note{text-align:left;font-size:11px}
+  .hero-grid{grid-template-columns:1fr;gap:9px}
+  .hero-countdown{min-height:126px;padding:14px 15px;gap:9px;border-radius:12px}
+  .hero-next-title{font-size:19px}
+  .hero-next-meta{font-size:12px}
+  .countdown-boxes{gap:11px}
+  .cd-unit{min-height:0;padding:0}
+  .cd-val{font-size:17px}
+  .kpi-grid{border-radius:12px}
+  .kpi-card,.kpi-card:first-child,.kpi-card:nth-child(2),.kpi-card:nth-child(3),.kpi-card:last-child{min-height:68px;padding:10px 12px;border-radius:0}
+  .kpi-card .kpi-value{font-size:21px}
+  .kpi-card .kpi-label{font-size:11px}
+  .kpi-card>span>svg{width:17px;height:17px}
+  .ring-wrap,.ring-wrap svg{width:35px;height:35px}
+  .ring-text{font-size:9px}
+  .content-shell{gap:14px}
+  .week-card,.column-card,.course-card{padding:12px 12px;border-radius:11px}
+  .item-row{gap:5px;padding:10px 0}
+  .item-right,.course-card .item-right,.column-card .item-right{padding-left:31px;max-width:100%}
+  .item-title{font-size:14px}
+  .date-badge,.item-notes{font-size:12px}
+  .modal-card{padding:20px 14px max(20px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0}
+  .modal-title{font-size:20px;font-weight:600}
+  .form-control{font-size:16px;min-height:44px}
+  .form-label{font-size:12px}
+}
+@media(pointer:coarse){.btn,.btn-icon,.filter-pill,.icon-mini-btn,.clear-filter{min-height:44px}.btn-icon,.icon-mini-btn{min-width:44px}.dock-actions .btn{min-height:44px}.dock-actions .btn-icon{min-width:44px}.check-btn::after{inset:-11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:1ms!important;transition-duration:1ms!important;animation-iteration-count:1!important}}
+@media(prefers-reduced-transparency:reduce){.top-dock,.segmented-nav,.modal-card,.toast{background:var(--glass-bg-elevated);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(3px)) or (-webkit-backdrop-filter:blur(3px))){.top-dock,.modal-card,.toast{background:var(--glass-bg-elevated)}@media(max-width:900px){.segmented-nav{background:var(--glass-bg-elevated)}}}
+
 </style>
 </head>
 <body>
@@ -292,7 +550,7 @@
         </div>
         <div>
           <div class="brand-title">SOW Hub</div>
-          <div class="brand-sub">Personal academic planner</div>
+          
         </div>
       </div>
 
@@ -326,22 +584,54 @@
     </section>
 
     <div id="workspaceBody">
+    <div class="content-shell">
+      <aside class="controls-stack" aria-label="Filter and navigate">
+        <div class="nav-section">
+          <div class="sidebar-label">Library</div>
+          <nav class="glass segmented-nav" id="viewSwitcher" role="tablist" aria-label="Planner views">
+            <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
+            <button class="seg-btn active" data-view="chronological" role="tab" aria-selected="true" aria-controls="viewStage" id="tab-chronological" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h13M7 12h13M7 18h13"/><circle cx="3.5" cy="6" r=".5"/><circle cx="3.5" cy="12" r=".5"/><circle cx="3.5" cy="18" r=".5"/></svg><span>Upcoming</span></button>
+            <button class="seg-btn" data-view="weekly" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-weekly" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Weekly</span></button>
+            <button class="seg-btn" data-view="split" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-split" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16m-5-11h2m6 0h2m-10 4h2m6 0h2"/></svg><span>Assessments</span></button>
+            <button class="seg-btn" data-view="courses" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-courses" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="2"/><rect x="3" y="14.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="14.5" width="7.5" height="7.5" rx="2"/></svg><span>Courses</span></button>
+          </nav>
+        </div>
+        <div class="search-section">
+          
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" id="searchInput" placeholder="Find an assessment" aria-label="Search courses and assessments" />
+          </div>
+        </div>
+        <button class="btn filter-toggle" type="button" id="btnShowFilters" aria-controls="filterPanel" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filters</span><span class="filter-chevron" aria-hidden="true">⌄</span></button>
+        <div class="filter-panel" id="filterPanel">
+        <div>
+          <div class="filters-meta"><div class="sidebar-label">Courses</div><button class="clear-filter" type="button" id="btnClearFilters">Clear all</button></div>
+          <div class="filter-row" id="courseFilterRow" aria-label="Filter by course"></div>
+        </div>
+        <div>
+          <div class="sidebar-label">Categories</div>
+          <div class="filter-row" id="categoryFilterRow" aria-label="Filter by category"></div>
+        </div>
+        </div>
+      </aside>
+      <div class="content-column">
     <section class="intro" aria-labelledby="introHeading">
       <div>
-        <div class="eyebrow">Your academic workspace</div>
-        <h1 id="introHeading">Plan with clarity.</h1>
-        <p class="intro-copy">Your courses, assessments and deadlines. Together in one calm place.</p>
+        
+        <h1 id="introHeading">My schedule</h1>
+        <p class="intro-copy">Courses and assessments</p>
       </div>
       <div class="workspace-status">
         <button class="btn" type="button" id="btnSemesterSettings" title="Edit semester settings"><span id="semesterLabel">Set your semester</span><span aria-hidden="true">›</span></button>
-        <span class="workspace-note" id="semesterHint">Start from a blank schedule or an optional semester template.</span>
+        <span class="workspace-note" id="semesterHint">Choose a semester or use calendar weeks.</span>
       </div>
     </section>
 
     <section class="hero-grid" aria-label="Planner overview">
       <div class="glass glass-interactive hero-countdown" id="heroCountdownCard">
         <div class="hero-eyebrow">
-          <span class="live-pill"><span class="live-dot"></span> Next assessment</span>
+          <span class="live-pill">Next assessment</span>
           <span class="tabular" id="todayDateLabel" style="font-size:0.8rem; color:var(--text-secondary);"></span>
         </div>
         <div id="heroNextContent"></div>
@@ -372,7 +662,7 @@
         <div class="glass glass-interactive kpi-card">
           <div>
             <div class="kpi-value tabular" id="kpiUpcoming">0</div>
-            <div class="kpi-label">Upcoming assessments</div>
+            <div class="kpi-label">Upcoming</div>
           </div>
           <span style="color:#38bdf8;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -382,7 +672,7 @@
         <div class="glass glass-interactive kpi-card">
           <div>
             <div class="kpi-value tabular" id="kpiTests">0</div>
-            <div class="kpi-label">Tests &amp; finals</div>
+            <div class="kpi-label">Tests and finals</div>
           </div>
           <span style="color:#a78bfa;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -392,7 +682,7 @@
         <div class="glass glass-interactive kpi-card">
           <div>
             <div class="kpi-value tabular" id="kpiProjects">0</div>
-            <div class="kpi-label">Projects · <span id="kpiPendingSows">0</span> pending courses</div>
+            <div class="kpi-label">Projects · <span id="kpiPendingSows">0</span> pending</div>
           </div>
           <span style="color:#fb7185;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -401,35 +691,7 @@
       </div>
     </section>
 
-    <div class="content-shell">
-      <aside class="controls-stack" aria-label="Filter and navigate">
-        <div class="nav-section">
-          <div class="sidebar-label">Planner</div>
-          <nav class="glass segmented-nav" id="viewSwitcher" role="tablist" aria-label="Planner views">
-            <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
-            <button class="seg-btn active" data-view="chronological" role="tab" aria-selected="true" aria-controls="viewStage" id="tab-chronological" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h13M7 12h13M7 18h13"/><circle cx="3.5" cy="6" r=".5"/><circle cx="3.5" cy="12" r=".5"/><circle cx="3.5" cy="18" r=".5"/></svg><span>Upcoming</span></button>
-            <button class="seg-btn" data-view="weekly" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-weekly" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Weekly</span></button>
-            <button class="seg-btn" data-view="split" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-split" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16m-5-11h2m6 0h2m-10 4h2m6 0h2"/></svg><span>Assessments</span></button>
-            <button class="seg-btn" data-view="courses" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-courses" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="2"/><rect x="3" y="14.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="14.5" width="7.5" height="7.5" rx="2"/></svg><span>Courses</span></button>
-          </nav>
-        </div>
-        <div class="search-section">
-          <div class="sidebar-label">Search</div>
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="search" class="search-input" id="searchInput" placeholder="Find an assessment" aria-label="Search courses and assessments" />
-          </div>
-        </div>
-        <div>
-          <div class="filters-meta"><div class="sidebar-label">By course</div><button class="clear-filter" type="button" id="btnClearFilters">Clear all</button></div>
-          <div class="filter-row" id="courseFilterRow" aria-label="Filter by course"></div>
-        </div>
-        <div>
-          <div class="sidebar-label">By category</div>
-          <div class="filter-row" id="categoryFilterRow" aria-label="Filter by category"></div>
-        </div>
-      </aside>
-      <div class="content-column">
+
         <header class="section-head">
           <h2 id="viewHeading">Upcoming</h2>
           <span class="section-kicker" id="viewCount" aria-live="polite"></span>
@@ -987,8 +1249,8 @@
 
       if (!next) {
         nextEl.innerHTML = `
-          <div class="hero-next-title">${items.length ? "No upcoming deadlines." : "A fresh start."}</div>
-          <div class="hero-next-meta">${items.length ? "You can review past assessments or add new coursework." : "Add a course and your first assessment, or choose the optional UiTM sample."}</div>
+          <div class="hero-next-title">${items.length ? "No upcoming deadlines." : "Nothing due yet"}</div>
+          <div class="hero-next-meta">${items.length ? "You can review past assessments or add new coursework." : "Add a course and a deadline to get started."}</div>
         `;
         cdBoxes.innerHTML = "";
         return;
@@ -1004,7 +1266,7 @@
         </div>
         <div class="hero-next-title">${escapeHtml(next.title)}</div>
         <div class="hero-next-meta" style="margin-top:6px;">
-          <span>${escapeHtml(weekForItem(next).label)} · ${escapeHtml(next.displayDate || next.date)}</span>
+          <span>${escapeHtml([...new Set([weekForItem(next).label,next.displayDate || next.date])].join(" · "))}</span>
           ${next.notes ? `<span>• ${escapeHtml(next.notes)}</span>` : ""}
         </div>
       `;
@@ -1042,7 +1304,7 @@
       const cats = ["ALL", "Test", "Group Project", "Practical/Lab", "Assignment", "Event", "Final Exam"];
       catRow.innerHTML = cats.map(cat => `
         <button class="filter-pill ${state.categoryFilter === cat ? "active" : ""}" data-cat-filter="${cat}" aria-pressed="${state.categoryFilter===cat}">
-          ${cat === "ALL" ? "All Categories" : cat}
+          ${cat === "ALL" ? "All categories" : cat}
         </button>
       `).join("");
     }
@@ -1090,7 +1352,7 @@
       document.getElementById("viewCount").textContent=state.view==="courses" ? state.data.courses.length+" courses" : items.length+" assessment"+(items.length===1?"":"s");
       stage.setAttribute("aria-labelledby","tab-"+state.view);
       if(!state.data.courses.length){
-        stage.innerHTML=`<section class="glass empty-state stagger-in"><strong>Make this semester yours.</strong><p>Choose your courses and deadlines, or start with an optional sample timetable. Your completion history stays in your own workspace.</p><div class="empty-state-actions"><button class="btn btn-primary" type="button" data-start-course>Add a course</button><button class="btn" type="button" data-open-settings>Explore starter template</button></div></section>`;
+        stage.innerHTML=`<section class="glass empty-state stagger-in"><strong>No courses yet</strong><p>Add your courses, or use a sample timetable as a starting point.</p><div class="empty-state-actions"><button class="btn btn-primary" type="button" data-start-course>Add a course</button><button class="btn" type="button" data-open-settings>Explore starter template</button></div></section>`;
         return;
       }
       if(state.view==="weekly")renderWeeklyView(stage,items);
@@ -1453,6 +1715,7 @@
       window.addEventListener("resize",updateNavPill,{passive:true});
       if(typeof ResizeObserver==="function")new ResizeObserver(updateNavPill).observe(document.getElementById("viewSwitcher"));
 
+      document.getElementById("btnShowFilters").addEventListener("click",e=>{const expanded=document.getElementById("filterPanel").classList.toggle("expanded");e.currentTarget.setAttribute("aria-expanded",String(expanded));});
       document.getElementById("btnClearFilters").addEventListener("click",()=>{state.courseFilter="ALL";state.categoryFilter="ALL";state.search="";document.getElementById("searchInput").value="";renderAll();});
       document.getElementById("searchInput").addEventListener("input", e => {
         state.search = e.target.value;
