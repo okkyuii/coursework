@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ff5c84"/><stop offset=".42" stop-color="#fa2455"/><stop offset="1" stop-color="#c9003b"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".18" cy=".04" r=".9">
+      <stop stop-color="#fff" stop-opacity=".24"/><stop offset=".66" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fff" stop-opacity=".6"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#900323" stop-opacity=".24"/>
+    </linearGradient>
+    <filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.7">
+      <feDropShadow dx="0" dy="13" stdDeviation="14" flood-color="#8b0031" flood-opacity=".26"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#surface)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#shine)"/>
+  <rect x="2.5" y="2.5" width="1019" height="1019" rx="221.5" fill="none" stroke="url(#rim)" stroke-width="5"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="47" d="M512 373C473 339 418 321 351 321H299Q267 321 267 353V647Q267 680 299 680H351Q450 680 512 724Q574 680 673 680H725Q757 680 757 647V353Q757 321 725 321H673Q575 321 512 373Z M512 373V724"/>
+    <path stroke-width="29" d="M338 413H436 M338 483H436 M338 553H410"/>
+    <path stroke-width="42" d="m584 504 59 59 82-100"/>
+  </g>
+</svg>

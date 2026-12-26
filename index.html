@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SOW Hub · Your academic planner</title>
+  <title>Coursework · Your academic planner</title>
   <meta name="description" content="A private academic planner for courses, assessments and semester schedules. Start from a blank workspace or an optional semester template." />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";</script>
@@ -422,7 +422,168 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:1ms!important;transition-duration:1ms!important;animation-iteration-count:1!important}}
 @media(prefers-reduced-transparency:reduce){.liquid-control,.tool-group,.profile-control,.toast{background:var(--group-surface);backdrop-filter:none;-webkit-backdrop-filter:none}.feature-button{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.liquid-control,.tool-group,.profile-control,.toast{background:var(--group-surface)}}
+
+/* Platform layout: the compact touch dock remains the default. Large pointer
+   layouts get a Mac-style sidebar; regular-width touch gets an iPad split view.
+   These media conditions use the available window, not a device name. */
+.platform-sidebar,.platform-feature{display:none}
+@media (min-width:641px) and (max-width:819px) and (pointer:coarse){
+ .container{padding-inline:28px}
+ .feature-track{grid-template-columns:1.2fr 1fr}
+ .feature-art{min-height:220px}
+ .course-shelf-track{grid-auto-columns:minmax(148px,calc((100% - 42px)/4))}
+ .floating-dock{width:min(520px,calc(100% - 48px))}
+}
+/* Both regular layouts share a single floating next-assessment bar. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine), (min-width:820px) and (pointer:coarse){
+ :root{--sidebar-width:clamp(188px,21vw,246px);--sidebar-inset:12px;--main-offset:calc(var(--sidebar-width) + (var(--sidebar-inset) * 2));--dock-h:58px}
+ .container{max-width:none;margin-left:var(--main-offset);margin-right:0;padding:0 clamp(22px,3vw,50px) 118px}
+ .top-dock{min-height:62px;justify-content:flex-end;background:linear-gradient(to bottom,var(--bg-base) 10%,transparent);padding-top:10px}
+ .top-dock .brand{display:none}
+ .platform-sidebar{display:flex;flex-direction:column;position:fixed;left:var(--sidebar-inset);top:var(--sidebar-inset);bottom:var(--sidebar-inset);width:var(--sidebar-width);border-radius:22px;padding:20px 12px;z-index:29;overflow:hidden}
+ .sidebar-brand{display:flex;align-items:center;gap:8px;padding:0 8px 18px;font-size:16px;font-weight:700;letter-spacing:-.025em;color:var(--text-primary)}
+ .sidebar-brand-mark{display:grid;place-items:center;width:24px;height:24px;flex:none;color:var(--accent)}
+ .sidebar-brand-mark svg{width:22px;height:22px}
+ .platform-nav{display:flex;flex-direction:column;gap:3px;overflow:auto;overscroll-behavior:contain}
+ .platform-nav-item{border:0;display:flex;align-items:center;gap:11px;min-height:44px;padding:8px 12px;border-radius:9px;background:transparent;color:var(--text-primary);font-size:15px;font-weight:500;text-align:left;white-space:nowrap;transition:background .23s var(--ease),color .23s var(--ease)}
+ .platform-nav-item svg{width:20px;height:20px;flex:none}
+ .platform-nav-item[aria-current="page"]{background:var(--hover);color:var(--accent);font-weight:650}
+ .platform-nav-item:focus-visible{outline-offset:-3px}
+ .sidebar-section{font-size:11px;color:var(--text-secondary);font-weight:600;margin:15px 0 5px;padding:0 12px}
+ .top-dock .profile-control{position:fixed;left:calc(var(--sidebar-inset) + 12px);bottom:calc(var(--sidebar-inset) + 12px);width:calc(var(--sidebar-width) - 24px);border-radius:12px;justify-content:space-between;font-size:12px;background:var(--subtle);box-shadow:none;min-height:44px}
+ .auth-state{position:fixed;left:calc(var(--sidebar-inset) + 16px);bottom:calc(var(--sidebar-inset) + 65px);width:calc(var(--sidebar-width) - 32px);z-index:36;flex-direction:column;align-items:stretch;gap:7px;margin:0}
+ .auth-state .workspace-chip{font-size:11px;line-height:1.45}
+ .auth-state .sync-actions{max-width:100%}
+ .auth-state .sync-actions .btn{white-space:normal}
+ .intro{padding:6px 0 25px}
+ .intro h1{font-size:clamp(36px,3.4vw,46px)}
+ .home-overview{gap:32px}
+ .shelf-head h2{font-size:22px}
+ .feature-track{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(230px,calc((100% - 28px)/2.1));gap:14px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;padding-bottom:6px;scrollbar-width:none}
+ .feature-wrap{scroll-snap-align:start}
+ .feature-wrap.platform-feature{display:flex}
+ .feature-art{min-height:clamp(184px,20vw,255px);border-radius:10px}
+ .feature-content{max-width:90%;padding:18px 18px;gap:7px}
+ .hero-next-title{font-size:clamp(19px,2.05vw,28px)}
+ .feature-calendar{background:radial-gradient(ellipse at 88% 13%,rgba(135,215,248,.35),transparent 60%),linear-gradient(145deg,#174959,#397ea0 65%,#71bdd0)}
+ .feature-tasks{background:radial-gradient(ellipse at 93% 20%,rgba(253,230,157,.38),transparent 52%),linear-gradient(140deg,#5a3422,#b56f45 57%,#d8a064)}
+ .course-shelf-track{grid-auto-columns:minmax(138px,calc((100% - 64px)/4.4));gap:16px}
+ .floating-dock,.floating-dock.is-collapsed{left:calc(50% + var(--main-offset)/2);bottom:max(16px,env(safe-area-inset-bottom));width:min(620px,calc(100% - var(--main-offset) - 56px));height:var(--dock-h)}
+ .floating-dock .segmented-nav,.floating-dock .dock-expand,.floating-dock .dock-search{display:none!important}
+ .floating-dock .next-accessory,.floating-dock.is-collapsed .next-accessory{height:var(--dock-h);left:0;right:0;border-radius:calc(var(--dock-h)/2);padding:5px 8px}
+ .floating-dock .mini-art,.floating-dock.is-collapsed .mini-art{width:44px;height:44px;border-radius:9px}
+ .floating-dock .accessory-copy strong,.floating-dock.is-collapsed .accessory-copy strong{font-size:14px;font-weight:600}
+ .floating-dock .accessory-copy>span,.floating-dock.is-collapsed .accessory-copy>span{font-size:12px}
+ .floating-dock .accessory-open{gap:10px}
+ .floating-dock.is-collapsed .accessory-done:not([hidden]){display:grid}
+ .floating-dock.is-collapsed .accessory-tail{display:inline}
+ .site-footer{padding-bottom:6px}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+ :root{--sidebar-width:clamp(215px,19vw,265px);--dock-h:64px}
+ [data-theme="dark"]{--bg-base:#303030;--main-surface:#303030;--group-surface:#383838;--sheet:#363636;--text-primary:#fff;--text-secondary:#c5c5c7;--text-muted:#aaaab0;--accent:#ff6680;--accent-soft:rgba(255,102,128,.14);--divider:rgba(235,235,245,.17);--input-bg:#454545;--glass-bg:rgba(32,32,32,.62);--glass-rim:rgba(255,255,255,.15);--glass-edge:rgba(255,255,255,.26);--glass-vignette:rgba(255,255,255,.06);--glass-bg-elevated:#383838}
+ [data-theme="light"]{--bg-base:#fff;--main-surface:#fff;--group-surface:#f2f2f7;--accent:#d02d52;--accent-soft:rgba(208,45,82,.10);--text-primary:#171719}
+ .platform-sidebar{padding:22px 13px;background:linear-gradient(155deg,var(--glass-vignette),transparent 42%),var(--glass-bg)}
+ .platform-nav-item{min-height:40px;font-size:14px}
+ .platform-nav-item:hover{background:var(--hover)}
+ .feature-track{grid-auto-columns:minmax(244px,calc((100% - 42px)/3.3))}
+ .course-shelf-track{grid-auto-columns:minmax(140px,calc((100% - 80px)/6))}
+ .floating-dock{width:min(750px,calc(100% - var(--main-offset) - 92px))}
+ .floating-dock.is-collapsed{width:min(750px,calc(100% - var(--main-offset) - 92px))}
+ .floating-dock .next-accessory{padding:7px 10px}
+ .floating-dock .mini-art{width:46px;height:46px}
+}
+@media (min-width:1700px) and (hover:hover) and (pointer:fine){
+ .feature-track{grid-auto-columns:calc((100% - 42px)/4)}
+ .feature-art{min-height:260px}
+}
+@media (min-width:820px) and (pointer:coarse){
+ :root{--sidebar-width:clamp(180px,22vw,232px);--sidebar-inset:12px;--dock-h:62px}
+ [data-theme="dark"]{--bg-base:#1c1c1e;--main-surface:#1c1c1e;--group-surface:#28282a;--sheet:#2c2c2e;--text-secondary:#c3c3c7;--text-muted:#aaaab0;--glass-bg:rgba(26,26,30,.58);--glass-rim:rgba(255,255,255,.2)}
+ .platform-sidebar{padding:22px 11px}
+ .platform-nav-item{min-height:48px;font-size:16px}
+ .platform-nav-item svg{width:22px;height:22px}
+ .shelf-head h2{font-size:24px}
+ .course-shelf-track{grid-auto-columns:minmax(132px,calc((100% - 48px)/3.3));gap:14px}
+ .top-dock .profile-control{min-height:48px}
+ .feature-track{grid-auto-columns:minmax(240px,calc((100% - 14px)/1.8))}
+ .feature-art{min-height:220px}
+}
+@media (min-width:820px) and (pointer:coarse) and (orientation:landscape){
+ .feature-track{grid-auto-columns:minmax(220px,calc((100% - 28px)/2.6))}
+ .course-shelf-track{grid-auto-columns:minmax(138px,calc((100% - 56px)/4.4))}
+}
+@media (prefers-reduced-transparency:reduce){.platform-sidebar{background:var(--sheet);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+
+/* Reference-scaled controls: phone 20px inset, 62px expanded dock, 48px
+   compact controls; Mac rows and player are deliberately denser. */
+@media (max-width:640px){
+ :root{--dock-h:62px;--dock-gap:8px;--collapsed-h:48px}
+ .floating-dock{width:min(430px,calc(100% - 40px));height:calc(var(--dock-h) + 48px + var(--dock-gap));bottom:max(12px,env(safe-area-inset-bottom))}
+ .next-accessory{height:48px;padding:4px 5px}
+ .mini-art{width:38px;height:38px}
+ .floating-dock.is-collapsed{height:var(--collapsed-h)}
+ .floating-dock.is-collapsed .next-accessory{left:calc(var(--collapsed-h) + var(--dock-gap));right:calc(var(--collapsed-h) + var(--dock-gap));height:var(--collapsed-h);border-radius:calc(var(--collapsed-h)/2)}
+ .floating-dock.is-collapsed .segmented-nav{width:var(--collapsed-h);height:var(--collapsed-h)}
+ .floating-dock.is-collapsed .dock-search,.floating-dock.is-collapsed .dock-expand{width:var(--collapsed-h);height:var(--collapsed-h)}
+ .floating-dock.is-collapsed .mini-art{width:34px;height:34px}
+ .floating-dock.is-collapsed .dock-search svg,.floating-dock.is-collapsed .dock-expand svg{width:22px;height:22px}
+ .dock-search,.dock-expand{transition:width var(--dock-duration) var(--spring),height var(--dock-duration) var(--spring),transform var(--dock-duration) var(--spring),opacity var(--dock-crossfade) var(--ease),visibility 0s}
+ .dock-expand{transition-delay:0s,0s,0s,0s,var(--dock-crossfade)}
+ .floating-dock.is-collapsed .dock-expand{transition-delay:0s}
+}
+@media(max-width:340px){.floating-dock{width:calc(100% - 24px)}}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+ :root{--dock-h:56px}
+ .container{padding-inline:clamp(24px,3.1vw,48px)}
+ .platform-nav-item{min-height:36px;padding:7px 12px}
+ .platform-nav{max-height:calc(100dvh - 220px)}
+ .floating-dock,.floating-dock.is-collapsed{width:min(750px,max(400px,calc((100% - var(--main-offset)) * .54)));bottom:max(18px,env(safe-area-inset-bottom))}
+ .floating-dock .mini-art,.floating-dock.is-collapsed .mini-art{width:42px;height:42px}
+ .floating-dock .next-accessory,.floating-dock.is-collapsed .next-accessory{padding:5px 8px}
+}
+@media(min-width:820px) and (pointer:coarse){.platform-nav{max-height:calc(100dvh - 220px)}}
+/* These late overrides must also respect accessibility preferences. */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:1ms!important;transition-duration:1ms!important;animation-iteration-count:1!important}}
+
+
+.account-panel{max-width:480px;padding:22px 24px 26px;border-radius:24px}
+.account-header{border:0;margin:0;padding:0}
+.account-title{font-size:21px}
+.account-identity{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:16px 4px 24px}
+.account-avatar{width:72px;height:72px;margin-bottom:6px;background:var(--subtle);color:var(--text-secondary);display:grid;place-items:center;border:1px solid var(--divider);border-radius:50%}
+.account-avatar svg{width:43px;height:43px}
+.account-identity strong{font-size:20px;letter-spacing:-.025em;font-weight:700}
+.account-identity>span{font-size:13px;color:var(--text-secondary);line-height:1.4}
+.account-group{background:var(--subtle);border-radius:13px;overflow:hidden}
+.account-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 15px;border:0;border-radius:0;background:transparent;color:var(--text-primary);font-size:16px;text-align:left;text-decoration:none}
+.account-row:not(:last-child)::after{content:"";position:absolute;bottom:0;left:15px;right:0;height:1px;background:var(--divider)}
+.account-row span:last-child{color:var(--text-muted);font-size:21px;font-weight:400}
+.account-signin{color:var(--accent);font-weight:600}
+.account-caption{font-size:12px;color:var(--text-secondary);padding:9px 4px 21px;line-height:1.5}
+.account-caption:last-child{padding-bottom:0}
+@media(hover:hover){.account-row:hover{background:var(--hover)}}
+@media(max-width:640px){.account-overlay{align-items:flex-end;padding:12px 8px max(10px,env(safe-area-inset-bottom))}.account-panel{width:100%;max-height:90dvh;padding:18px 18px 24px;border-radius:26px}.account-row{min-height:53px}}
+
+
+.account-panel{padding:23px 24px 27px;background:var(--sheet)}
+.account-header .modal-title{font-size:25px;font-weight:730;letter-spacing:-.035em}
+.account-header .btn-icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-rim);background:var(--glass-bg);box-shadow:var(--glass-highlight);color:var(--text-primary)}
+.account-identity{display:flex;flex-direction:row;align-items:center;text-align:left;gap:15px;padding:17px 15px;margin:18px 0 20px;background:var(--subtle);border-radius:15px}
+.account-avatar{width:62px;height:62px;margin:0;flex:none;background:var(--group-surface)}
+.account-avatar svg{width:37px;height:37px}
+.account-identity-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.account-identity-copy strong{font-size:19px}
+.account-identity-copy>span{color:var(--text-secondary);font-size:13px;line-height:1.4}
+.account-group{border-radius:15px}
+[data-theme="dark"] .account-panel{background:#1c1c1e}
+[data-theme="dark"] .account-group,[data-theme="dark"] .account-identity{background:#2c2c2e}
+[data-theme="light"] .account-panel{background:#f2f2f7}
+[data-theme="light"] .account-group,[data-theme="light"] .account-identity{background:#fff}
+@media(max-width:640px){.account-overlay{padding:10px 0 0}.account-panel{max-width:none;width:100%;max-height:calc(100dvh - 12px);min-height:min(86dvh,650px);padding:22px 20px max(28px,env(safe-area-inset-bottom));border-radius:32px 32px 0 0;border-bottom:0}.account-header .modal-title{font-size:27px}.account-group{margin-top:4px}.account-caption{padding-bottom:28px}}
 </style>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="./favicon.png" type="image/png"><link rel="apple-touch-icon" href="./coursework-icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="application-name" content="Coursework"><meta name="apple-mobile-web-app-title" content="Coursework"><meta name="description" content="Your semester, organized. An independent academic planner."><meta property="og:type" content="website"><meta property="og:title" content="Coursework"><meta property="og:description" content="Your semester, organized."><meta property="og:url" content="https://coursework-app.pages.dev/"><meta property="og:image" content="https://coursework-app.pages.dev/social-banner.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Coursework — a clearer view of your semester, with a crimson notebook and checkmark icon."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://coursework-app.pages.dev/social-banner.jpg">
 </head>
 <body>
   <a class="skip-link" href="#viewStage">Skip to planner</a>
@@ -436,16 +597,10 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
   <div class="container">
     <header class="glass top-dock">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="4"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
+        <div class="brand-icon" aria-hidden="true"><img src="./coursework-icon-192.png" alt="" width="24" height="24" style="display:block;border-radius:6px">
         </div>
         <div>
-          <div class="brand-title">SOW Hub</div>
+          <div class="brand-title">Coursework</div>
           
         </div>
       </div>
@@ -461,7 +616,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
         </button>
         <button class="btn btn-icon" id="btnOpenDataModal" title="Workspace settings and backups" aria-label="Workspace settings and backups">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </button></div><button class="btn btn-auth profile-control" type="button" data-sow-auth disabled>Continue with Google</button>
+        </button></div><button class="btn profile-control" id="btnOpenAccount" type="button" aria-label="Account" title="Account">Account</button>
       </div>
     </header>
 
@@ -476,6 +631,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
     </section>
 
     <div id="workspaceBody">
+<aside class="platform-sidebar liquid-control" aria-label="Workspace navigation"><div class="sidebar-brand"><span class="sidebar-brand-mark" aria-hidden="true"><img src="./coursework-icon-192.png" alt="" width="24" height="24" style="display:block;border-radius:6px"></span><span>Coursework</span></div><nav class="platform-nav" id="platformNav" aria-label="Planner views"><button class="platform-nav-item" data-platform-view="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.4 4.4"/></svg><span>Search</span></button><button class="platform-nav-item" data-platform-view="chronological" type="button" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6v8.1a2 2 0 0 1-2 2h-4.2v-6.4H9.2v6.4H5a2 2 0 0 1-2-2z"/></svg><span>Home</span></button><div class="sidebar-section">Your planner</div><button class="platform-nav-item" data-platform-view="weekly" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Calendar</span></button><button class="platform-nav-item" data-platform-view="split" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 12.2l2.8 2.8 6-6"/></svg><span>Tasks</span></button><button class="platform-nav-item" data-platform-view="courses" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v16H4zM10 3h4v18h-4zM16 6l4-1 4 15-4 1z"/></svg><span>Library</span></button></nav></aside>
     <div class="content-shell">
       <div class="content-column">
         <section class="intro" aria-labelledby="introHeading">
@@ -512,6 +668,8 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
                   </div>
                 </article>
               </div>
+<div class="feature-wrap platform-feature"><div class="feature-eyebrow">YOUR SCHEDULE</div><article class="feature-art feature-calendar"><svg class="feature-illustration" viewBox="0 0 200 180" fill="none" aria-hidden="true"><g transform="rotate(-11 100 90)"><rect x="45" y="35" width="108" height="117" rx="17" fill="white" fill-opacity=".14" stroke="white" stroke-opacity=".7"/><path d="M45 67h108M75 25v25m49-25v25" stroke="white" stroke-width="6" stroke-linecap="round"/><path d="M70 87h60M70 107h60M70 127h35" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".72"/></g></svg><div class="feature-content"><div class="hero-next-title">Plan the week.</div><p class="hero-next-meta">See your deadlines on the calendar.</p><button type="button" class="feature-button" data-feature-view="weekly">Open calendar <span aria-hidden="true">›</span></button></div></article></div>
+<div class="feature-wrap platform-feature"><div class="feature-eyebrow">MAKE PROGRESS</div><article class="feature-art feature-tasks"><svg class="feature-illustration" viewBox="0 0 200 180" fill="none" aria-hidden="true"><g transform="rotate(12 100 90)"><rect x="46" y="32" width="113" height="119" rx="16" fill="white" fill-opacity=".13" stroke="white" stroke-opacity=".72"/><path d="m63 66 5 5 9-10m-14 29 5 5 9-10m-14 29 5 5 9-10M90 67h49M90 91h49M90 115h49" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="feature-content"><div class="hero-next-title">One step at a time.</div><p class="hero-next-meta">Review all your assigned work.</p><button type="button" class="feature-button" data-feature-view="split">Open tasks <span aria-hidden="true">›</span></button></div></article></div>
             </div>
           </section>
 
@@ -617,10 +775,20 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       </button>
       <button type="button" class="dock-search liquid-control" id="btnDockSearch" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.4 4.4"/></svg></button>
     </div>
-    <footer class="site-footer"><span>SOW Hub is an independent planning tool, not an official UiTM system.</span><span>Always verify dates with your lecturers or official academic calendar.</span></footer>
+    <footer class="site-footer"><span>Coursework is an independent planning tool, not an official UiTM system.</span><span>Always verify dates with your lecturers or official academic calendar.</span></footer>
     </div>
   </div>
 
+<div class="modal-overlay account-overlay" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" aria-hidden="true">
+  <div class="modal-card account-panel">
+    <header class="modal-header account-header"><h2 class="modal-title" id="accountTitle">Account</h2><button class="btn btn-icon" type="button" data-close-modal="accountModal" aria-label="Close"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div class="account-identity"><div class="account-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.1" r="3.7"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7z"/></svg></div><div class="account-identity-copy"><strong>Your workspace</strong><span data-sow-sync-status aria-live="polite">Checking account status…</span></div></div>
+    <div class="account-group"><button class="account-row account-signin" type="button" data-sow-auth disabled>Continue with Google</button><button class="account-row" type="button" data-sow-import-guest hidden><span>Copy guest workspace</span><span aria-hidden="true">›</span></button><button class="account-row" type="button" data-sow-sync-retry hidden><span>Retry sync</span><span aria-hidden="true">›</span></button><button class="account-row" type="button" data-sow-sync-conflict hidden><span>Use cloud version</span><span aria-hidden="true">›</span></button><button class="account-row" type="button" data-sow-sync-keep hidden><span>Keep this version</span><span aria-hidden="true">›</span></button></div>
+    <p class="account-caption">Use a guest workspace on this browser, or sign in with Google to sync your separate account workspace when cloud sync is available.</p>
+    <div class="account-group"><button class="account-row" type="button" id="btnAccountWorkspace"><span>Workspace settings</span><span aria-hidden="true">›</span></button><button class="account-row" type="button" id="btnAccountBackup"><span>Backups and import</span><span aria-hidden="true">›</span></button><a class="account-row" href="./privacy.html" target="_blank" rel="noopener"><span>Privacy policy</span><span aria-hidden="true">↗</span></a></div>
+    <p class="account-caption">Account workspaces are separated by user. The Firebase project administrator can access stored data; it is not end-to-end encrypted. Export a backup before replacing data.</p>
+  </div>
+</div>
   <!-- MODAL 1: ADD / EDIT ASSESSMENT -->
   <div class="modal-overlay" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle" aria-hidden="true">
     <div class="modal-card">
@@ -1514,6 +1682,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
     }
     function updateDockUI(){
       const nav=document.getElementById("viewSwitcher");
+      document.querySelectorAll("[data-platform-view]").forEach(b=>{if(b.dataset.platformView===state.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
       const selected=state.view==="search"?null:state.view;
       const active=nav.querySelector('[data-view="'+(selected||state.lastView||"chronological")+'"]');
       nav.querySelectorAll(".seg-btn").forEach(b=>{const isActive=b.dataset.view===selected;b.classList.toggle("active",isActive);b.setAttribute("aria-selected",String(isActive));b.tabIndex=(b===active&&!dockCollapsed)?0:-1;});
@@ -1532,6 +1701,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       updateDockUI();
     }
     function onDockScroll(){
+      if(matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine), (min-width: 820px) and (pointer: coarse)").matches){if(dockCollapsed)setDockCollapsed(false);return;}
       if(dockFrame)return;
       dockFrame=requestAnimationFrame(()=>{
         dockFrame=0;const y=Math.max(0,window.scrollY||0),delta=y-dockLastY;dockLastY=y;
@@ -1575,7 +1745,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       document.getElementById("semesterEnd").value=term.end||"";
     }
     function openModal(id) {
-      if(state.locked)return;
+      if(state.locked&&id!=="accountModal")return;
       state.previousFocus=document.activeElement;
       const overlay=document.getElementById(id);
       if(!overlay)return;
@@ -1727,6 +1897,10 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
     }
 
     function bindEvents() {
+      document.getElementById("btnOpenAccount").addEventListener("click",()=>openModal("accountModal"));
+      for(const id of ["btnAccountWorkspace","btnAccountBackup"])document.getElementById(id).addEventListener("click",()=>{if(state.locked)return;closeModal("accountModal",false);openModal("dataModal");if(id==="btnAccountBackup")requestAnimationFrame(()=>document.getElementById("btnExportJson").scrollIntoView({block:"nearest"}));});
+      document.querySelector(".featured-shelf").addEventListener("click",e=>{const btn=e.target.closest("[data-feature-view]");if(btn&&!state.locked)setView(btn.dataset.featureView,true);});
+      document.getElementById("platformNav").addEventListener("click",e=>{const btn=e.target.closest("[data-platform-view]");if(!btn||state.locked)return;if(btn.dataset.platformView==="search")openSearch();else setView(btn.dataset.platformView,true);});
 
       function selectView(btn){if(!btn||state.locked)return;setView(btn.dataset.view,true);}
       document.getElementById("viewSwitcher").addEventListener("click",e=>selectView(e.target.closest(".seg-btn")));
@@ -2000,7 +2174,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
         if(state.locked)return;
         try{
           const raw=localStorage.getItem(LEGACY_STORAGE_KEY);
-          if(!raw){showToast("No older data on this site. Export a backup from your former SOW Hub.");return;}
+          if(!raw){showToast("No older data on this site. Export a backup from your former UiTM SOW Hub.");return;}
           const parsed=JSON.parse(raw);
           if(!parsed.semester)parsed.semester=cloneData(STARTER_DATA.semester);
           const checked=window.SOWSync?.validate ? window.SOWSync.validate(parsed):validateWorkspace(parsed);
@@ -2042,7 +2216,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       if(state.locked){closeAllModals();setDockCollapsed(false);}
       const shell=document.getElementById("workspaceBody");
       shell.classList.toggle("locked-shell",state.locked);shell.inert=state.locked;
-      for(const id of ["btnOpenAddItem","btnOpenSowModal","btnOpenDataModal"])document.getElementById(id).disabled=state.locked;
+      for(const id of ["btnOpenAddItem","btnOpenSowModal","btnOpenDataModal","btnAccountWorkspace","btnAccountBackup"])document.getElementById(id).disabled=state.locked;
     }
     window.SOWHub=Object.freeze({getData:()=>state.data,replaceData,loadGuest:loadData,saveGuest,newWorkspace,setLocked,notify:showToast});
     (function init(){

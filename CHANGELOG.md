@@ -1,16 +1,24 @@
-# Revision history
+# Coursework revision history
 
-These are preview revisions on the redesign branch, not production releases. The original site remains unchanged. Google sign-in is disabled in previews until the dedicated Firebase provider is configured.
+Version labels below describe actual development milestones retrospectively; they are not invented historical GitHub releases. The first public release candidate retains the original project history.
 
-## Revision 4 — 26 December 2026
+## v1.0.0-rc.1 · Revision 5 — 26 December 2026
+
+- Rebranded UiTM SOW Hub to **Coursework** and prepared `coursework-app.pages.dev` as its standalone free address.
+- Responsive iPhone, iPad and Mac layouts: touch-specific pill sizes, compact iPhone dock, tablet split navigation, Mac inset glass sidebar and wide accessory bar. System light/dark appearance preserved.
+- Rebuilt the Account sheet, added privacy information, and included original notebook/check branding, app icons, manifest and social preview banner.
+- Configured Google sign-in on the dedicated Firebase Spark project with per-account Firestore rules; the provider, domain and synthetic access-rule checks were verified. Actual OAuth and cross-device live syncing still require a real browser round trip before stable release.
+- [Coursework live address](https://coursework-app.pages.dev/)
+
+## v0.3.0-beta.3 · Revision 4 — 26 December 2026
 
 - Smoothed the glass dock's collapse/expand timing and navigation, sheet and toast transitions while preserving reduced-motion behavior.
 - Refined the empty next-assessment calendar/check mark and the Apple Music-inspired palette.
 - Appearance now follows the device's system light/dark mode and reacts to changes automatically, rather than retaining a manual preference.
 - All existing planner functions and the private-account adapter remain intact. Google sign-in is still disabled in preview until provider setup is verified.
-- [Latest preview](https://sow-hub-redesign.sow-hub-app.pages.dev/)
+- [Archived preview](https://96df6e64.sow-hub-app.pages.dev/) · [Source](https://github.com/okkyuii/uitm-sow-hub/commit/3de0823cfb277425ab2555613f6eb02025b7a8b7)
 
-## Revision 3 — 26 December 2026
+## v0.3.0-beta.2 · Revision 3 — 26 December 2026
 
 - Rebuilt the visual composition around iOS 26 Apple Music: black-first content surface, system typography, blue active controls, Library-style rows, course-art shelves and dedicated Search categories.
 - Added an adaptive floating glass dock with next-assessment accessory, a collapsed active-tab/assessment/search arrangement, and smooth expansion on upward scroll, selection or focus.
@@ -18,13 +26,13 @@ These are preview revisions on the redesign branch, not production releases. The
 - Improved search for courses without assessments, very small screen header behavior and dock behavior on viewport-height changes.
 - [Archived preview](https://e2c13dbb.sow-hub-app.pages.dev/) · [Source](https://github.com/okkyuii/uitm-sow-hub/commit/158723522664dd37a18b35df8feb9ff52c0d7fab)
 
-## Revision 2 — 26 December 2026
+## v0.3.0-beta.1 · Revision 2 — 26 December 2026
 
 - Reworked the preview into a compact macOS-style sidebar and toolbar, system typography and assessment groups.
 - Refined filter controls, focus and mobile navigation; removed duplicated week labels.
 - [Archived preview](https://ff384f65.sow-hub-app.pages.dev/) · [Source](https://github.com/okkyuii/uitm-sow-hub/commit/cd6fb0621893efeee3cecfaa6effd8b1d775f89b)
 
-## Revision 1 — 26 December 2026
+## v0.2.0-alpha.1 · Revision 1 — 26 December 2026
 
 - Restructured original planner into responsive views with a clean empty workspace and optional sanitized sample.
 - Added custom semesters, safe workspace import/export, and an isolated per-account sync module with Firestore ownership rules.
@@ -32,3 +40,8 @@ These are preview revisions on the redesign branch, not production releases. The
 - [Archived preview](https://a0e2f46d.sow-hub-app.pages.dev/) · [Source](https://github.com/okkyuii/uitm-sow-hub/commit/f6eb2b91cab3499c0c2e53ad37ead7d18ee949e4)
 
 Independent student project; verify coursework dates with official university sources.
+
+## v0.1.0-alpha.1 · Original planner
+
+- Original independent UiTM SOW Hub, a static browser-based academic dashboard on GitHub Pages.
+- [Original source milestone](https://github.com/okkyuii/uitm-sow-hub/commit/4c2f25bab3068ace025e0335a3ebca92894ab3b5)

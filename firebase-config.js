@@ -1,5 +1,11 @@
-/* Copy ONLY the public Firebase Web App configuration into this object.
- * Never place OAuth client secrets, service-account keys or admin credentials
- * in this file. Until configured, SOW Hub runs in honest guest-only mode.
+/* SOW Hub dedicated Spark project public Web SDK configuration.
+ * Google provider enabled and verified on the no-cost Spark plan.
+ * Provider activation and exact authorized domain were verified in Firebase Console.
+ * No private OAuth client secret or service-account credential is included.
  */
-export const firebaseConfig = null;
+export const firebaseConfig = {
+  apiKey: "AIzaSyC9EZsYZAMoW_fXgmSKagW2PI5yGjymG5o",
+  authDomain: "sow-hub-d3cbc.firebaseapp.com",
+  projectId: "sow-hub-d3cbc",
+  appId: "1:633470006663:web:1f70623ee12fa85ef30f22"
+};
