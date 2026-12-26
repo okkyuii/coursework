@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest a useful improvement for students.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe a student workflow using fictional examples. Do not include personal course data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would this help you do?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested experience
+      description: Explain how you would expect it to work on your device.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or references
+      description: Optional examples or links.

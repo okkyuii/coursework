@@ -1,0 +1,37 @@
+name: Bug report
+description: Report a reproducible problem with Coursework.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Coursework. Use fictional data when describing the issue. **Do not include personal details, real course records, backup files, credentials, or security vulnerabilities in a public issue.**
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Use a guest workspace or non-identifying sample data.
+      placeholder: |
+        1. Open Coursework
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "iPhone / Safari, Mac / Chrome, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: visuals
+    attributes:
+      label: Optional screenshots
+      description: Crop or redact any private information before attaching.
