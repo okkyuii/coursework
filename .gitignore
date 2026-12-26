@@ -1,0 +1,13 @@
+# Local configuration, credentials and private backups (never commit them).
+.env
+.env.*
+!.env.example
+*.backup.json
+*-SOW-backup.json
+private-backups/
+coursework-private-import/
+node_modules/
+.DS_Store
+.firebase/
+firebase-debug.log*
+*service-account*.json

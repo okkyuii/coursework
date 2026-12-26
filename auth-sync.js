@@ -136,6 +136,7 @@ function subscribe(lease) {
 }
 function changeUser(nextUser) {
   const previous=user;const unsaved=hasUnsaved();
+  if((previous?.uid||null)!==(nextUser?.uid||null))hub.clearPrivateDrafts?.();
   clearSession(); user=nextUser||null; authBusy=false;
   if (!user) {
     showGuest();
@@ -317,11 +318,11 @@ if(!configured) {
     provider.setCustomParameters({prompt:'select_account'});
     enabled=true;
     authSdk.onAuthStateChanged(auth,changeUser,()=>{
-      enabled=false;clearSession();user=null;
+      enabled=false;if(user)hub.clearPrivateDrafts?.();clearSession();user=null;
       showGuest('Guest mode · Google sign-in unavailable');
     });
   } catch {
-    enabled=false;clearSession();user=null;
+    enabled=false;if(user)hub.clearPrivateDrafts?.();clearSession();user=null;
     showGuest('Guest mode · Google sign-in unavailable');
   }
 }

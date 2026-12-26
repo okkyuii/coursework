@@ -2,6 +2,14 @@
 
 Version labels below describe actual development milestones retrospectively; they are not invented historical GitHub releases. The first public release candidate retains the original project history.
 
+## v1.0.0-rc.2 · Revision 6 — 26 December 2026
+
+- Added a month-first calendar with a complete agenda, month navigation and a preserved weekly view. Confirmed and provisional dates are distinguished so no assessment is mistaken for a confirmed deadline.
+- Strengthened workspace privacy: clear retained editor drafts and dynamic controls on account changes, prevent unfinished imports crossing account boundaries, and add browser frame protection.
+- Refined repository presentation and added explicit ignore rules for local credentials and private backups.
+- Preserved Google sign-in, the existing dedicated free-tier database, user workspaces and prior release history.
+- [Coursework live address](https://coursework-app.pages.dev/)
+
 ## v1.0.0-rc.1 · Revision 5 — 26 December 2026
 
 - Rebranded UiTM SOW Hub to **Coursework** and prepared `coursework-app.pages.dev` as its standalone free address.

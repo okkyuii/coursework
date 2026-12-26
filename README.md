@@ -1,59 +1,56 @@
 <a href="https://coursework-app.pages.dev/"><img src="social-banner.jpg" width="100%" alt="Coursework — Your semester, organized." /></a>
 
+<p align="center"><img src="coursework-icon-192.png" width="72" height="72" alt="" /></p>
 <h1 align="center">Coursework</h1>
-<p align="center"><strong>Your semester, organized.</strong><br>One place for courses, deadlines and everything in between.</p>
+<p align="center"><strong>Your semester, organized.</strong><br>Courses, deadlines and progress. All in one place.</p>
 
-<p align="center"><a href="https://github.com/okkyuii/coursework/releases/tag/v1.0.0-rc.1"><img src="https://img.shields.io/badge/version-1.0.0%20RC.1-e83b59?style=flat" alt="Version 1.0.0 release candidate 1"></a> <img src="https://img.shields.io/badge/revision-05-98989f?style=flat" alt="Revision 5"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-616161?style=flat" alt="MIT code license"></a></p>
+<p align="center"><a href="https://coursework-app.pages.dev/"><strong>Open Coursework ↗</strong></a> &nbsp;·&nbsp; <a href="https://github.com/okkyuii/coursework/releases">Releases</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">What's new</a></p>
 
-<p align="center"><a href="https://coursework-app.pages.dev/"><strong>Open Coursework ↗</strong></a> &nbsp;·&nbsp; <a href="https://github.com/okkyuii/coursework/releases">Releases</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">History</a></p>
+<p align="center"><a href="https://github.com/okkyuii/coursework/releases/tag/v1.0.0-rc.2"><img src="https://img.shields.io/badge/version-1.0.0%20RC.2-e83b59?style=flat" alt="Version 1.0.0 RC.2"></a> <img src="https://img.shields.io/badge/revision-06-98989f?style=flat" alt="Revision 6"> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-616161?style=flat" alt="MIT code license"></a></p>
 
 ---
 
 ## Make room for what matters.
 
-Coursework is an independent academic planner, originally UiTM SOW Hub. Organize your semester, follow upcoming assignments, and mark work complete without losing your place.
+Coursework is an independent academic planner, originally UiTM SOW Hub. See your entire semester at a glance, stay on top of your next deadline, and keep your progress wherever you study.
 
 | | |
 | :--- | :--- |
-| **Your library** | Organize courses and schemes of work. |
-| **Your schedule** | Browse weekly plans and deadlines, or search across assessments. |
-| **Your progress** | Check off tasks and keep the next assessment in view. |
-| **Your workspace** | Use guest mode or sign in with Google to save separately scoped progress. |
-| **Your data** | Import, export or start fresh with a blank workspace. |
+| **Calendar** | A month-at-a-glance planner, complete dated agenda and clearly labeled dates to confirm. |
+| **Library** | Keep your courses and schemes of work together. |
+| **Tasks** | See assessments, track completion and focus on what comes next. |
+| **Search** | Find coursework by course, title or assessment category. |
+| **Account** | Sign in with Google for a private workspace, or continue as a guest. |
 
-## Made for the screen you're on.
+## Designed around your device.
 
-- **iPhone** — a floating, adaptive Liquid Glass tab bar and next-assessment accessory.
-- **iPad** — responsive navigation, wider content shelves and comfortable touch targets.
-- **Mac** — inset translucent sidebar, spacious shelves and a centered floating control.
+**iPhone** — adaptive floating navigation and a next-assessment accessory.
 
-The interface follows system appearance and respects reduced motion. Its design takes inspiration from iOS 26/27 Apple Music while keeping the original academic identity.
+**iPad** — wider content shelves, spacious touch controls and an adaptive sidebar.
 
-## Privacy by workspace.
+**Mac** — inset translucent sidebar and a wider floating control bar.
 
-Guest data stays in your browser. Signed-in workspaces use a dedicated Firebase Spark database with owner-only access rules. The Google provider and domain are verified; full live sign-in and cross-device sync testing is pending for the stable release.
+Light and dark appearance follow your system. Reduced-motion preferences are respected. Inspired by Apple Music, with an original academic identity.
+
+## Private by design.
+
+Guest progress stays in your browser. Google-signed-in workspaces use a dedicated Firebase Spark database with owner-only access rules. Signing out or switching accounts clears previous drafts; backup imports are scoped to the originating workspace.
 
 [Privacy information](https://coursework-app.pages.dev/privacy.html) · [Authentication setup](AUTH-SETUP.md)
 
 ## Development
 
-Serve the repository root using a static HTTP server.
+A static HTML, CSS and JavaScript app, hosted on Cloudflare Pages. Serve the repository root with a static HTTP server, or run the deterministic account synchronization checks:
 
 ```sh
 node test-auth-sync.mjs
 ```
 
-The deterministic tests cover account isolation, checkbox synchronization, validation and conflict handling. The production frontend is hosted on Cloudflare Pages; the old GitHub Pages deployment has been retired.
-
-## Identity
-
-<img src="coursework-icon-192.png" width="64" height="64" alt="Coursework app icon" />
-
-Original notebook-and-checkmark icon. [App manifest](manifest.webmanifest) · [Share banner](social-banner.jpg)
+The repository preserves its original development history. See [the changelog](CHANGELOG.md) for actual milestones, previews and release notes.
 
 ---
 
-<p align="center"><sub>Coursework · v1.0.0 RC.1 · Revision 05</sub></p>
-<p align="center"><sub>Independent student project. Not affiliated with Apple or UiTM. Confirm academic dates with official sources.</sub></p>
+<p align="center"><sub>Coursework · v1.0.0 RC.2 · Revision 06</sub></p>
+<p align="center"><sub>Independent student project. Not affiliated with Apple or UiTM.<br>Confirm assessment dates with official academic sources.</sub></p>
 
 Original code is licensed under the [MIT License](LICENSE). Third-party assets, course materials, personal data and branding are excluded.

@@ -582,6 +582,59 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
 [data-theme="light"] .account-panel{background:#f2f2f7}
 [data-theme="light"] .account-group,[data-theme="light"] .account-identity{background:#fff}
 @media(max-width:640px){.account-overlay{padding:10px 0 0}.account-panel{max-width:none;width:100%;max-height:calc(100dvh - 12px);min-height:min(86dvh,650px);padding:22px 20px max(28px,env(safe-area-inset-bottom));border-radius:32px 32px 0 0;border-bottom:0}.account-header .modal-title{font-size:27px}.account-group{margin-top:4px}.account-caption{padding-bottom:28px}}
+
+/* Revision 6: month planner, accessible dates, complete monthly agenda. */
+.calendar-view-toolbar{display:flex;justify-content:flex-end;align-items:center;margin:0 0 13px}
+.calendar-view-mode{display:flex;gap:2px;background:var(--group-surface);border:1px solid var(--divider);padding:3px;border-radius:10px}
+.calendar-view-mode button{border:0;min-height:33px;padding:7px 16px;background:transparent;color:var(--text-secondary);font-size:13px;font-weight:550;border-radius:7px}
+.calendar-view-mode button[aria-pressed="true"]{background:var(--hover);color:var(--text-primary);font-weight:650}
+.month-calendar{border:1px solid var(--divider);border-radius:18px;background:var(--main-surface);overflow:hidden;padding:16px}
+.calendar-month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.calendar-month-head h3{font-weight:730;font-size:clamp(21px,3vw,30px);letter-spacing:-.045em}
+.calendar-month-controls{display:flex;align-items:center;gap:4px;flex:none}
+.calendar-arrow,.calendar-today{border:0;border-radius:11px;background:var(--subtle);color:var(--accent);height:42px;min-width:42px;display:grid;place-items:center;font-size:23px;line-height:1;font-weight:550}
+.calendar-today{font-size:13px;padding:0 12px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--divider);border-left:1px solid var(--divider)}
+.calendar-weekday{color:var(--text-secondary);text-align:center;font-size:12px;font-weight:600;padding:7px 0;border-right:1px solid var(--divider);border-bottom:1px solid var(--divider)}
+.calendar-day,.calendar-blank{position:relative;min-width:0;min-height:94px;border:0;border-right:1px solid var(--divider);border-bottom:1px solid var(--divider);background:transparent;color:var(--text-primary);padding:5px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.calendar-blank{background:var(--subtle)}
+.calendar-day-number{font:600 14px/1 var(--font-sans);display:grid;place-items:center;width:25px;height:25px;border-radius:50%;flex:none;align-self:flex-start}
+.calendar-day.today .calendar-day-number{color:var(--text-primary);background:var(--accent)}
+[data-theme="light"] .calendar-day.today .calendar-day-number{color:white}
+[data-theme="dark"] .calendar-day.today .calendar-day-number{color:#121212}
+.calendar-day.selected{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.calendar-day:focus-visible{outline-offset:-3px}
+.calendar-marks{display:none}.calendar-cell-labels{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:100%}
+.calendar-cell-label{display:block;font-size:10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--event-color);border-radius:3px;padding:2px 4px;background:var(--subtle);font-weight:550}
+.calendar-cell-label.is-window{border-left-style:dashed}
+.calendar-cell-label.is-done{opacity:.65;text-decoration:line-through}
+.calendar-more{font-size:10px;color:var(--text-muted);line-height:1}
+.calendar-cell-count{display:none;font-size:10px;color:var(--text-secondary)}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 9px;font-size:11px;color:var(--text-secondary)}
+.calendar-legend span{display:flex;align-items:center;gap:5px}
+.calendar-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--event-color,var(--accent));flex:none}
+.calendar-dot.is-window{background:transparent;border:1.5px solid var(--event-color,var(--accent))}
+.calendar-dot.is-done{opacity:.45}
+.calendar-helper{font-size:12px;color:var(--text-secondary);line-height:1.55;margin:8px 0 10px}
+.calendar-selection{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px;border-radius:10px;background:var(--subtle);margin-top:10px}
+.calendar-selection>div{display:flex;flex-direction:column;flex:1;min-width:135px}
+.calendar-selection strong{font-size:14px}.calendar-selection span{font-size:12px;color:var(--text-secondary)}
+.calendar-selection .btn{min-height:39px;font-size:12px}
+.calendar-month-agenda,.calendar-undated{margin-top:28px}
+.calendar-agenda-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.calendar-agenda-title h2{font-size:23px;font-weight:700;letter-spacing:-.035em}
+.calendar-agenda-title>span{font-size:12px;color:var(--text-secondary);text-align:right}
+.calendar-agenda-day{margin:0 0 15px;padding:0 0 8px;border-bottom:1px solid var(--divider);border-radius:10px}
+.calendar-agenda-day.is-selected{box-shadow:inset 3px 0 0 var(--accent);background:var(--accent-soft);padding-inline:10px}
+.calendar-agenda-head{display:flex;align-items:center;gap:10px;min-height:43px;padding:5px 2px}
+.calendar-agenda-number{font-size:21px;font-weight:700;color:var(--accent);min-width:27px;letter-spacing:-.045em}
+.calendar-agenda-head h3{font-size:14px;font-weight:650;flex:1}
+.calendar-agenda-head>span:last-child{font-size:12px;color:var(--text-secondary)}
+.calendar-window-label{font-size:11px;color:var(--text-secondary);padding:6px 0 1px;font-weight:550}
+@media(hover:hover){.calendar-day:hover,.calendar-arrow:hover,.calendar-today:hover{background:var(--hover)}}
+@media(max-width:1050px){.calendar-day,.calendar-blank{min-height:75px}.calendar-cell-labels{display:none}.calendar-marks{display:flex;align-items:center;gap:3px;flex-wrap:wrap}.calendar-cell-count{display:block}.calendar-cell-count:empty{display:none}}
+@media(max-width:640px){.month-calendar{padding:9px;border-radius:15px}.calendar-month-head{margin-bottom:9px;padding:0 2px}.calendar-month-head h3{font-size:21px}.calendar-arrow,.calendar-today{height:40px;min-width:34px}.calendar-today{padding:0 8px}.calendar-day,.calendar-blank{min-height:62px;padding:3px;gap:2px;align-items:center}.calendar-day-number{width:23px;height:23px;align-self:center;font-size:13px}.calendar-weekday{font-size:10px;padding:6px 0}.calendar-dot{width:6px;height:6px}.calendar-marks{gap:2px;justify-content:center}.calendar-more{font-size:9px}.calendar-cell-count{font-size:9px}.calendar-agenda-title h2{font-size:21px}.calendar-legend{font-size:10px;gap:6px 9px}.calendar-view-toolbar{margin-bottom:10px}}
+
 </style>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="./favicon.png" type="image/png"><link rel="apple-touch-icon" href="./coursework-icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="application-name" content="Coursework"><meta name="apple-mobile-web-app-title" content="Coursework"><meta name="description" content="Your semester, organized. An independent academic planner."><meta property="og:type" content="website"><meta property="og:title" content="Coursework"><meta property="og:description" content="Your semester, organized."><meta property="og:url" content="https://coursework-app.pages.dev/"><meta property="og:image" content="https://coursework-app.pages.dev/social-banner.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Coursework — a clearer view of your semester, with a crimson notebook and checkmark icon."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://coursework-app.pages.dev/social-banner.jpg">
 </head>
@@ -798,7 +851,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <form id="itemForm">
+      <form id="itemForm" autocomplete="off">
         <input type="hidden" id="itemId" />
         <div class="form-grid">
           <div class="form-group">
@@ -870,7 +923,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       </div>
 
       <div id="sowTabCourse">
-        <form id="courseForm">
+        <form id="courseForm" autocomplete="off">
           <div class="form-grid">
             <div class="form-group full">
               <label class="form-label" for="courseSelectExisting">Edit Existing Course or Create New</label>
@@ -933,7 +986,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
 
         <div class="form-group">
           <label class="form-label" for="bulkQuickPaste">Or Quick-Paste Lines (Format: <code>Title | Auto | 2027-01-20 | Test | 20% | Notes</code>)</label>
-          <textarea class="form-control" id="bulkQuickPaste" maxlength="150000" placeholder="Quiz 1 | Auto | 2027-01-22 | Test | 10% | Chapters 1–2&#10;Group Assignment | Auto | 2027-02-04 | Group Project | 30% | Report + slides"></textarea>
+          <textarea class="form-control" id="bulkQuickPaste" autocomplete="off" maxlength="150000" placeholder="Quiz 1 | Auto | 2027-01-22 | Test | 10% | Chapters 1–2&#10;Group Assignment | Auto | 2027-02-04 | Group Project | 30% | Report + slides"></textarea>
         </div>
 
         <div class="modal-footer">
@@ -957,7 +1010,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
         <p>Guest edits are saved in this browser. When Google cloud sign-in is connected, your account gets its own private workspace; other students cannot access it. The Firebase project administrator can access stored data, and it is not end-to-end encrypted. Export a backup at any time and sign out when you finish. Do not store confidential information.</p>
         <section>
           <h3>Semester calendar</h3>
-          <form id="semesterForm">
+          <form id="semesterForm" autocomplete="off">
             <div class="form-grid">
               <div class="form-group full"><label class="form-label" for="semesterName">Semester name</label><input class="form-control" id="semesterName" maxlength="100" placeholder="e.g., Semester 2" required /></div>
               <div class="form-group"><label class="form-label" for="semesterStart">First day</label><input class="form-control" type="date" id="semesterStart" required /></div>
@@ -1108,6 +1161,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       ]
     };
 
+    let workspaceEpoch = 0;
     let state = {
       data: loadData(),
       view: "chronological",
@@ -1116,6 +1170,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       categoryFilter: "ALL",
       search: "",
       pastCollapsed: true,
+      calendarMode: "month",calendarMonth: null,calendarDay: null,
       deleteArmedId: null,
       resetArmed: false,
       locked: false,
@@ -1484,9 +1539,9 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
     }
     function renderView() {
       const stage=document.getElementById("viewStage"),items=getFilteredItems();
-      const labels={weekly:"Weekly planner",chronological:"Upcoming",split:"Assessments",courses:state.courseFilter==="ALL"?"Courses":getCourse(state.courseFilter).name,search:state.search.trim()||state.categoryFilter!=="ALL"||state.courseFilter!=="ALL"?"Results":"Browse categories"};
+      const labels={weekly:state.calendarMode==="week"?"Weekly planner":"Monthly calendar",chronological:"Upcoming",split:"Assessments",courses:state.courseFilter==="ALL"?"Courses":getCourse(state.courseFilter).name,search:state.search.trim()||state.categoryFilter!=="ALL"||state.courseFilter!=="ALL"?"Results":"Browse categories"};
       document.getElementById("introHeading").textContent=TAB_LABELS[state.view]||"Home";
-      document.getElementById("homeSubtitle").textContent=state.view==="search"?"Find coursework by course or assessment type":state.view==="courses"?"Your course library":state.view==="weekly"?"Your semester, week by week":state.view==="split"?"Coursework and exams":"Your academic library";
+      document.getElementById("homeSubtitle").textContent=state.view==="search"?"Find coursework by course or assessment type":state.view==="courses"?"Your course library":state.view==="weekly"?"Assessments, exams and coursework by date":state.view==="split"?"Coursework and exams":"Your academic library";
       document.getElementById("homeOverview").hidden=state.view!=="chronological";
       document.getElementById("workspaceBody").classList.toggle("search-view",state.view==="search");
       document.getElementById("searchSection").classList.toggle("search-active",state.view==="search");
@@ -1496,14 +1551,88 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       stage.setAttribute("aria-labelledby",state.view==="search"?"introHeading":"tab-"+state.view);
       updateDockUI();
       if(state.view==="search"){renderSearchView(stage,items);return;}
+      if(state.view==="weekly"){renderCalendarView(stage,items);return;}
       if(!state.data.courses.length){
         stage.innerHTML=`<section class="empty-state stagger-in"><strong>No courses yet</strong><p>Add your courses, or use a sample timetable as a starting point.</p><div class="empty-state-actions"><button class="btn btn-primary" type="button" data-start-course>Add a course</button><button class="btn" type="button" data-open-settings>Explore starter template</button></div></section>`;
         return;
       }
-      if(state.view==="weekly")renderWeeklyView(stage,items);
-      else if(state.view==="chronological")renderChronologicalView(stage,items);
+      if(state.view==="chronological")renderChronologicalView(stage,items);
       else if(state.view==="split")renderSplitView(stage,items);
       else if(state.view==="courses"){if(state.courseFilter==="ALL")renderLibraryIndex(stage,items);else renderCoursesView(stage,items);}
+    }
+
+    function calendarMonthDate(){
+      const current=state.calendarMonth&&validDate(state.calendarMonth)?parseLocalDate(state.calendarMonth):getStartOfToday();
+      current.setDate(1);return current;
+    }
+    function calendarClassification(item){
+      const label=String(item.displayDate||"").trim();
+      if(!validDate(item.date)||/\b(?:TBC|TBD|to be confirmed|to be determined|date pending|not announced|undated)\b/i.test(label))return "unconfirmed";
+      const range=calendarDateWindow(label,item.date);
+      if(range||/\bweeks?\s+\d+\b/i.test(label))return "window";
+      return "dated";
+    }
+    // Existing workspaces retain ISO planning dates. A range/academic week is
+    // not an exact assessment deadline, so the calendar labels it as provisional.
+    function calendarDateWindow(label,anchor){
+      const match=label.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?\s*(?:[–—-]|\bor\b|\bto\b)\s*(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?/i);
+      if(!match)return null;
+      const fallback=Number(String(anchor).slice(0,4));
+      let y1=Number(match[3]||match[6]||fallback),y2=Number(match[6]||match[3]||fallback);
+      if(!match[3]&&Number(match[2])>Number(match[5]))y1--;
+      if(!match[6]&&match[3]&&Number(match[2])>Number(match[5]))y2++;
+      const date=(y,m,d)=>String(y).padStart(4,"0")+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+      const start=date(y1,match[2],match[1]),end=date(y2,match[5],match[4]);
+      return validDate(start)&&validDate(end)&&start<=end?{start,end}:null;
+    }
+    function calendarControls(){
+      return '<div class="calendar-view-toolbar"><div class="calendar-view-mode" role="group" aria-label="Calendar view"><button type="button" data-calendar-action="month" aria-pressed="'+(state.calendarMode==="month")+'">Month</button><button type="button" data-calendar-action="week" aria-pressed="'+(state.calendarMode==="week")+'">Week</button></div></div>';
+    }
+    function renderCalendarView(stage,items){
+      if(state.calendarMode==="week"){
+        renderWeeklyView(stage,items);
+        stage.insertAdjacentHTML("afterbegin",calendarControls());
+        return;
+      }
+      const first=calendarMonthDate(),year=first.getFullYear(),month=first.getMonth();
+      const last=new Date(year,month+1,0),startIso=isoLocal(first),endIso=isoLocal(last),today=isoLocal(getStartOfToday());
+      const title=first.toLocaleDateString("en-MY",{month:"long",year:"numeric"});
+      const grouped=new Map(),undated=[],overlapping=[];
+      const sorted=[...items].sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.course.localeCompare(b.course)||a.title.localeCompare(b.title));
+      for(const item of sorted){
+        const kind=calendarClassification(item);
+        if(kind==="unconfirmed"){undated.push(item);continue;}
+        if(item.date>=startIso&&item.date<=endIso){
+          if(!grouped.has(item.date))grouped.set(item.date,[]);
+          grouped.get(item.date).push({item,kind});
+        }else if(kind==="window"){
+          const range=calendarDateWindow(String(item.displayDate||""),item.date);
+          if(range&&range.start<=endIso&&range.end>=startIso)overlapping.push(item);
+        }
+      }
+      const total=[...grouped.values()].reduce((n,rows)=>n+rows.length,0), count=total+overlapping.length;
+      document.getElementById("viewCount").textContent=count+" assessment"+(count===1?"":"s")+" this month";
+      const dayNames=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+      const before=(first.getDay()+6)%7,days=last.getDate(),after=(7-(before+days)%7)%7;
+      const selected=state.calendarDay&&state.calendarDay>=startIso&&state.calendarDay<=endIso?state.calendarDay:null;
+      let grid=dayNames.map(day=>'<span class="calendar-weekday">'+day+'</span>').join("");
+      for(let j=0;j<before;j++)grid+='<span class="calendar-blank" aria-hidden="true"></span>';
+      for(let d=1;d<=days;d++){
+        const date=isoLocal(new Date(year,month,d)),entries=grouped.get(date)||[],done=entries.filter(x=>x.item.completed).length,windowCount=entries.filter(x=>x.kind==="window").length;
+        const label=new Date(year,month,d).toLocaleDateString("en-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+", "+entries.length+" assessment"+(entries.length===1?"":"s")+(windowCount?", "+windowCount+" planning date"+(windowCount===1?"":"s"):"")+(done?", "+done+" completed":"");
+        const marks=entries.slice(0,3).map(({item,kind})=>'<span class="calendar-dot '+(kind==="window"?"is-window ":"")+(item.completed?"is-done":"")+'" style="--event-color:'+getAccentHex(getCourse(item.course).accent)+'" aria-hidden="true"></span>').join("");
+        const labels=entries.slice(0,2).map(({item,kind})=>'<span class="calendar-cell-label '+(item.completed?"is-done ":"")+(kind==="window"?"is-window":"")+'" style="--event-color:'+getAccentHex(getCourse(item.course).accent)+'">'+escapeHtml(item.course)+' · '+escapeHtml(item.title)+'</span>').join("");
+        grid+='<button type="button" class="calendar-day '+(date===today?"today ":"")+(date===selected?"selected":"")+'" data-calendar-day="'+date+'" aria-pressed="'+(date===selected)+'" '+(date===today?'aria-current="date" ':'')+'aria-label="'+escapeHtml(label)+'"><span class="calendar-day-number">'+d+'</span><span class="calendar-marks">'+marks+(entries.length>3?'<span class="calendar-more">+'+(entries.length-3)+'</span>':"")+'</span><span class="calendar-cell-labels">'+labels+(entries.length>2?'<span class="calendar-more">+'+(entries.length-2)+' more</span>':"")+'</span>'+(entries.length?'<span class="calendar-cell-count">'+entries.length+'</span>':"")+'</button>';
+      }
+      for(let j=0;j<after;j++)grid+='<span class="calendar-blank" aria-hidden="true"></span>';
+      const selectedCount=selected?(grouped.get(selected)||[]).length:0;
+      const renderEntry=({item,kind})=>(kind==="window"?'<div class="calendar-window-label">Planning date · confirm exact date</div>':"")+renderItemRow(item);
+      const agenda=[...grouped.entries()].map(([date,rows])=>{
+        const day=parseLocalDate(date),heading=day.toLocaleDateString("en-MY",{weekday:"long",day:"numeric",month:"short"});
+        return '<section class="calendar-agenda-day '+(date===selected?"is-selected":"")+'" data-agenda-date="'+date+'"><header class="calendar-agenda-head"><span class="calendar-agenda-number">'+day.getDate()+'</span><h3>'+escapeHtml(heading)+'</h3><span>'+rows.length+' item'+(rows.length===1?"":"s")+'</span></header><div class="item-list">'+rows.map(renderEntry).join("")+'</div></section>';
+      }).join("");
+      const selection=selected?'<div class="calendar-selection" aria-live="polite"><div><strong>'+escapeHtml(parseLocalDate(selected).toLocaleDateString("en-MY",{weekday:"long",day:"numeric",month:"long"}))+'</strong><span>'+selectedCount+' assessment'+(selectedCount===1?"":"s")+' · highlighted below</span></div><button type="button" data-calendar-action="add" class="btn">Add assessment</button><button type="button" class="shelf-link" data-calendar-action="clear-day">Clear</button></div>':'<p class="calendar-helper">Select a day to highlight it in the agenda, or add an assessment for that date.</p>';
+      stage.innerHTML=calendarControls()+'<section class="month-calendar" aria-label="'+escapeHtml(title)+' calendar"><header class="calendar-month-head"><h3 aria-live="polite">'+escapeHtml(title)+'</h3><div class="calendar-month-controls"><button type="button" class="calendar-arrow" data-calendar-action="prev" aria-label="Previous month">‹</button><button type="button" class="calendar-today" data-calendar-action="today">Today</button><button type="button" class="calendar-arrow" data-calendar-action="next" aria-label="Next month">›</button></div></header><div class="calendar-grid" role="group" aria-label="'+escapeHtml(title)+' dates">'+grid+'</div><div class="calendar-legend"><span><i class="calendar-dot"></i>Assessment</span><span><i class="calendar-dot is-window"></i>Planning date / date window</span><span><i class="calendar-dot is-done"></i>Completed</span></div>'+selection+'</section><section class="calendar-month-agenda" aria-label="Complete monthly agenda"><header class="calendar-agenda-title"><h2>All of '+escapeHtml(title)+'</h2><span>'+count+' assessment'+(count===1?"":"s")+'</span></header>'+(agenda||'<div class="empty-state"><strong>No assessments dated this month</strong><p>Choose another month or add coursework.</p></div>')+(overlapping.length?'<section class="calendar-agenda-day"><header class="calendar-agenda-head"><h3>Other date windows in this month</h3><span>'+overlapping.length+'</span></header><div class="item-list">'+overlapping.map(item=>renderEntry({item,kind:"window"})).join("")+'</div></section>':"")+'</section><section class="calendar-undated" aria-label="Date to confirm"><header class="calendar-agenda-title"><h2>Date to confirm</h2><span>'+undated.length+'</span></header><p class="calendar-helper">Assessments without a confirmed date. They stay visible here regardless of the month.</p>'+(undated.length?'<div class="item-list">'+undated.map(renderItemRow).join("")+'</div>':'<div class="empty-state">No assessments explicitly marked TBC or undated.</div>')+'</section>';
     }
 
     function renderWeeklyView(stage,items){
@@ -1955,6 +2084,16 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
 
       document.getElementById("viewStage").addEventListener("click", e => {
         if(state.locked)return;
+        const cal=e.target.closest("[data-calendar-action]");
+        if(cal){const action=cal.dataset.calendarAction;
+          if(action==="month"||action==="week"){state.calendarMode=action;renderView();document.querySelector('[data-calendar-action="'+action+'"]')?.focus({preventScroll:true});}
+          else if(action==="prev"||action==="next"){const current=calendarMonthDate();current.setMonth(current.getMonth()+(action==="prev"?-1:1));state.calendarMonth=isoLocal(current);state.calendarDay=null;renderView();document.querySelector('[data-calendar-action="'+action+'"]')?.focus({preventScroll:true});}
+          else if(action==="today"){state.calendarMonth=null;state.calendarDay=isoLocal(getStartOfToday());renderView();document.querySelector('[data-calendar-action="today"]')?.focus({preventScroll:true});}
+          else if(action==="clear-day"){state.calendarDay=null;renderView();document.querySelector('[data-calendar-action="today"]')?.focus({preventScroll:true});}
+          else if(action==="add"){openAddOrEditItem();if(state.calendarDay)document.getElementById("itemDate").value=state.calendarDay;}
+          return;}
+        const day=e.target.closest("[data-calendar-day]");
+        if(day&&validDate(day.dataset.calendarDay)){state.calendarDay=day.dataset.calendarDay;renderView();const target=document.querySelector('[data-calendar-day="'+state.calendarDay+'"]');target?.focus({preventScroll:true});return;}
         const library=e.target.closest("[data-library-select]");if(library){browseCourse(library.dataset.librarySelect);return;}
         const genre=e.target.closest("[data-search-category]");if(genre){state.categoryFilter=genre.dataset.searchCategory;renderAll();return;}
         if(e.target.closest("[data-start-course]")){openSowModal();return;}
@@ -2156,11 +2295,15 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       document.getElementById("importJsonInput").addEventListener("change",async e=>{
         const file=e.target.files?.[0];e.target.value="";if(!file||state.locked)return;
         if(file.size>500000){showToast("Backup is larger than 500 KB.");return;}
+        const lease=workspaceEpoch;
+        const stillCurrent=()=>lease===workspaceEpoch&&!state.locked;
         try{
-          const parsed=JSON.parse(await file.text());
+          const contents=await file.text();
+          if(!stillCurrent())return;
+          const parsed=JSON.parse(contents);
           const checked=window.SOWSync?.validate ? window.SOWSync.validate(parsed):validateWorkspace(parsed);
-          if(!state.locked&&confirmReplace("Import this backup?"))applyReplace(checked,"Workspace imported.");
-        }catch(e){showToast("Invalid backup: "+(e.message||"could not read file"));}
+          if(stillCurrent()&&confirmReplace("Import this backup?")&&stillCurrent())applyReplace(checked,"Workspace imported.");
+        }catch(e){if(stillCurrent())showToast("Invalid backup: "+(e.message||"could not read file"));}
       });
       document.getElementById("btnResetDefaults").addEventListener("click",()=>{
         if(state.locked||!confirmReplace("Start with a blank workspace?"))return;
@@ -2205,6 +2348,29 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
     function syncSystemAppearance(event){
       const dark=event.matches;document.documentElement.dataset.theme=dark?"dark":"light";
     }
+    // Authentication boundaries must not leave a previous workspace in hidden forms.
+    // Keep this separate from replaceData(), which also handles ordinary remote sync.
+    function clearPrivateDrafts(){
+      workspaceEpoch++;
+      closeAllModals();
+      document.querySelectorAll(".modal-overlay form").forEach(form=>form.reset());
+      document.querySelectorAll(".modal-overlay input,.modal-overlay textarea").forEach(field=>{
+        field.value="";
+        field.defaultValue="";
+      });
+      for(const id of ["itemCourse","itemWeek","courseSelectExisting","bulkCourseSelect","bulkRowsContainer","toastContainer"]){
+        document.getElementById(id).replaceChildren();
+      }
+      document.getElementById("courseCodeInput").readOnly=false;
+      document.getElementById("itemModalTitle").textContent="Add Assessment";
+      document.getElementById("btnDeleteItem").textContent="Delete";
+      document.getElementById("deleteItemWrap").style.display="none";
+      document.getElementById("btnDeleteCourse").hidden=true;
+      state.calendarMonth=null;state.calendarDay=null;state.calendarMode="month";
+      state.previousFocus=null;
+      state.deleteArmedId=null;
+      state.resetArmed=false;
+    }
     function replaceData(next){
       closeAllModals();state.data=window.SOWSync?.validate ? window.SOWSync.validate(next):validateWorkspace(next);
       state.courseFilter="ALL";state.categoryFilter="ALL";state.search="";
@@ -2218,7 +2384,7 @@ input[type=file]::file-selector-button{min-height:38px;border:0;border-radius:99
       shell.classList.toggle("locked-shell",state.locked);shell.inert=state.locked;
       for(const id of ["btnOpenAddItem","btnOpenSowModal","btnOpenDataModal","btnAccountWorkspace","btnAccountBackup"])document.getElementById(id).disabled=state.locked;
     }
-    window.SOWHub=Object.freeze({getData:()=>state.data,replaceData,loadGuest:loadData,saveGuest,newWorkspace,setLocked,notify:showToast});
+    window.SOWHub=Object.freeze({getData:()=>state.data,replaceData,loadGuest:loadData,saveGuest,newWorkspace,setLocked,clearPrivateDrafts,notify:showToast});
     (function init(){
       const appearance=matchMedia("(prefers-color-scheme: dark)");syncSystemAppearance(appearance);
       if(appearance.addEventListener)appearance.addEventListener("change",syncSystemAppearance);else if(appearance.addListener)appearance.addListener(syncSystemAppearance);
