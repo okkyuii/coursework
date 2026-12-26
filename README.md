@@ -1,21 +1,20 @@
-# UiTM SOW Hub
+# SOW Hub · Redesign preview
 
-A personal academic dashboard for organizing schemes of work and keeping track of coursework.
+A personal academic planner for organizing semesters, course outlines, assessments and completion progress. Independent student project, not an official UiTM system.
 
-[Open SOW Hub ↗](https://okkyuii.github.io/uitm-sow-hub/)
+The redesigned experience adapts to desktop, tablet and mobile, with restrained Liquid Glass navigation and accessible controls. Start with a blank workspace or the optional sanitized sample, and always confirm official dates with lecturers.
 
-## About
+- Create and edit semesters, courses and assessments.
+- Filter by course/date/category; keep track of completed work.
+- Export/import a backup; guest changes remain on the device.
+- Google account sync is private per account once a dedicated Firebase project is configured.
 
-A centralized reference for course outlines, teaching weeks, assignments, assessments and exam planning. Designed to make academic schedules easier to browse and maintain.
+**Preview only:** Google sign-in will remain disabled while configuration is missing. See [authentication setup](AUTH-SETUP.md) for rules, setup and testing. This branch does not replace the existing GitHub Pages site.
 
-## Project structure
+## Local preview
 
-- `index.html` — the web app.
-- `README.md` — project overview.
+Serve the repository root via any static HTTP server. Run `node test-auth-sync.mjs` to verify the account-sync adapter with mocked services.
 
-Hosted on GitHub Pages. Open the live link above or serve the HTML locally for development.
+## License
 
-## Note
-
-This is an independent personal planning tool, not an official UiTM system. Always confirm deadlines and assessment details with the relevant lecturers or official university sources.
-
+Original code is covered by the [MIT License](LICENSE). Third-party assets, course materials, personal data and branding are excluded.

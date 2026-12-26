@@ -1,1296 +1,277 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UiTM 20264 · SOW Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SOW Hub · Your academic planner</title>
+  <meta name="description" content="A private academic planner for courses, assessments and semester schedules. Start from a blank workspace or an optional semester template." />
+  <meta name="theme-color" content="#f4f4f7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111820" media="(prefers-color-scheme: dark)">
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS — APPLE LIQUID GLASS (DARK & LIGHT THEMES)
-       ========================================================================== */
-    :root {
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
-      --spring: cubic-bezier(0.22, 1, 0.36, 1);
-      --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-      --accent-blue: #3b82f6;
-      --accent-cyan: #06b6d4;
-      --accent-rose: #f43f5e;
-      --accent-emerald: #10b981;
-      --accent-amber: #f59e0b;
-      --accent-violet: #8b5cf6;
-      --accent-indigo: #6366f1;
-      --accent-teal: #14b8a6;
-      --accent-orange: #f97316;
-      --accent-slate: #94a3b8;
-
-      --radius-xl: 28px;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
-      --radius-pill: 999px;
-    }
-
-    [data-theme="dark"] {
-      --bg-base: #060914;
-      --text-primary: rgba(255, 255, 255, 0.96);
-      --text-secondary: rgba(235, 240, 255, 0.68);
-      --text-muted: rgba(210, 220, 245, 0.45);
-
-      --glass-bg: rgba(20, 26, 46, 0.54);
-      --glass-bg-elevated: rgba(28, 36, 62, 0.72);
-      --glass-bg-subtle: rgba(255, 255, 255, 0.05);
-      --glass-bg-hover: rgba(255, 255, 255, 0.09);
-
-      --glass-border: rgba(255, 255, 255, 0.16);
-      --glass-border-strong: rgba(255, 255, 255, 0.28);
-      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.36), inset 0 -1px 1px rgba(255, 255, 255, 0.05);
-      --glass-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.25);
-      --glass-sheen: rgba(255, 255, 255, 0.12);
-
-      --pill-indicator-bg: rgba(255, 255, 255, 0.16);
-      --input-bg: rgba(10, 14, 28, 0.62);
-      --modal-backdrop: rgba(4, 7, 18, 0.72);
-
-      --orb-1: radial-gradient(circle, rgba(99, 102, 241, 0.42) 0%, transparent 70%);
-      --orb-2: radial-gradient(circle, rgba(6, 182, 212, 0.34) 0%, transparent 70%);
-      --orb-3: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, transparent 70%);
-      --orb-4: radial-gradient(circle, rgba(244, 63, 94, 0.26) 0%, transparent 70%);
-    }
-
-    [data-theme="light"] {
-      --bg-base: #eef3fb;
-      --text-primary: rgba(15, 23, 42, 0.94);
-      --text-secondary: rgba(30, 41, 59, 0.68);
-      --text-muted: rgba(51, 65, 85, 0.5);
-
-      --glass-bg: rgba(255, 255, 255, 0.62);
-      --glass-bg-elevated: rgba(255, 255, 255, 0.84);
-      --glass-bg-subtle: rgba(15, 23, 42, 0.04);
-      --glass-bg-hover: rgba(255, 255, 255, 0.88);
-
-      --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-border-strong: rgba(255, 255, 255, 0.96);
-      --glass-highlight: inset 0 1px 1.5px rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(15, 23, 42, 0.04);
-      --glass-shadow: 0 20px 45px -15px rgba(30, 58, 138, 0.14), 0 4px 14px rgba(15, 23, 42, 0.05);
-      --glass-sheen: rgba(255, 255, 255, 0.65);
-
-      --pill-indicator-bg: rgba(255, 255, 255, 0.92);
-      --input-bg: rgba(255, 255, 255, 0.75);
-      --modal-backdrop: rgba(15, 23, 42, 0.34);
-
-      --orb-1: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
-      --orb-2: radial-gradient(circle, rgba(6, 182, 212, 0.26) 0%, transparent 70%);
-      --orb-3: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, transparent 70%);
-      --orb-4: radial-gradient(circle, rgba(251, 113, 133, 0.24) 0%, transparent 70%);
-    }
-
-    /* ==========================================================================
-       2. BASE & ANIMATED AMBIENT MESH BACKGROUND
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      min-height: 100vh;
-      overflow-x: hidden;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.45s var(--spring), color 0.35s var(--spring);
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-      will-change: transform;
-      opacity: 0.9;
-    }
-
-    .orb-1 {
-      width: 58vw;
-      height: 58vw;
-      max-width: 760px;
-      max-height: 760px;
-      top: -18%;
-      left: -10%;
-      background: var(--orb-1);
-      animation: drift1 22s ease-in-out infinite alternate;
-    }
-
-    .orb-2 {
-      width: 52vw;
-      height: 52vw;
-      max-width: 680px;
-      max-height: 680px;
-      top: 12%;
-      right: -12%;
-      background: var(--orb-2);
-      animation: drift2 26s ease-in-out infinite alternate;
-    }
-
-    .orb-3 {
-      width: 50vw;
-      height: 50vw;
-      max-width: 640px;
-      max-height: 640px;
-      bottom: -15%;
-      left: 22%;
-      background: var(--orb-3);
-      animation: drift3 24s ease-in-out infinite alternate;
-    }
-
-    .orb-4 {
-      width: 40vw;
-      height: 40vw;
-      max-width: 520px;
-      max-height: 520px;
-      bottom: 10%;
-      right: 15%;
-      background: var(--orb-4);
-      animation: drift4 19s ease-in-out infinite alternate;
-    }
-
-    @keyframes drift1 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(8%, 10%) scale(1.12); }
-    }
-    @keyframes drift2 {
-      0% { transform: translate(0, 0) scale(1.05); }
-      100% { transform: translate(-10%, 12%) scale(0.92); }
-    }
-    @keyframes drift3 {
-      0% { transform: translate(0, 0) scale(0.95); }
-      100% { transform: translate(12%, -10%) scale(1.1); }
-    }
-    @keyframes drift4 {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-8%, -12%) scale(1.15); }
-    }
-
-    /* ==========================================================================
-       3. LIQUID GLASS SURFACE SYSTEM
-       ========================================================================== */
-    .glass {
-      position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow), var(--glass-highlight);
-      border-radius: var(--radius-lg);
-      transition: transform 0.35s var(--spring), background 0.35s var(--spring), border-color 0.35s var(--spring), box-shadow 0.35s var(--spring);
-    }
-
-    .glass-interactive {
-      overflow: hidden;
-    }
-
-    .glass-interactive::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        420px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
-        var(--glass-sheen),
-        transparent 55%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .glass-interactive:hover::before {
-      opacity: 1;
-    }
-
-    .glass-interactive > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ==========================================================================
-       4. LAYOUT & HEADER DOCK
-       ========================================================================== */
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 20px 18px 80px;
-    }
-
-    .top-dock {
-      position: sticky;
-      top: 14px;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 18px;
-      border-radius: var(--radius-xl);
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #6366f1, #06b6d4);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.38), inset 0 1px 1px rgba(255,255,255,0.5);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sem-badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(99, 102, 241, 0.18);
-      color: #a5b4fc;
-      border: 1px solid rgba(129, 140, 248, 0.3);
-    }
-
-    [data-theme="light"] .sem-badge {
-      background: rgba(99, 102, 241, 0.12);
-      color: #4f46e5;
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-
-    .dock-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: var(--radius-pill);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-subtle);
-      color: var(--text-primary);
-      backdrop-filter: blur(12px);
-      transition: transform 0.25s var(--spring-bouncy), background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-      user-select: none;
-    }
-
-    .btn:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-strong);
-      transform: translateY(-1.5px);
-    }
-
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #6366f1, #3b82f6);
-      border-color: rgba(255, 255, 255, 0.35);
-      color: #fff;
-      box-shadow: 0 8px 22px -6px rgba(99, 102, 241, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #4f46e5, #2563eb);
-      box-shadow: 0 12px 26px -6px rgba(99, 102, 241, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.55);
-    }
-
-    .btn-danger {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(244, 63, 94, 0.35);
-      color: #fb7185;
-    }
-
-    [data-theme="light"] .btn-danger {
-      color: #e11d48;
-    }
-
-    .btn-danger:hover {
-      background: rgba(244, 63, 94, 0.26);
-    }
-
-    .btn-icon {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border-radius: 50%;
-    }
-
-    /* ==========================================================================
-       5. HERO COUNTDOWN & KPI STATS
-       ========================================================================== */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .hero-countdown {
-      padding: 24px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(16, 185, 129, 0.15);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.3);
-    }
-
-    [data-theme="light"] .live-pill {
-      color: #059669;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      box-shadow: 0 0 10px currentColor;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .hero-next-title {
-      font-size: clamp(1.25rem, 2.3vw, 1.7rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.25;
-      margin-top: 4px;
-    }
-
-    .hero-next-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-    }
-
-    .countdown-boxes {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .cd-unit {
-      min-width: 74px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border);
-      text-align: center;
-    }
-
-    .cd-val {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: block;
-    }
-
-    .cd-lbl {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .kpi-card {
-      padding: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .kpi-value {
-      font-size: 1.6rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 56px;
-      height: 56px;
-      flex-shrink: 0;
-    }
-
-    .ring-wrap svg {
-      transform: rotate(-90deg);
-      width: 56px;
-      height: 56px;
-    }
-
-    .ring-bg {
-      fill: none;
-      stroke: var(--glass-border);
-      stroke-width: 5;
-    }
-
-    .ring-fg {
-      fill: none;
-      stroke: url(#ringGrad);
-      stroke-width: 5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.8s var(--spring);
-    }
-
-    .ring-text {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
-    /* ==========================================================================
-       6. SEGMENTED VIEW SWITCHER & SEARCH / FILTER BAR
-       ========================================================================== */
-    .controls-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .nav-bar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .segmented-nav {
-      position: relative;
-      display: inline-flex;
-      padding: 5px;
-      border-radius: var(--radius-pill);
-      gap: 4px;
-      max-width: 100%;
-      overflow-x: auto;
-    }
-
-    .nav-pill-indicator {
-      position: absolute;
-      top: 5px;
-      bottom: 5px;
-      left: 5px;
-      border-radius: var(--radius-pill);
-      background: var(--pill-indicator-bg);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.45);
-      transition: transform 0.45s var(--spring), width 0.45s var(--spring);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .seg-btn {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 16px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.3s ease;
-    }
-
-    .seg-btn.active {
-      color: var(--text-primary);
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 240px;
-      max-width: 360px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 16px 11px 40px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .search-input:focus {
-      border-color: rgba(99, 102, 241, 0.65);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-    }
-
-    .search-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .filter-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--glass-border);
-      background: var(--glass-bg-subtle);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s var(--spring);
-    }
-
-    .filter-pill:hover {
-      background: var(--glass-bg-hover);
-      color: var(--text-primary);
-    }
-
-    .filter-pill.active {
-      background: var(--pill-indicator-bg);
-      color: var(--text-primary);
-      border-color: var(--glass-border-strong);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
-    }
-
-    .color-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       7. CONTENT VIEWS & ASSESSMENT CARDS
-       ========================================================================== */
-    .view-stage {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .stagger-in {
-      animation: fadeSlideUp 0.45s var(--spring) both;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.988);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .week-card {
-      padding: 20px 22px;
-    }
-
-    .week-card.is-current-week {
-      border-color: rgba(99, 102, 241, 0.55);
-      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.3), 0 20px 50px -12px rgba(99, 102, 241, 0.35), var(--glass-highlight);
-    }
-
-    .week-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .week-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .week-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .week-range {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border);
-    }
-
-    .current-week-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, #6366f1, #06b6d4);
-      color: #fff;
-    }
-
-    .break-banner {
-      padding: 16px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-style: dashed;
-      opacity: 0.9;
-    }
-
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .item-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--glass-bg-subtle);
-      border: 1px solid transparent;
-      transition: all 0.28s var(--spring);
-    }
-
-    .item-row:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border);
-      transform: translateX(3px);
-    }
-
-    .item-row.completed {
-      opacity: 0.58;
-    }
-
-    .item-row.completed .item-title {
-      text-decoration: line-through;
-    }
-
-    .item-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .check-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid var(--glass-border-strong);
-      background: transparent;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      margin-top: 2px;
-      color: #fff;
-      transition: all 0.25s var(--spring-bouncy);
-    }
-
-    .check-btn:hover {
-      border-color: #6366f1;
-      transform: scale(1.08);
-    }
-
-    .check-btn.checked {
-      background: linear-gradient(135deg, #10b981, #06b6d4);
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
-      transform: scale(1.04);
-    }
-
-    .item-body {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-top-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-
-    .course-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      letter-spacing: 0.02em;
-      border: 1px solid transparent;
-    }
-
-    .cat-pill {
-      font-size: 0.71rem;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--glass-border);
-    }
-
-    .weight-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: rgba(99, 102, 241, 0.14);
-    }
-
-    .item-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.35;
-    }
-
-    .item-notes {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .item-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .date-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-
-    .countdown-tag {
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-    }
-
-    .cd-urgent {
-      background: rgba(244, 63, 94, 0.18);
-      color: #fb7185;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-    [data-theme="light"] .cd-urgent { color: #e11d48; }
-
-    .cd-soon {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-    [data-theme="light"] .cd-soon { color: #d97706; }
-
-    .cd-normal {
-      background: rgba(6, 182, 212, 0.15);
-      color: #22d3ee;
-      border: 1px solid rgba(6, 182, 212, 0.3);
-    }
-    [data-theme="light"] .cd-normal { color: #0891b2; }
-
-    .cd-past {
-      background: var(--glass-bg-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--glass-border);
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 4px;
-    }
-
-    .icon-mini-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .icon-mini-btn:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border);
-      color: var(--text-primary);
-    }
-
-    .split-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .column-card {
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .col-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--glass-border);
-    }
-
-    .col-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 18px;
-    }
-
-    .course-card {
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .course-card.pending {
-      border-style: dashed;
-    }
-
-    .course-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .course-code-lg {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .course-name {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .course-lecturer {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-
-    .weight-bar-track {
-      height: 7px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg-subtle);
-      overflow: hidden;
-      display: flex;
-      gap: 2px;
-    }
-
-    .weight-bar-seg {
-      height: 100%;
-      border-radius: var(--radius-pill);
-      transition: width 0.6s var(--spring);
-    }
-
-    .pending-prompt {
-      padding: 22px 16px;
-      border-radius: var(--radius-md);
-      border: 1px dashed var(--glass-border-strong);
-      background: var(--glass-bg-subtle);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .collapse-toggle {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .collapse-body {
-      padding: 0 20px 18px;
-    }
-
-    .empty-state {
-      padding: 44px 20px;
-      text-align: center;
-      color: var(--text-secondary);
-    }
-
-    /* ==========================================================================
-       8. MODALS (LIQUID GLASS BLUR-IN)
-       ========================================================================== */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: var(--modal-backdrop);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .modal-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 620px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--glass-bg-elevated);
-      backdrop-filter: blur(36px) saturate(190%);
-      -webkit-backdrop-filter: blur(36px) saturate(190%);
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), var(--glass-highlight);
-      border-radius: var(--radius-xl);
-      padding: 24px 26px;
-      transform: scale(0.93) translateY(16px);
-      transition: transform 0.38s var(--spring);
-    }
-
-    .modal-overlay.open .modal-card {
-      transform: scale(1) translateY(0);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-    }
-
-    .modal-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--glass-border);
-      background: var(--input-bg);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .form-control:focus {
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.22);
-    }
-
-    textarea.form-control {
-      resize: vertical;
-      min-height: 82px;
-    }
-
-    .modal-tabs {
-      display: flex;
-      gap: 6px;
-      padding: 4px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg-subtle);
-      border: 1px solid var(--glass-border);
-      margin-bottom: 18px;
-    }
-
-    .modal-tab {
-      flex: 1;
-      padding: 8px 12px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .modal-tab.active {
-      background: var(--pill-indicator-bg);
-      color: var(--text-primary);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
-    }
-
-    .modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--glass-border);
-      flex-wrap: wrap;
-    }
-
-    .bulk-row {
-      display: grid;
-      grid-template-columns: 1.5fr 0.9fr 1fr 0.9fr 0.7fr auto;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .toast-container {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    .toast {
-      padding: 12px 18px;
-      border-radius: var(--radius-pill);
-      background: var(--glass-bg-elevated);
-      backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), var(--glass-highlight);
-      color: var(--text-primary);
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      animation: toastIn 0.4s var(--spring) both;
-    }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(16px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    @media (max-width: 920px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .split-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 640px) {
-      .container { padding: 14px 12px 70px; }
-      .top-dock { padding: 12px 14px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .bulk-row { grid-template-columns: 1fr 1fr; }
-      .item-row { flex-direction: column; }
-      .item-right { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; padding-left: 34px; }
-      .courses-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+    :root{
+      color-scheme:light;
+      --font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+      --spring:cubic-bezier(.22,.68,.22,1);
+      --spring-bouncy:cubic-bezier(.2,.8,.2,1.12);
+      --bg-base:#f4f4f7;--text-primary:#17222d;--text-secondary:#465460;--text-muted:#62717e;
+      --glass-bg:rgba(255,255,255,.72);--glass-bg-elevated:rgba(255,255,255,.96);
+      --glass-bg-subtle:rgba(35,50,70,.045);--glass-bg-hover:rgba(37,78,114,.065);
+      --glass-border:rgba(31,48,69,.14);--glass-border-strong:rgba(31,48,69,.29);
+      --glass-highlight:inset 0 1px 0 rgba(255,255,255,.86);
+      --glass-shadow:0 8px 32px rgba(38,48,70,.045);
+      --glass-sheen:rgba(255,255,255,.45);--pill-indicator-bg:#fff;
+      --input-bg:#f7f8fa;--modal-backdrop:rgba(30,40,58,.28);
+      --accent:#176cbb;--accent-secondary:#0e937d;--accent-soft:rgba(18,108,187,.1);
+      --radius-xl:28px;--radius-lg:22px;--radius-md:14px;--radius-sm:12px;--radius-pill:999px;
+      --content-max:1320px;
+    }
+    [data-theme="dark"]{
+      color-scheme:dark;--bg-base:#111820;--text-primary:#f4f6fa;--text-secondary:#b9c4cf;--text-muted:#98a7b6;
+      --glass-bg:rgba(24,34,47,.83);--glass-bg-elevated:rgba(29,41,56,.98);
+      --glass-bg-subtle:rgba(255,255,255,.045);--glass-bg-hover:rgba(255,255,255,.08);
+      --glass-border:rgba(205,225,247,.14);--glass-border-strong:rgba(205,225,247,.25);
+      --glass-highlight:inset 0 1px 0 rgba(255,255,255,.10);
+      --glass-shadow:0 8px 32px rgba(0,0,0,.15);
+      --glass-sheen:rgba(180,220,255,.12);--pill-indicator-bg:rgba(255,255,255,.12);
+      --input-bg:#121c27;--modal-backdrop:rgba(2,8,16,.67);
+      --accent:#79beff;--accent-secondary:#60d4bd;--accent-soft:rgba(116,185,251,.13);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    *{margin:0}
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth;scroll-padding-top:120px}
+    body{
+      color:var(--text-primary);background:var(--bg-base);
+      font-family:var(--font-sans);font-size:15px;line-height:1.55;font-weight:400;
+      min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+      transition:color .35s var(--spring),background .35s var(--spring);
+    }
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed;opacity:.48}
+    button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    button[data-disabled="true"]{pointer-events:none;opacity:.45}
+    h1,h2,h3{line-height:1.22;letter-spacing:-.035em}
+    a{color:var(--accent)}
+    .tabular{font-variant-numeric:tabular-nums}
+    .ambient-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:linear-gradient(150deg,rgba(204,222,242,.35),transparent 30%),linear-gradient(320deg,rgba(199,231,222,.22),transparent 45%)}
+    [data-theme="dark"] .ambient-bg{background:linear-gradient(150deg,rgba(37,73,110,.18),transparent 35%),linear-gradient(320deg,rgba(37,108,99,.12),transparent 46%)}
+    .orb{position:absolute;border-radius:50%;filter:blur(4px);opacity:.4}
+    .orb-1{height:550px;width:790px;top:-390px;left:0;background:radial-gradient(ellipse,rgba(107,161,217,.17),transparent 70%)}
+    .orb-2{width:760px;height:500px;right:-360px;top:10%;background:radial-gradient(ellipse,rgba(70,189,176,.2),transparent 65%)}
+    .orb-3,.orb-4{display:none}
+    .container{max-width:var(--content-max);margin:auto;padding:16px clamp(18px,4vw,50px) 70px}
+    .glass{position:relative;min-width:0;border-radius:var(--radius-lg);background:var(--glass-bg);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow),var(--glass-highlight)}
+    .top-dock,.segmented-nav,.modal-card,.toast{
+      -webkit-backdrop-filter:blur(26px) saturate(160%);
+      backdrop-filter:blur(26px) saturate(160%);
+    }
+    .top-dock{
+      position:sticky;top:max(10px,env(safe-area-inset-top));z-index:40;
+      display:flex;align-items:center;justify-content:space-between;gap:18px;
+      min-height:70px;padding:11px 14px 11px 19px;border-radius:20px;
+      background:linear-gradient(145deg,rgba(255,255,255,.12),transparent 42%),var(--glass-bg);
+      box-shadow:0 6px 24px rgba(27,49,69,.07),var(--glass-highlight);
+    }
+    .brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+    .brand-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#2d9cdd,#1a64ad);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 4px 10px rgba(17,103,180,.19)}
+    .brand-icon svg{width:22px;height:22px}
+    .brand-title{font-size:18px;letter-spacing:-.055em;font-weight:800;line-height:1.12}
+    .brand-sub{font-size:11px;color:var(--text-secondary);line-height:1.4;font-weight:550}
+    .dock-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 14px;border-radius:12px;background:var(--glass-bg-subtle);color:var(--text-primary);border:1px solid var(--glass-border);font-size:13px;line-height:1.2;font-weight:650;text-decoration:none;white-space:nowrap;transition:transform .25s var(--spring-bouncy),background .25s var(--spring),box-shadow .25s var(--spring);user-select:none}
+    .btn>svg{flex:none}
+    .btn:active{transform:scale(.96)}
+    .btn-primary{color:#fff!important;background:#176cbb;border-color:transparent;box-shadow:0 4px 12px rgba(20,108,191,.2),inset 0 1px 0 rgba(255,255,255,.2)}
+    .btn-danger{color:#a01b24;background:rgba(205,52,67,.09);border-color:rgba(205,52,67,.2)}
+    [data-theme="dark"] .btn-danger{color:#ffadb4}
+    .btn-icon{width:40px;height:40px;padding:0;border-radius:12px}
+    .btn-auth{background:var(--glass-bg-elevated);border-color:var(--glass-border-strong)}
+    .btn-auth svg{width:16px}
+    .intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:42px 2px 26px;animation:intro .68s var(--spring) both}
+    .eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--accent)}
+    .intro h1{font-size:clamp(32px,5vw,57px);font-weight:750;letter-spacing:-.065em;margin:7px 0 8px}
+    .intro-copy{color:var(--text-secondary);font-size:clamp(14px,1.45vw,16px);max-width:50ch}
+    .workspace-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;max-width:344px;min-width:160px}
+    .workspace-note{font-size:12px;line-height:1.4;color:var(--text-secondary);text-align:right;flex-basis:100%}
+    .workspace-chip,.sem-badge{font-size:11px;font-weight:650;padding:6px 9px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+    .workspace-chip{display:flex;align-items:center;gap:5px}
+    .status-dot{width:6px;height:6px;border-radius:100%;background:currentColor}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:14px;margin-bottom:33px}
+    .hero-countdown{isolation:isolate;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;gap:23px;padding:25px 28px;overflow:hidden;position:relative;color:#eaf4ff;background:radial-gradient(ellipse at 100% -10%,#397c9c 0%,transparent 58%),linear-gradient(145deg,#163f6b 0%,#174575 55%,#1a586c 110%);border-color:rgba(255,255,255,.3);box-shadow:0 15px 40px rgba(24,67,110,.16),inset 0 1px 0 rgba(255,255,255,.18);border-radius:27px}
+    .hero-countdown::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 100% 100%,rgba(255,255,255,.08),transparent 56%)}
+    .hero-countdown .hero-next-meta,.hero-countdown #todayDateLabel{color:#d4e7f6!important}
+    .hero-countdown .cat-pill,.hero-countdown .weight-pill{border-color:rgba(255,255,255,.21);color:#edf6fd;background:rgba(255,255,255,.1)}
+    .hero-countdown .course-pill{color:#fff!important;background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.22)!important}
+    .hero-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d3efe6}
+    .live-dot{height:7px;width:7px;border-radius:50%;background:#8ef0d8;box-shadow:0 0 10px rgba(126,240,211,.4)}
+    .hero-next-title{font-size:clamp(23px,3vw,33px);font-weight:750;line-height:1.18;letter-spacing:-.045em;margin-top:6px;overflow-wrap:anywhere}
+    .hero-next-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--text-secondary);font-size:13px;line-height:1.45}
+    .countdown-boxes{display:flex;gap:10px;flex-wrap:wrap}
+    .cd-unit{min-width:76px;flex:0 1 90px;min-height:72px;padding:8px 12px;border-radius:16px;text-align:center;background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(255,255,255,.055));border:1px solid rgba(255,255,255,.24)}
+    .cd-val{font-size:24px;line-height:1.25;font-weight:720;display:block;letter-spacing:-.045em}
+    .cd-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#d9e9f4}
+    .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;padding:5px;background:var(--glass-border);border:1px solid var(--glass-border);border-radius:27px;overflow:hidden;box-shadow:var(--glass-shadow);min-width:0}
+    .kpi-card{background:var(--glass-bg-elevated);border:0;border-radius:14px;box-shadow:none;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:120px}
+    .kpi-card:first-child{border-top-left-radius:21px}.kpi-card:nth-child(2){border-top-right-radius:21px}.kpi-card:nth-child(3){border-bottom-left-radius:21px}.kpi-card:last-child{border-bottom-right-radius:21px}
+    .kpi-card .kpi-value{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:750;letter-spacing:-.065em}
+    .kpi-label{font-size:12px;color:var(--text-secondary);line-height:1.35;font-weight:550;margin-top:5px}
+    .ring-wrap{position:relative;width:52px;height:52px;flex:none}
+    .ring-wrap svg{width:52px;height:52px;transform:rotate(-90deg)}
+    .ring-bg{fill:none;stroke:var(--glass-border);stroke-width:5}
+    .ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .65s var(--spring)}
+    .ring-text{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:750}
+    .content-shell{display:grid;grid-template-columns:228px minmax(0,1fr);gap:22px;align-items:start}
+    .controls-stack{position:sticky;top:98px;max-height:calc(100dvh - 114px);overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:19px;min-width:0;padding:3px 2px 15px}
+    .sidebar-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.105em;color:var(--text-muted);margin:0 4px 7px}
+    .segmented-nav{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:3px;padding:5px;border-radius:19px;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent 50%),var(--glass-bg);box-shadow:0 4px 18px rgba(31,53,80,.06),var(--glass-highlight)}
+    .seg-btn{position:relative;z-index:1;display:flex;align-items:center;gap:9px;width:100%;justify-content:flex-start;min-height:46px;padding:9px 13px;background:none;border:0;white-space:nowrap;border-radius:14px;font-size:13px;font-weight:620;color:var(--text-secondary);line-height:1.25;transition:color .25s var(--spring),transform .25s var(--spring)}
+    .seg-btn svg{width:19px;height:19px;flex-shrink:0;stroke-width:1.8}
+    .seg-btn.active{color:var(--accent)}
+    .seg-btn:active{transform:scale(.97)}
+    .nav-pill-indicator{position:absolute;left:0;top:0;z-index:0;border-radius:14px;background:var(--pill-indicator-bg);border:1px solid var(--glass-border);box-shadow:0 2px 8px rgba(30,50,80,.06),var(--glass-highlight);pointer-events:none;transition:transform .42s var(--spring-bouncy),width .42s var(--spring),height .42s var(--spring)}
+    .search-box{position:relative;width:100%;min-width:0}
+    .search-box svg{position:absolute;top:50%;left:12px;transform:translateY(-50%);color:var(--text-muted);pointer-events:none}
+    .search-input{width:100%;min-width:0;border-radius:12px;padding:11px 12px 11px 34px;min-height:43px;background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-primary);font-size:13px}
+    .search-input::placeholder{color:var(--text-muted)}
+    .filter-row{display:flex;flex-wrap:wrap;gap:5px}
+    .filter-pill{display:flex;align-items:center;gap:6px;min-width:0;min-height:34px;max-width:100%;padding:5px 9px;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--text-secondary);line-height:1.25;font-size:11px;font-weight:650;transition:color .22s,border-color .22s,background .22s;overflow-wrap:anywhere;text-align:left}
+    .filter-pill.active{background:var(--accent-soft);border-color:rgba(80,140,190,.18);color:var(--accent)}
+    .color-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+    .filters-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .filters-meta .sidebar-label{margin:0}
+    .clear-filter{border:0;background:none;color:var(--accent);font-size:11px;font-weight:650;white-space:nowrap;padding:4px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1px 3px 15px}
+    .section-head h2{font-size:26px;font-weight:750;letter-spacing:-.042em}
+    .section-kicker{font-size:12px;color:var(--text-muted);font-weight:600}
+    .view-stage{display:flex;flex-direction:column;gap:13px;min-width:0}
+    .content-column{min-width:0}
+    .stagger-in{animation:intro .48s var(--spring) both}
+    @keyframes intro{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .week-card,.column-card,.course-card{padding:20px 22px;min-width:0;background:var(--glass-bg-elevated);box-shadow:0 3px 14px rgba(31,42,58,.035),var(--glass-highlight)}
+    .week-card.is-current-week{border-color:rgba(23,108,187,.28);box-shadow:0 0 0 1px rgba(23,108,187,.06)}
+    .week-header,.col-header,.course-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:13px;flex-wrap:wrap}
+    .week-title-wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+    .week-title,.col-title{font-size:17px;font-weight:730;letter-spacing:-.03em}
+    .week-range{font-size:11px;color:var(--text-secondary);font-weight:550}
+    .current-week-badge{font-size:10px;color:var(--accent);font-weight:700;background:var(--accent-soft);padding:4px 7px;border-radius:7px;text-transform:uppercase;letter-spacing:.04em}
+    .break-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;background:transparent;box-shadow:none;border-style:dashed;flex-wrap:wrap}
+    .item-list{display:flex;flex-direction:column;gap:0}
+    .item-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--glass-border);min-width:0;transition:background .25s var(--spring),opacity .3s var(--spring)}
+    .item-row:first-child{border-top:1px solid var(--glass-border)}
+    .item-row:last-child{padding-bottom:0}
+    .item-row.completed .item-title{text-decoration:line-through;color:var(--text-muted)}
+    .item-left{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}
+    .check-btn{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;border:1.5px solid var(--glass-border-strong);background:transparent;color:#fff;transition:transform .24s var(--spring-bouncy),background .25s var(--spring),border-color .25s;position:relative;margin-top:1px}
+    .check-btn::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+    .check-btn.checked{background:#188f78;border-color:#188f78}
+    .check-btn:active{transform:scale(.87)}
+    .item-body{flex:1;min-width:0}
+    .item-top-line{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:5px;line-height:1.35}
+    .course-pill,.cat-pill,.weight-pill{display:inline-flex;align-items:center;padding:3px 7px;min-width:0;border:1px solid transparent;border-radius:6px;font-size:10px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
+    .course-pill{color:var(--text-primary)!important}
+    .cat-pill{border-color:var(--glass-border);background:var(--glass-bg-subtle);color:var(--text-secondary)}
+    .weight-pill{color:var(--text-primary);background:var(--glass-bg-subtle)}
+    .item-title{font-size:14px;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+    .item-notes{font-size:12px;color:var(--text-secondary);margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}
+    .item-right{display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:34%;min-width:0;flex:none}
+    .date-badge{font-size:12px;font-weight:620;text-align:right;color:var(--text-secondary);white-space:normal;overflow-wrap:anywhere}
+    .countdown-tag{font-size:10px;font-weight:680;white-space:nowrap;border-radius:6px;padding:3px 6px;line-height:1.3}
+    .cd-urgent{background:rgba(184,38,47,.1);color:#9b2630}.cd-soon{background:rgba(151,96,17,.105);color:#8b590f}.cd-normal{background:rgba(23,108,187,.09);color:var(--accent)}.cd-past{background:var(--glass-bg-subtle);color:var(--text-muted)}
+    [data-theme="dark"] .cd-urgent{color:#ff9da8}[data-theme="dark"] .cd-soon{color:#ffd892}
+    .item-actions{display:flex;gap:4px}
+    .icon-mini-btn{display:grid;place-items:center;min-width:32px;height:32px;border-radius:9px;border:0;background:var(--glass-bg-subtle);color:var(--text-secondary);cursor:pointer;flex-shrink:0}
+    .split-grid{display:grid;grid-template-columns:1fr;gap:13px}
+    .column-card{display:flex;flex-direction:column}
+    .col-title{display:flex;align-items:center;gap:6px}
+    .courses-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .course-card{display:flex;flex-direction:column;gap:14px}
+    .course-card.pending{border-style:dashed}
+    .course-head{align-items:flex-start;border-bottom:1px solid var(--glass-border)}
+    .course-head>div{min-width:0;overflow-wrap:anywhere;flex:1}
+    .course-code-lg{font-weight:780;letter-spacing:-.04em;font-size:20px}
+    .course-name{font-size:13px;color:var(--text-primary);line-height:1.35}
+    .course-lecturer{font-size:11px;color:var(--text-secondary);margin-top:4px}
+    .course-card .item-row{flex-direction:column;gap:7px}
+    .course-card .item-right{max-width:100%;width:100%;flex-direction:row;justify-content:space-between;align-items:center;padding-left:36px}
+    .course-card .date-badge{text-align:left}
+    .weight-bar-track{display:flex;gap:2px;height:6px;background:var(--glass-bg-subtle);border-radius:99px;overflow:hidden}
+    .weight-bar-seg{border-radius:99px;transition:width .6s var(--spring)}
+    .pending-prompt{padding:20px 12px;border-radius:13px;text-align:center;border:1px dashed var(--glass-border-strong);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .collapse-toggle{display:flex;justify-content:space-between;gap:10px;align-items:center;border:0;background:transparent;width:100%;padding:16px 20px;color:var(--text-primary);font-size:14px;font-weight:650;text-align:left}
+    .collapse-body{padding:0 20px 16px}
+    .empty-state{padding:40px 25px;text-align:center;color:var(--text-secondary);display:grid;justify-items:center;gap:11px}
+    .empty-state strong{font-size:23px;color:var(--text-primary);letter-spacing:-.04em}
+    .empty-state p{max-width:47ch}
+    .empty-state-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    .modal-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--modal-backdrop);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s}
+    .modal-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+    .modal-card{width:100%;max-width:640px;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:25px 27px;background:var(--glass-bg-elevated);border:1px solid var(--glass-border-strong);border-radius:27px;box-shadow:0 24px 80px rgba(0,0,0,.21),var(--glass-highlight);transform:translateY(20px) scale(.97);transition:transform .42s var(--spring)}
+    .modal-overlay.open .modal-card{transform:translateY(0) scale(1)}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px}
+    .modal-title{font-size:23px;font-weight:740;letter-spacing:-.045em}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .form-group{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .form-group.full{grid-column:1/-1}
+    .form-label{font-size:12px;color:var(--text-secondary);font-weight:650}
+    .form-control{min-width:0;width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-primary);font-size:14px;outline:none;transition:box-shadow .2s}
+    .form-control:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    textarea.form-control{resize:vertical;min-height:86px}
+    .modal-tabs{display:flex;gap:4px;padding:4px;margin-bottom:20px;background:var(--glass-bg-subtle);border-radius:12px}
+    .modal-tab{flex:1;min-height:40px;padding:8px 11px;border:0;background:none;border-radius:9px;font-weight:650;color:var(--text-secondary);font-size:12px}
+    .modal-tab.active{background:var(--pill-indicator-bg);color:var(--accent);box-shadow:0 2px 7px rgba(30,50,70,.04)}
+    .modal-footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--glass-border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .bulk-row{display:grid;grid-template-columns:minmax(0,1.5fr) .75fr 1.1fr .9fr .6fr auto;gap:5px;margin-bottom:10px;align-items:center}
+    .toast-container{position:fixed;top:max(15px,env(safe-area-inset-top));right:18px;z-index:200;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+    .toast{max-width:min(380px,calc(100vw - 36px));padding:12px 18px;border-radius:15px;background:var(--glass-bg-elevated);border:1px solid var(--glass-border-strong);box-shadow:0 10px 30px rgba(20,30,45,.15),var(--glass-highlight);color:var(--text-primary);font-size:13px;font-weight:650;display:flex;align-items:center;gap:9px;animation:toast-in .4s var(--spring-bouncy) both;overflow-wrap:anywhere}
+    @keyframes toast-in{from{opacity:0;transform:translateY(-12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .workspace-settings{display:grid;gap:16px}
+    .workspace-settings section{display:grid;gap:9px;padding:14px 0;border-top:1px solid var(--glass-border)}
+    .workspace-settings h3{font-size:15px;font-weight:700}
+    .workspace-settings p{font-size:13px;color:var(--text-secondary)}
+    .sync-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .locked-shell{opacity:.6;pointer-events:none;user-select:none}
+    .site-footer{margin-top:40px;padding:18px 2px 0;border-top:1px solid var(--glass-border);color:var(--text-muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .skip-link{position:fixed;top:6px;left:6px;z-index:400;transform:translateY(-120%);background:#fff;color:#176cbb;padding:10px}
+    .skip-link:focus{transform:translateY(0)}
+    @supports not ((backdrop-filter:blur(3px)) or (-webkit-backdrop-filter:blur(3px))){.top-dock,.segmented-nav,.modal-card,.toast{background:var(--glass-bg-elevated)}}
+    @media (hover:hover) and (pointer:fine){
+      .btn:hover{background:var(--glass-bg-hover);transform:translateY(-1px)}.btn-primary:hover{background:#115994}.btn-danger:hover{background:rgba(205,52,67,.15)}
+      .seg-btn:hover{color:var(--accent)}.filter-pill:hover{background:var(--glass-bg-subtle);color:var(--text-primary)}
+      .check-btn:hover{border-color:var(--accent);transform:scale(1.08)}.icon-mini-btn:hover{color:var(--accent);background:var(--accent-soft)}
+      .item-row:hover .item-title{color:var(--accent)}
+      .top-dock:hover{border-color:var(--glass-border-strong)}
+    }
+    @media(min-width:1100px){.split-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.column-card .item-row{flex-direction:column;gap:7px}.column-card .item-right{max-width:100%;width:100%;flex-direction:row;justify-content:space-between;align-items:center;padding-left:36px}.column-card .date-badge{text-align:left}}
+    @media(max-width:900px){.container{padding:12px 20px 108px}.top-dock{top:8px}.intro{padding-top:31px}.content-shell{display:flex;flex-direction:column;gap:19px}.controls-stack{position:static;max-height:none;overflow:visible;width:100%;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls-stack .nav-section{display:contents}.controls-stack .nav-section>.sidebar-label{display:none}.controls-stack .search-section{grid-column:1/-1}.content-column{width:100%}.segmented-nav{position:fixed;z-index:50;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:min(510px,calc(100% - 28px));padding:6px;border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(20,35,50,.18),var(--glass-highlight);border-color:var(--glass-border-strong)}.seg-btn{width:auto;min-height:54px;justify-content:center;align-items:center;flex-direction:column;gap:3px;padding:7px 3px;font-size:10px;white-space:normal;text-align:center}.seg-btn svg{width:21px;height:21px}.toast-container{top:max(10px,env(safe-area-inset-top));right:10px}.filter-row{gap:4px}}
+    @media(max-width:640px){
+      .container{padding:9px 14px 100px}.top-dock{top:max(6px,env(safe-area-inset-top));padding:10px;gap:9px;flex-wrap:wrap;border-radius:17px}.brand{gap:8px}.brand-icon{width:34px;height:34px}.brand-title{font-size:17px}.brand-sub{font-size:10px}
+      .dock-actions{gap:5px;justify-content:flex-start;width:100%;flex-wrap:wrap;padding-top:3px}.dock-actions .btn{min-height:38px;padding:7px 10px;font-size:11px;gap:5px}.dock-actions .btn-icon{width:38px;padding:0}.dock-actions .btn-auth{margin-left:auto}.dock-actions .btn svg{width:14px}
+      .intro{align-items:flex-start;flex-direction:column;gap:13px;padding:26px 3px 21px}.intro h1{font-size:36px}.workspace-status{max-width:100%;justify-content:flex-start}.workspace-note{text-align:left;font-size:12px}
+      .hero-grid{grid-template-columns:1fr;gap:10px;margin-bottom:24px}.hero-countdown{min-height:231px;padding:21px 20px;gap:20px;border-radius:23px}.hero-next-title{font-size:25px}.hero-next-meta{font-size:12px}.cd-unit{min-width:63px;min-height:61px;flex-basis:75px;padding:7px 9px}.cd-val{font-size:21px}.countdown-boxes{gap:7px}
+      .kpi-grid{border-radius:20px;padding:4px}.kpi-card{min-height:93px;padding:13px 12px}.kpi-card .kpi-value{font-size:24px}.kpi-label{font-size:11px}.ring-wrap,.ring-wrap svg{width:44px;height:44px}.ring-text{font-size:10px}.kpi-card>span>svg{width:19px;height:19px}
+      .controls-stack{grid-template-columns:1fr;gap:12px}.search-input,.form-control{font-size:16px}.filters-meta{margin-bottom:4px}.filter-row{gap:4px}.filter-pill{font-size:11px;min-height:33px}.section-head{padding:1px 3px 10px}.section-head h2{font-size:22px}.section-kicker{font-size:11px}
+      .view-stage{gap:11px}.week-card,.column-card,.course-card{padding:15px 15px;border-radius:18px}.week-title,.col-title{font-size:16px}.week-header,.col-header,.course-head{padding-bottom:10px}.week-range{font-size:10px}.item-row{flex-direction:column;gap:6px;padding:13px 0}.item-right,.course-card .item-right{padding-left:36px;max-width:100%;width:100%;flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.date-badge{text-align:left;font-size:11px}.item-title{font-size:14px}.item-notes{font-size:12px}.break-banner{padding:13px 15px}.courses-grid{grid-template-columns:1fr}.course-code-lg{font-size:20px}
+      .form-grid{grid-template-columns:1fr}.bulk-row{grid-template-columns:1fr 1fr;gap:8px;padding:10px;border:1px solid var(--glass-border);border-radius:10px}.bulk-title{grid-column:1/-1}
+      .modal-overlay{align-items:flex-end;padding:0}.modal-card{padding:21px 17px max(23px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;max-height:90dvh;width:100%;max-width:100%!important}.modal-title{font-size:21px}
+      .site-footer{margin-top:25px}
+    }
+    @media(max-width:350px){.dock-actions .btn-auth{margin-left:0}.dock-actions .btn{padding:6px 8px}.brand-sub{font-size:9px}.seg-btn{font-size:9px}.kpi-card{padding:11px 9px}.ring-wrap,.ring-wrap svg{width:36px;height:36px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:1ms!important;transition-duration:1ms!important;animation-iteration-count:1!important}}
+
+    .auth-state{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:38px;padding:10px 3px 0;flex-wrap:wrap}
+    .auth-state .sync-actions .btn{min-height:34px;font-size:11px;padding:6px 10px}
+    .workspace-chip{min-height:24px;max-width:100%;overflow-wrap:anywhere}
+    .locked-shell{visibility:hidden;opacity:1;pointer-events:none;user-select:none}
+    input[type=file]::file-selector-button{min-height:42px;border:1px solid var(--glass-border);border-radius:10px;background:var(--glass-bg-subtle);color:var(--text-primary);margin-right:8px;cursor:pointer;font-weight:650}
+    .workspace-status .btn{max-width:100%;white-space:normal;text-align:right}
+    @media(pointer:coarse){.btn,.btn-icon,.filter-pill,.icon-mini-btn,.clear-filter{min-height:44px}.btn-icon{min-width:44px}.check-btn{margin:8px 0}.check-btn::after{inset:-10px}.icon-mini-btn{min-width:44px}.dock-actions .btn{min-height:44px}.dock-actions .btn-icon{min-width:44px}}
+    @media(prefers-reduced-transparency:reduce){.top-dock,.segmented-nav,.modal-card,.toast{background:var(--glass-bg-elevated);backdrop-filter:none;-webkit-backdrop-filter:none}.ambient-bg{display:none}}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#viewStage">Skip to planner</a>
   <div class="ambient-bg" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -1310,36 +291,57 @@
           </svg>
         </div>
         <div>
-          <div class="brand-title">
-            UiTM 20264 · SOW Hub
-            <span class="sem-badge">Sep 2026 – Feb 2027</span>
-          </div>
-          <div class="brand-sub">Interactive Scheme of Work &amp; Exam Tracker</div>
+          <div class="brand-title">SOW Hub</div>
+          <div class="brand-sub">Personal academic planner</div>
         </div>
       </div>
 
       <div class="dock-actions">
         <button class="btn btn-primary" id="btnOpenAddItem">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Add Assessment
+          <span>Add item</span>
         </button>
         <button class="btn" id="btnOpenSowModal">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-          Add / Edit SOW
+          <span>Courses</span>
         </button>
-        <button class="btn btn-icon" id="btnOpenDataModal" title="Export / Import JSON &amp; Reset">
+        <button class="btn btn-icon" id="btnOpenDataModal" title="Workspace settings and backups" aria-label="Workspace settings and backups">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         </button>
-        <button class="btn btn-icon" id="btnToggleTheme" title="Toggle Dark / Light Liquid Glass">
+        <button class="btn btn-icon" id="btnToggleTheme" title="Toggle appearance" aria-label="Toggle light or dark appearance">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
+      <button class="btn btn-auth" type="button" data-sow-auth disabled>Sign in with Google</button>
       </div>
     </header>
 
-    <section class="hero-grid">
+    <section class="auth-state" aria-label="Account and sync">
+      <span class="workspace-chip"><span class="status-dot" aria-hidden="true"></span><span data-sow-sync-status aria-live="polite">Guest workspace · saved on this device</span></span>
+      <div class="sync-actions">
+        <button class="btn" type="button" data-sow-import-guest hidden>Copy guest workspace</button>
+        <button class="btn" type="button" data-sow-sync-retry hidden>Retry sync</button>
+        <button class="btn" type="button" data-sow-sync-conflict hidden>Use cloud version</button>
+        <button class="btn" type="button" data-sow-sync-keep hidden>Keep this version</button>
+      </div>
+    </section>
+
+    <div id="workspaceBody">
+    <section class="intro" aria-labelledby="introHeading">
+      <div>
+        <div class="eyebrow">Your academic workspace</div>
+        <h1 id="introHeading">Plan with clarity.</h1>
+        <p class="intro-copy">Your courses, assessments and deadlines. Together in one calm place.</p>
+      </div>
+      <div class="workspace-status">
+        <button class="btn" type="button" id="btnSemesterSettings" title="Edit semester settings"><span id="semesterLabel">Set your semester</span><span aria-hidden="true">›</span></button>
+        <span class="workspace-note" id="semesterHint">Start from a blank schedule or an optional semester template.</span>
+      </div>
+    </section>
+
+    <section class="hero-grid" aria-label="Planner overview">
       <div class="glass glass-interactive hero-countdown" id="heroCountdownCard">
         <div class="hero-eyebrow">
-          <span class="live-pill"><span class="live-dot"></span> Next Up</span>
+          <span class="live-pill"><span class="live-dot"></span> Next assessment</span>
           <span class="tabular" id="todayDateLabel" style="font-size:0.8rem; color:var(--text-secondary);"></span>
         </div>
         <div id="heroNextContent"></div>
@@ -1370,7 +372,7 @@
         <div class="glass glass-interactive kpi-card">
           <div>
             <div class="kpi-value tabular" id="kpiUpcoming">0</div>
-            <div class="kpi-label">Upcoming Items</div>
+            <div class="kpi-label">Upcoming assessments</div>
           </div>
           <span style="color:#38bdf8;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -1380,7 +382,7 @@
         <div class="glass glass-interactive kpi-card">
           <div>
             <div class="kpi-value tabular" id="kpiTests">0</div>
-            <div class="kpi-label">Tests &amp; Finals</div>
+            <div class="kpi-label">Tests &amp; finals</div>
           </div>
           <span style="color:#a78bfa;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -1390,7 +392,7 @@
         <div class="glass glass-interactive kpi-card">
           <div>
             <div class="kpi-value tabular" id="kpiProjects">0</div>
-            <div class="kpi-label">Projects · <span id="kpiPendingSows">0</span> Pending SOW</div>
+            <div class="kpi-label">Projects · <span id="kpiPendingSows">0</span> pending courses</div>
           </div>
           <span style="color:#fb7185;">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -1399,31 +401,48 @@
       </div>
     </section>
 
-    <section class="controls-stack">
-      <div class="nav-bar-row">
-        <nav class="glass segmented-nav" id="viewSwitcher" role="tablist">
-          <div class="nav-pill-indicator" id="navPillIndicator"></div>
-          <button class="seg-btn active" data-view="weekly" role="tab">Weekly View</button>
-          <button class="seg-btn" data-view="chronological" role="tab">Closest Due</button>
-          <button class="seg-btn" data-view="split" role="tab">Tests vs. Projects</button>
-          <button class="seg-btn" data-view="courses" role="tab">Courses &amp; SOWs</button>
-        </nav>
-
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" class="search-input" id="searchInput" placeholder="Search course, assessment, week, notes..." />
+    <div class="content-shell">
+      <aside class="controls-stack" aria-label="Filter and navigate">
+        <div class="nav-section">
+          <div class="sidebar-label">Planner</div>
+          <nav class="glass segmented-nav" id="viewSwitcher" role="tablist" aria-label="Planner views">
+            <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
+            <button class="seg-btn active" data-view="chronological" role="tab" aria-selected="true" aria-controls="viewStage" id="tab-chronological" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6h13M7 12h13M7 18h13"/><circle cx="3.5" cy="6" r=".5"/><circle cx="3.5" cy="12" r=".5"/><circle cx="3.5" cy="18" r=".5"/></svg><span>Upcoming</span></button>
+            <button class="seg-btn" data-view="weekly" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-weekly" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Weekly</span></button>
+            <button class="seg-btn" data-view="split" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-split" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16m-5-11h2m6 0h2m-10 4h2m6 0h2"/></svg><span>Assessments</span></button>
+            <button class="seg-btn" data-view="courses" role="tab" aria-selected="false" aria-controls="viewStage" id="tab-courses" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="2"/><rect x="3" y="14.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="14.5" width="7.5" height="7.5" rx="2"/></svg><span>Courses</span></button>
+          </nav>
         </div>
+        <div class="search-section">
+          <div class="sidebar-label">Search</div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" class="search-input" id="searchInput" placeholder="Find an assessment" aria-label="Search courses and assessments" />
+          </div>
+        </div>
+        <div>
+          <div class="filters-meta"><div class="sidebar-label">By course</div><button class="clear-filter" type="button" id="btnClearFilters">Clear all</button></div>
+          <div class="filter-row" id="courseFilterRow" aria-label="Filter by course"></div>
+        </div>
+        <div>
+          <div class="sidebar-label">By category</div>
+          <div class="filter-row" id="categoryFilterRow" aria-label="Filter by category"></div>
+        </div>
+      </aside>
+      <div class="content-column">
+        <header class="section-head">
+          <h2 id="viewHeading">Upcoming</h2>
+          <span class="section-kicker" id="viewCount" aria-live="polite"></span>
+        </header>
+        <main class="view-stage" id="viewStage" role="tabpanel" aria-labelledby="tab-chronological" tabindex="-1"></main>
       </div>
-
-      <div class="filter-row" id="courseFilterRow"></div>
-      <div class="filter-row" id="categoryFilterRow"></div>
-    </section>
-
-    <main class="view-stage" id="viewStage"></main>
+    </div>
+    <footer class="site-footer"><span>SOW Hub is an independent planning tool, not an official UiTM system.</span><span>Always verify dates with your lecturers or official academic calendar.</span></footer>
+    </div>
   </div>
 
   <!-- MODAL 1: ADD / EDIT ASSESSMENT -->
-  <div class="modal-overlay" id="itemModal">
+  <div class="modal-overlay" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
         <h2 class="modal-title" id="itemModalTitle">Add Assessment</h2>
@@ -1451,7 +470,7 @@
           </div>
           <div class="form-group full">
             <label class="form-label" for="itemTitle">Assessment Title</label>
-            <input type="text" class="form-control" id="itemTitle" placeholder="e.g., Common Test (Topics 1–3)" required />
+            <input type="text" class="form-control" id="itemTitle" maxlength="300" placeholder="e.g., Common Test (Topics 1–3)" required />
           </div>
           <div class="form-group">
             <label class="form-label" for="itemWeek">Week</label>
@@ -1463,15 +482,15 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="itemDisplayDate">Display Date Label</label>
-            <input type="text" class="form-control" id="itemDisplayDate" placeholder="e.g., 14/12 – 18/12/2026" />
+            <input type="text" class="form-control" id="itemDisplayDate" maxlength="180" placeholder="e.g., Friday, 5 pm" />
           </div>
           <div class="form-group">
             <label class="form-label" for="itemWeightage">Weightage</label>
-            <input type="text" class="form-control" id="itemWeightage" placeholder="e.g., 20%" />
+            <input type="text" class="form-control" id="itemWeightage" maxlength="100" placeholder="e.g., 20%" />
           </div>
           <div class="form-group full">
             <label class="form-label" for="itemNotes">Topics / Notes</label>
-            <textarea class="form-control" id="itemNotes" placeholder="Chapters covered, format, room, or submission instructions..."></textarea>
+            <textarea class="form-control" id="itemNotes" maxlength="4000" placeholder="Chapters covered, format, room, or submission instructions..."></textarea>
           </div>
         </div>
         <div class="modal-footer">
@@ -1488,10 +507,10 @@
   </div>
 
   <!-- MODAL 2: INSERT NEW SOW / COURSE MANAGER -->
-  <div class="modal-overlay" id="sowModal">
+  <div class="modal-overlay" id="sowModal" role="dialog" aria-modal="true" aria-labelledby="sowModalTitle" aria-hidden="true">
     <div class="modal-card" style="max-width: 720px;">
       <div class="modal-header">
-        <h2 class="modal-title">Insert New SOW &amp; Course Manager</h2>
+        <h2 class="modal-title" id="sowModalTitle">Courses &amp; coursework</h2>
         <button class="btn btn-icon" data-close-modal="sowModal" aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -1511,7 +530,7 @@
             </div>
             <div class="form-group">
               <label class="form-label" for="courseCodeInput">Course Code</label>
-              <input type="text" class="form-control" id="courseCodeInput" placeholder="e.g., CTU211" required />
+              <input type="text" class="form-control" id="courseCodeInput" maxlength="80" placeholder="e.g., MAT101" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="courseAccentInput">Accent Color</label>
@@ -1530,11 +549,11 @@
             </div>
             <div class="form-group full">
               <label class="form-label" for="courseNameInput">Course Name</label>
-              <input type="text" class="form-control" id="courseNameInput" placeholder="e.g., Sains dan Teknologi dalam Islam" required />
+              <input type="text" class="form-control" id="courseNameInput" maxlength="200" placeholder="e.g., Calculus" required />
             </div>
             <div class="form-group">
               <label class="form-label" for="courseLecturerInput">Lecturer (Optional)</label>
-              <input type="text" class="form-control" id="courseLecturerInput" placeholder="e.g., Ustaz Ahmad" />
+              <input type="text" class="form-control" id="courseLecturerInput" maxlength="160" placeholder="Lecturer name" />
             </div>
             <div class="form-group">
               <label class="form-label" for="courseStatusInput">SOW Status</label>
@@ -1546,6 +565,7 @@
           </div>
           <div class="modal-footer">
             <button type="button" class="btn" data-close-modal="sowModal">Close</button>
+            <button type="button" class="btn btn-danger" id="btnDeleteCourse" hidden>Remove course</button>
             <button type="submit" class="btn btn-primary">Save Course</button>
           </div>
         </form>
@@ -1564,8 +584,8 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="bulkQuickPaste">Or Quick-Paste Lines (Format: <code>Title | Week 8 | 2026-11-20 | Test | 20% | Notes</code>)</label>
-          <textarea class="form-control" id="bulkQuickPaste" placeholder="Quiz 1 | Week 5 | 2026-10-30 | Test | 10% | Chapter 1-2&#10;Group Assignment | Week 10 | 2026-12-04 | Group Project | 30% | Report + Slides"></textarea>
+          <label class="form-label" for="bulkQuickPaste">Or Quick-Paste Lines (Format: <code>Title | Auto | 2027-01-20 | Test | 20% | Notes</code>)</label>
+          <textarea class="form-control" id="bulkQuickPaste" maxlength="150000" placeholder="Quiz 1 | Auto | 2027-01-22 | Test | 10% | Chapters 1–2&#10;Group Assignment | Auto | 2027-02-04 | Group Project | 30% | Report + slides"></textarea>
         </div>
 
         <div class="modal-footer">
@@ -1577,32 +597,59 @@
   </div>
 
   <!-- MODAL 3: DATA / BACKUP SYNC -->
-  <div class="modal-overlay" id="dataModal">
+  <div class="modal-overlay" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle" aria-hidden="true">
     <div class="modal-card" style="max-width: 520px;">
       <div class="modal-header">
-        <h2 class="modal-title">Backup, Sync &amp; Reset</h2>
+        <h2 class="modal-title" id="dataModalTitle">Workspace settings</h2>
         <button class="btn btn-icon" data-close-modal="dataModal" aria-label="Close">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:16px;">
-        All edits and completed checkboxes are automatically saved in your browser. Export a JSON backup anytime to move your SOW data across devices.
-      </p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-primary" id="btnExportJson">Download Schedule Backup (.json)</button>
-        <label class="btn" style="cursor:pointer;">
-          Import Schedule Backup (.json)
-          <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
-        </label>
-        <button class="btn btn-danger" id="btnResetDefaults">Reset to Default UiTM 20264 Data</button>
+      <div class="workspace-settings">
+        <p>Guest edits are saved in this browser. When Google cloud sign-in is connected, your account gets its own private workspace; other students cannot access it. The Firebase project administrator can access stored data, and it is not end-to-end encrypted. Export a backup at any time and sign out when you finish. Do not store confidential information.</p>
+        <section>
+          <h3>Semester calendar</h3>
+          <form id="semesterForm">
+            <div class="form-grid">
+              <div class="form-group full"><label class="form-label" for="semesterName">Semester name</label><input class="form-control" id="semesterName" maxlength="100" placeholder="e.g., Semester 2" required /></div>
+              <div class="form-group"><label class="form-label" for="semesterStart">First day</label><input class="form-control" type="date" id="semesterStart" required /></div>
+              <div class="form-group"><label class="form-label" for="semesterEnd">Last day</label><input class="form-control" type="date" id="semesterEnd" required /></div>
+            </div>
+            <div class="modal-footer" style="margin-top:10px;padding-top:10px">
+              <button class="btn" type="button" id="btnClearSemester">Use calendar weeks</button>
+              <button class="btn btn-primary" type="submit">Save semester</button>
+            </div>
+          </form>
+        </section>
+        <section>
+          <h3>Starter template</h3>
+          <p>Optional UiTM 20264 Group B sample. It contains course codes and example assessment dates, with no personal notes or completion history. Verify dates before relying on it. Loading the template replaces the current workspace.</p>
+          <button class="btn" type="button" id="btnLoadTemplate">Load UiTM sample</button>
+        </section>
+        <section>
+          <h3>Backups &amp; migration</h3>
+          <p>Export a backup before replacing a workspace. If you used the former GitHub Pages site, open it and download a backup there first, then import it here. Importing replaces this workspace.</p>
+          <div class="sync-actions">
+            <button class="btn btn-primary" type="button" id="btnExportJson">Download JSON backup</button>
+            <input type="file" id="importJsonInput" accept=".json,application/json" style="max-width:100%;font-size:12px" aria-label="Choose a JSON backup" />
+          </div>
+          <button class="btn" type="button" id="btnImportLegacy">Import older data on this browser</button>
+        </section>
+        <section>
+          <h3>Reset workspace</h3>
+          <p>Remove your current courses and coursework from this workspace.</p>
+          <button class="btn btn-danger" type="button" id="btnResetDefaults">Start over with a blank workspace</button>
+        </section>
       </div>
     </div>
   </div>
 
-  <div class="toast-container" id="toastContainer"></div>
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "uitm_sow_hub_20264_v2";
+    const STORAGE_KEY = "sow_hub_guest_v3";
+    const LEGACY_STORAGE_KEY = "uitm_sow_hub_20264_v2";
+    const CATEGORY_VALUES = ["Test","Group Project","Practical/Lab","Assignment","Event","Final Exam"];
 
     const ACCENT_HEX = {
       blue: "#3b82f6",
@@ -1637,114 +684,144 @@
       { key: "Final Exam", label: "Final Examinations", range: "18/01 – 07/02/2027", start: "2027-01-18", end: "2027-02-07" }
     ];
 
-    const DEFAULT_DATA = {
+    const STARTER_DATA = {
+      semester: { name: 'UiTM 20264 · Group B (sample)', start: '2026-09-28', end: '2027-02-07' },
       courses: [
         { code: "CSC207", name: "Fundamentals of Operating Systems", lecturer: "", accent: "blue", status: "active" },
         { code: "CSC248", name: "Fundamentals of Data Structures", lecturer: "", accent: "cyan", status: "active" },
-        { code: "CTU211", name: "Sains dan Teknologi dalam Islam", lecturer: "", accent: "teal", status: "active" },
-        { code: "HGD344", name: "PSA Video Project (Integriti & Anti-Rasuah)", lecturer: "Unit Kesatria & Kokurikulum", accent: "rose", status: "active" },
+        { code: "CTU211", name: "Sains dan Teknologi dalam Islam", lecturer: "", accent: "teal", status: "pending" },
+        { code: "HGD344", name: "PSA Video Project (Integriti & Anti-Rasuah)", lecturer: "", accent: "rose", status: "active" },
         { code: "ICT200", name: "Introduction to Database Management", lecturer: "", accent: "emerald", status: "active" },
         { code: "ITT270", name: "Digital Electronics", lecturer: "", accent: "orange", status: "active" },
         { code: "LCC113", name: "English for Communicative Competence III", lecturer: "", accent: "amber", status: "active" },
-        { code: "MAT183", name: "Calculus 1", lecturer: "Nur Fatihah binti Haron", accent: "violet", status: "active" },
-        { code: "MAT210", name: "Discrete Mathematics", lecturer: "Dr. Fairuz binti Shohaimay", accent: "indigo", status: "active" },
-        { code: "Others UiTM !", name: "Miscellaneous / Other UiTM Courses", lecturer: "", accent: "slate", status: "pending" }
+        { code: "MAT183", name: "Calculus 1", lecturer: "", accent: "violet", status: "active" },
+        { code: "MAT210", name: "Discrete Mathematics", lecturer: "", accent: "indigo", status: "active" }
       ],
       items: [
         // CSC207
-        { id: "csc207-1", course: "CSC207", title: "Lab 1", week: "Week 2", date: "2026-10-09", displayDate: "Week 2", category: "Practical/Lab", weightage: "20% (total Labs)", notes: "Hand in lab sheets", completed: true },
-        { id: "csc207-2", course: "CSC207", title: "Test 1 (Written - Chapters 1–6)", week: "Week 7", date: "2026-11-13", displayDate: "09/11 – 13/11/2026", category: "Test", weightage: "20%", notes: "Chapters 1–6", completed: true },
-        { id: "csc207-3", course: "CSC207", title: "Group Project Briefing & Final Report Start", week: "Week 7", date: "2026-11-13", displayDate: "09/11 – 13/11/2026", category: "Group Project", weightage: "20%", notes: "Briefing of Group Project & Final Report", completed: false },
-        { id: "csc207-4", course: "CSC207", title: "Lab 2 (Lab 2.1 & Lab 2.2)", week: "Week 12", date: "2026-12-18", displayDate: "Weeks 12–13", category: "Practical/Lab", weightage: "Part of 20% Labs", notes: "Unix Command, VMware, KALI Linux, Ubuntu, File Management", completed: false },
-        { id: "csc207-5", course: "CSC207", title: "Group Project Demo, Presentation & Final Report Submission", week: "Week 13", date: "2027-01-01", displayDate: "Week 13", category: "Group Project", weightage: "20%", notes: "Via Google Meet/F2F (Slide + demo/recorded video)", completed: false },
-        { id: "csc207-6", course: "CSC207", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027 (Weeks 15–17)", category: "Final Exam", weightage: "40%", notes: "Written Final Exam", completed: false },
+        { id: "csc207-1", course: "CSC207", title: "Lab 1", week: "Week 2", date: "2026-10-09", displayDate: "Week 2", category: "Practical/Lab", weightage: "20% (total Labs)", notes: "", completed: false },
+        { id: "csc207-2", course: "CSC207", title: "Test 1 (Written - Chapters 1–6)", week: "Week 7", date: "2026-11-13", displayDate: "09/11 – 13/11/2026", category: "Test", weightage: "20%", notes: "", completed: false },
+        { id: "csc207-3", course: "CSC207", title: "Group Project Briefing & Final Report Start", week: "Week 7", date: "2026-11-13", displayDate: "09/11 – 13/11/2026", category: "Group Project", weightage: "20%", notes: "", completed: false },
+        { id: "csc207-4", course: "CSC207", title: "Lab 2 (Lab 2.1 & Lab 2.2)", week: "Week 12", date: "2026-12-18", displayDate: "Weeks 12–13", category: "Practical/Lab", weightage: "Part of 20% Labs", notes: "", completed: false },
+        { id: "csc207-5", course: "CSC207", title: "Group Project Demo, Presentation & Final Report Submission", week: "Week 13", date: "2027-01-01", displayDate: "Week 13", category: "Group Project", weightage: "20%", notes: "", completed: false },
+        { id: "csc207-6", course: "CSC207", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027 (Weeks 15–17)", category: "Final Exam", weightage: "40%", notes: "", completed: false },
 
         // CSC248
-        { id: "csc248-1", course: "CSC248", title: "Practical Test (PLO3)", week: "Week 6", date: "2026-11-06", displayDate: "02/11 – 06/11/2026", category: "Test", weightage: "20%", notes: "Individual, Topic 2 (Sequential List), By Campus", completed: true },
-        { id: "csc248-2", course: "CSC248", title: "Group Project Release (VBE - PLO9)", week: "Week 7", date: "2026-11-13", displayDate: "09/11 – 13/11/2026", category: "Group Project", weightage: "20%", notes: "Group Work, Topics 3 & 4/5", completed: false },
-        { id: "csc248-3", course: "CSC248", title: "Common Test (PLO2)", week: "Week 8", date: "2026-11-18", displayDate: "18/11/2026", category: "Test", weightage: "20%", notes: "Written, Topics 1, 2 & 3", completed: true },
-        { id: "csc248-4", course: "CSC248", title: "Group Project Submission & Presentation (PLO9)", week: "Week 12", date: "2026-12-18", displayDate: "14/12 – 18/12/2026", category: "Group Project", weightage: "20%", notes: "Presentation & Submission", completed: false },
-        { id: "csc248-5", course: "CSC248", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "Written, Topics 4, 5 & 6", completed: false },
+        { id: "csc248-1", course: "CSC248", title: "Practical Test (PLO3)", week: "Week 6", date: "2026-11-06", displayDate: "02/11 – 06/11/2026", category: "Test", weightage: "20%", notes: "", completed: false },
+        { id: "csc248-2", course: "CSC248", title: "Group Project Release (VBE - PLO9)", week: "Week 7", date: "2026-11-13", displayDate: "09/11 – 13/11/2026", category: "Group Project", weightage: "20%", notes: "", completed: false },
+        { id: "csc248-3", course: "CSC248", title: "Common Test (PLO2)", week: "Week 8", date: "2026-11-18", displayDate: "18/11/2026", category: "Test", weightage: "20%", notes: "", completed: false },
+        { id: "csc248-4", course: "CSC248", title: "Group Project Submission & Presentation (PLO9)", week: "Week 12", date: "2026-12-18", displayDate: "14/12 – 18/12/2026", category: "Group Project", weightage: "20%", notes: "", completed: false },
+        { id: "csc248-5", course: "CSC248", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "", completed: false },
 
         // CTU211
-        { id: "ctu211-1", course: "CTU211", title: "Final Examination", week: "Week 14", date: "2027-01-08", displayDate: "Week 14 (04/01 – 10/01/2027)", category: "Final Exam", weightage: "Exam", notes: "Scheduled on Week 14 (SOW pending)", completed: false },
+        { id: "ctu211-1", course: "CTU211", title: "Final Examination", week: "Week 14", date: "2027-01-08", displayDate: "Week 14 (04/01 – 10/01/2027)", category: "Final Exam", weightage: "Exam", notes: "", completed: false },
 
         // HGD344
-        { id: "hgd344-1", course: "HGD344", title: "PSA Video Preparation & Shooting Period", week: "Week 8", date: "2026-11-22", displayDate: "07/10 – 22/11/2026", category: "Group Project", weightage: "Video Rubric (100m)", notes: "Group, Max 3 minutes", completed: true },
-        { id: "hgd344-2", course: "HGD344", title: "PSA Trainer Presentation Session", week: "Week 9", date: "2026-11-25", displayDate: "25/11/2026", category: "Event", weightage: "Evaluation", notes: "Pemantauan Prestasi Video & Maklum Balas", completed: true },
-        { id: "hgd344-3", course: "HGD344", title: "PSA Trainer Evaluation Period", week: "Week 9", date: "2026-11-29", displayDate: "26/11 – 29/11/2026", category: "Event", weightage: "Evaluation", notes: "Penilaian Jurulatih", completed: true },
-        { id: "hgd344-4", course: "HGD344", title: "PSA Winner Announcement (In-Class)", week: "Week 10", date: "2026-12-02", displayDate: "30/11 or 02/12/2026", category: "Event", weightage: "Milestone", notes: "Announced in class", completed: true },
-        { id: "hgd344-5", course: "HGD344", title: "PSA Jury Evaluation (Top 2 Videos)", week: "Week 10", date: "2026-12-06", displayDate: "30/11 – 06/12/2026", category: "Event", weightage: "Evaluation", notes: "Top 2 videos per group judged for carnival", completed: true },
-        { id: "hgd344-6", course: "HGD344", title: "Mini Karnival Integriti & Anti-Rasuah 4.0", week: "Week 11", date: "2026-12-12", displayDate: "12/12/2026 (Sat, 8:00 AM – 2:00 PM)", category: "Event", weightage: "Compulsory", notes: "Compulsory for all HGD344 students", completed: true },
-        { id: "hgd344-7", course: "HGD344", title: "PSA Written Report Submission", week: "Week 13", date: "2026-12-30", displayDate: "On/before 30/12/2026, 5:00 PM", category: "Group Project", weightage: "Report Rubric (100m)", notes: "6–10 pages, Times New Roman/Arial 12pt", completed: false },
+        { id: "hgd344-1", course: "HGD344", title: "PSA Video Preparation & Shooting Period", week: "Week 8", date: "2026-11-22", displayDate: "07/10 – 22/11/2026", category: "Group Project", weightage: "Video Rubric (100m)", notes: "", completed: false },
+        { id: "hgd344-2", course: "HGD344", title: "PSA Trainer Presentation Session", week: "Week 9", date: "2026-11-25", displayDate: "25/11/2026", category: "Event", weightage: "Evaluation", notes: "", completed: false },
+        { id: "hgd344-3", course: "HGD344", title: "PSA Trainer Evaluation Period", week: "Week 9", date: "2026-11-29", displayDate: "26/11 – 29/11/2026", category: "Event", weightage: "Evaluation", notes: "", completed: false },
+        { id: "hgd344-4", course: "HGD344", title: "PSA Winner Announcement (In-Class)", week: "Week 10", date: "2026-12-02", displayDate: "30/11 or 02/12/2026", category: "Event", weightage: "Milestone", notes: "", completed: false },
+        { id: "hgd344-5", course: "HGD344", title: "PSA Jury Evaluation (Top 2 Videos)", week: "Week 10", date: "2026-12-06", displayDate: "30/11 – 06/12/2026", category: "Event", weightage: "Evaluation", notes: "", completed: false },
+        { id: "hgd344-6", course: "HGD344", title: "Mini Karnival Integriti & Anti-Rasuah 4.0", week: "Week 11", date: "2026-12-12", displayDate: "12/12/2026 (Sat, 8:00 AM – 2:00 PM)", category: "Event", weightage: "Compulsory", notes: "", completed: false },
+        { id: "hgd344-7", course: "HGD344", title: "PSA Written Report Submission", week: "Week 13", date: "2026-12-30", displayDate: "On/before 30/12/2026, 5:00 PM", category: "Group Project", weightage: "Report Rubric (100m)", notes: "", completed: false },
 
         // ICT200
-        { id: "ict200-1", course: "ICT200", title: "Group Project Proposal Submission", week: "Week 5", date: "2026-11-01", displayDate: "26/10 – 01/11/2026", category: "Group Project", weightage: "Milestone", notes: "Proposal Submission", completed: true },
-        { id: "ict200-2", course: "ICT200", title: "Lab Test (SQL - Topic 7)", week: "Week 10", date: "2026-12-06", displayDate: "30/11 – 06/12/2026", category: "Test", weightage: "20%", notes: "Individual SQL Lab Test", completed: true },
-        { id: "ict200-3", course: "ICT200", title: "Written Test (Topics 1–4)", week: "Week 12", date: "2026-12-20", displayDate: "14/12 – 20/12/2026", category: "Test", weightage: "20%", notes: "Individual Written Test", completed: false },
-        { id: "ict200-4", course: "ICT200", title: "Group Project Report Submission", week: "Week 13", date: "2027-01-03", displayDate: "28/12/2026 – 03/01/2027", category: "Group Project", weightage: "20%", notes: "Final Report Submission", completed: false },
-        { id: "ict200-5", course: "ICT200", title: "Group Project Presentation", week: "Week 14", date: "2027-01-04", displayDate: "Starting 04/01/2027", category: "Group Project", weightage: "Part of 20% Project", notes: "Report & Presentation Evaluation", completed: false },
-        { id: "ict200-6", course: "ICT200", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "Topics 1–6 (Part A 20m, Part B 60m, Part C 20m)", completed: false },
+        { id: "ict200-1", course: "ICT200", title: "Group Project Proposal Submission", week: "Week 5", date: "2026-11-01", displayDate: "26/10 – 01/11/2026", category: "Group Project", weightage: "Milestone", notes: "", completed: false },
+        { id: "ict200-2", course: "ICT200", title: "Lab Test (SQL - Topic 7)", week: "Week 10", date: "2026-12-06", displayDate: "30/11 – 06/12/2026", category: "Test", weightage: "20%", notes: "", completed: false },
+        { id: "ict200-3", course: "ICT200", title: "Written Test (Topics 1–4)", week: "Week 12", date: "2026-12-20", displayDate: "14/12 – 20/12/2026", category: "Test", weightage: "20%", notes: "", completed: false },
+        { id: "ict200-4", course: "ICT200", title: "Group Project Report Submission", week: "Week 13", date: "2027-01-03", displayDate: "28/12/2026 – 03/01/2027", category: "Group Project", weightage: "20%", notes: "", completed: false },
+        { id: "ict200-5", course: "ICT200", title: "Group Project Presentation", week: "Week 14", date: "2027-01-04", displayDate: "Starting 04/01/2027", category: "Group Project", weightage: "Part of 20% Project", notes: "", completed: false },
+        { id: "ict200-6", course: "ICT200", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "", completed: false },
 
         // ITT270
-        { id: "itt270-1", course: "ITT270", title: "Individual Assignment Release", week: "Week 3", date: "2026-10-18", displayDate: "12/10 – 18/10/2026", category: "Assignment", weightage: "20%", notes: "Lab 2 Logic Gates & Combinational Logic Circuit", completed: true },
-        { id: "itt270-2", course: "ITT270", title: "Test (Chapters 1–4)", week: "Week 6", date: "2026-11-08", displayDate: "02/11 – 08/11/2026", category: "Test", weightage: "20%", notes: "Chapters 1, 2, 3 & 4", completed: true },
-        { id: "itt270-3", course: "ITT270", title: "Release of Group Project (VBE)", week: "Week 7", date: "2026-11-15", displayDate: "09/11 – 15/11/2026", category: "Group Project", weightage: "20%", notes: "10% Report + 10% Presentation", completed: false },
-        { id: "itt270-4", course: "ITT270", title: "Lab 2: Arithmetic Circuits", week: "Week 8", date: "2026-11-22", displayDate: "16/11 – 22/11/2026", category: "Practical/Lab", weightage: "Lab", notes: "Parallel adder, subtractor & adder-subtractor circuit", completed: true },
-        { id: "itt270-5", course: "ITT270", title: "Group Project Presentation & Progress 3", week: "Week 14", date: "2027-01-10", displayDate: "04/01 – 10/01/2027", category: "Group Project", weightage: "10% Pres / 10% Rep", notes: "Group project presentation + Exit Survey & SUFO", completed: false },
-        { id: "itt270-6", course: "ITT270", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "Chapters 5, 6, 7, 8, 9 & 10", completed: false },
+        { id: "itt270-1", course: "ITT270", title: "Individual Assignment Release", week: "Week 3", date: "2026-10-18", displayDate: "12/10 – 18/10/2026", category: "Assignment", weightage: "20%", notes: "", completed: false },
+        { id: "itt270-2", course: "ITT270", title: "Test (Chapters 1–4)", week: "Week 6", date: "2026-11-08", displayDate: "02/11 – 08/11/2026", category: "Test", weightage: "20%", notes: "", completed: false },
+        { id: "itt270-3", course: "ITT270", title: "Release of Group Project (VBE)", week: "Week 7", date: "2026-11-15", displayDate: "09/11 – 15/11/2026", category: "Group Project", weightage: "20%", notes: "", completed: false },
+        { id: "itt270-4", course: "ITT270", title: "Lab 2: Arithmetic Circuits", week: "Week 8", date: "2026-11-22", displayDate: "16/11 – 22/11/2026", category: "Practical/Lab", weightage: "Lab", notes: "", completed: false },
+        { id: "itt270-5", course: "ITT270", title: "Group Project Presentation & Progress 3", week: "Week 14", date: "2027-01-10", displayDate: "04/01 – 10/01/2027", category: "Group Project", weightage: "10% Pres / 10% Rep", notes: "", completed: false },
+        { id: "itt270-6", course: "ITT270", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "", completed: false },
 
         // LCC113
-        { id: "lcc113-1", course: "LCC113", title: "Reading Assessment", week: "Week 8", date: "2026-11-20", displayDate: "Week 8", category: "Test", weightage: "30%", notes: "F2F, 2 hours, Parts A, B & C, English-English dictionary allowed", completed: true },
-        { id: "lcc113-2", course: "LCC113", title: "Oral Assessment", week: "Week 11", date: "2026-12-18", displayDate: "Weeks 11 & 12", category: "Test", weightage: "30%", notes: "F2F, 30 mins (Task 1 Individual 10%, Task 2 Group Discussion 20%)", completed: false },
-        { id: "lcc113-3", course: "LCC113", title: "Writing Assessment (Common Test)", week: "Week 14", date: "2027-01-08", displayDate: "Week 14", category: "Test", weightage: "40%", notes: "F2F, 2 hours (Task 1 Email 15%, Task 2 Argumentative Essay 25%)", completed: false },
+        { id: "lcc113-1", course: "LCC113", title: "Reading Assessment", week: "Week 8", date: "2026-11-20", displayDate: "Week 8", category: "Test", weightage: "30%", notes: "", completed: false },
+        { id: "lcc113-2", course: "LCC113", title: "Oral Assessment", week: "Week 11", date: "2026-12-18", displayDate: "Weeks 11 & 12", category: "Test", weightage: "30%", notes: "", completed: false },
+        { id: "lcc113-3", course: "LCC113", title: "Writing Assessment (Common Test)", week: "Week 14", date: "2027-01-08", displayDate: "Week 14", category: "Test", weightage: "40%", notes: "", completed: false },
 
         // MAT183
-        { id: "mat183-1", course: "MAT183", title: "Assessment 1: Individual Written Test", week: "Week 5", date: "2026-10-30", displayDate: "30/10/2026 (Fri)", category: "Test", weightage: "20%", notes: "Topics 1.2–2.2", completed: true },
-        { id: "mat183-2", course: "MAT183", title: "Assessment 2: Group Video Presentation", week: "Week 8", date: "2026-11-20", displayDate: "20/11/2026 (Fri, 11:59 PM)", category: "Group Project", weightage: "15%", notes: "Chapter 2", completed: true },
-        { id: "mat183-3", course: "MAT183", title: "Assessment 3: Individual Maple Lab Assignment", week: "Week 14", date: "2027-01-08", displayDate: "08/01/2027 (Fri, 11:59 PM)", category: "Assignment", weightage: "25%", notes: "Chapter 3", completed: false },
-        { id: "mat183-4", course: "MAT183", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "Chapters 2, 4 & 5, 2-Hour Physical", completed: false },
+        { id: "mat183-1", course: "MAT183", title: "Assessment 1: Individual Written Test", week: "Week 5", date: "2026-10-30", displayDate: "30/10/2026 (Fri)", category: "Test", weightage: "20%", notes: "", completed: false },
+        { id: "mat183-2", course: "MAT183", title: "Assessment 2: Group Video Presentation", week: "Week 8", date: "2026-11-20", displayDate: "20/11/2026 (Fri, 11:59 PM)", category: "Group Project", weightage: "15%", notes: "", completed: false },
+        { id: "mat183-3", course: "MAT183", title: "Assessment 3: Individual Maple Lab Assignment", week: "Week 14", date: "2027-01-08", displayDate: "08/01/2027 (Fri, 11:59 PM)", category: "Assignment", weightage: "25%", notes: "", completed: false },
+        { id: "mat183-4", course: "MAT183", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "40%", notes: "", completed: false },
 
         // MAT210
-        { id: "mat210-1", course: "MAT210", title: "Assessment 1: Quiz (Chapter 1)", week: "Week 4", date: "2026-10-23", displayDate: "19/10 – 23/10/2026", category: "Test", weightage: "10%", notes: "Chapter 1", completed: true },
-        { id: "mat210-2", course: "MAT210", title: "Assessment 2: Group Assignment", week: "Week 7", date: "2026-11-13", displayDate: "Weeks 6–7 (02/11 – 13/11/2026)", category: "Group Project", weightage: "15%", notes: "Chapter 2", completed: true },
-        { id: "mat210-3", course: "MAT210", title: "Assessment 3: Test (Chapters 3, 4 & 5)", week: "Week 11", date: "2026-12-11", displayDate: "07/12 – 11/12/2026", category: "Test", weightage: "25%", notes: "Chapters 3, 4 & 5", completed: true },
-        { id: "mat210-4", course: "MAT210", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "50%", notes: "Chapters 3, 4, 5 & 6", completed: false }
+        { id: "mat210-1", course: "MAT210", title: "Assessment 1: Quiz (Chapter 1)", week: "Week 4", date: "2026-10-23", displayDate: "19/10 – 23/10/2026", category: "Test", weightage: "10%", notes: "", completed: false },
+        { id: "mat210-2", course: "MAT210", title: "Assessment 2: Group Assignment", week: "Week 7", date: "2026-11-13", displayDate: "Weeks 6–7 (02/11 – 13/11/2026)", category: "Group Project", weightage: "15%", notes: "", completed: false },
+        { id: "mat210-3", course: "MAT210", title: "Assessment 3: Test (Chapters 3, 4 & 5)", week: "Week 11", date: "2026-12-11", displayDate: "07/12 – 11/12/2026", category: "Test", weightage: "25%", notes: "", completed: false },
+        { id: "mat210-4", course: "MAT210", title: "Final Examination", week: "Final Exam", date: "2027-01-18", displayDate: "18/01 – 07/02/2027", category: "Final Exam", weightage: "50%", notes: "", completed: false }
       ]
     };
 
     let state = {
       data: loadData(),
-      view: "weekly",
+      view: "chronological",
       courseFilter: "ALL",
       categoryFilter: "ALL",
       search: "",
       pastCollapsed: true,
       deleteArmedId: null,
-      resetArmed: false
+      resetArmed: false,
+      locked: false,
+      previousFocus: null
     };
 
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.courses) && Array.isArray(parsed.items)) {
-            return parsed;
-          }
-        }
-      } catch (e) {
-        console.warn("Storage unavailable, using defaults.", e);
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    function newWorkspace() { return { courses: [], items: [] }; }
+    function cloneData(data) { return JSON.parse(JSON.stringify(data)); }
+    function validDate(value) {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+      const d = new Date(value + "T00:00:00Z");
+      return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === value;
     }
-
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
-      } catch (e) {
-        console.warn("Could not save to localStorage.", e);
+    function validateWorkspace(value) {
+      if (!value || !Array.isArray(value.courses) || !Array.isArray(value.items) || value.courses.length > 120 || value.items.length > 1600) throw Error("Invalid workspace format");
+      const text = (v,n) => { if(v===undefined||v===null)return ""; if(typeof v!=="string"||v.length>n) throw Error("Invalid text field"); return v.trim(); };
+      const codes = new Set(), ids = new Set();
+      const courses=value.courses.map(c=>{
+        if (!c || typeof c !== "object") throw Error("Invalid course");
+        const code=text(c.code,80), name=text(c.name,200);
+        if(!code || !name || [...codes].some(old=>old.toLowerCase()===code.toLowerCase())) throw Error("Missing or duplicate course");
+        codes.add(code);
+        return {code,name,lecturer:text(c.lecturer,160),accent:Object.hasOwn(ACCENT_HEX,c.accent)?c.accent:"slate",status:c.status==="pending"?"pending":"active"};
+      });
+      const items=value.items.map(i=>{
+        if (!i || typeof i !== "object") throw Error("Invalid assessment");
+        const id=text(i.id,120), course=text(i.course,80),title=text(i.title,300);
+        if(!id || !title || !codes.has(course) || ids.has(id) || !validDate(i.date)) throw Error("Missing or invalid assessment details");
+        ids.add(id);
+        return {id,course,title,week:text(i.week,100)||"Auto",date:i.date,displayDate:text(i.displayDate,180)||i.date,category:text(i.category,100)||"Assignment",weightage:text(i.weightage,100),notes:text(i.notes,4000),completed:i.completed===true};
+      });
+      const data={courses,items};
+      if (value.semester != null) {
+        const {name,start,end}=value.semester;
+        if(!text(name,100)||!validDate(start)||!validDate(end)||start>end||(new Date(end+"T00:00:00Z")-new Date(start+"T00:00:00Z"))/86400000>366)throw Error("Invalid semester");
+        data.semester={name:text(name,100),start,end};
       }
+      if(new TextEncoder().encode(JSON.stringify(data)).length>500000)throw Error("Workspace exceeds 500 KB");
+      return data;
+    }
+    function loadData() {
+      try { const raw=localStorage.getItem(STORAGE_KEY); if(raw)return validateWorkspace(JSON.parse(raw)); }
+      catch { /* Corrupt data never becomes the current workspace. */ }
+      return newWorkspace();
+    }
+    function saveGuest(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+    function saveData() {
+      if(state.locked)return false;
+      try{
+        const validated=window.SOWSync?.validate ? window.SOWSync.validate(state.data) : validateWorkspace(state.data);
+        if(window.SOWSync && typeof window.SOWSync.save==="function")return window.SOWSync.save(validated);
+        saveGuest(validated);return true;
+      }catch(e){showToast(e.message||"Storage is unavailable. Export your work before closing.");return false;}
     }
 
     function escapeHtml(str = "") {
@@ -1752,7 +829,7 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;").replace(/\x27/g, "&#39;");
     }
 
     function getCourse(code) {
@@ -1760,7 +837,7 @@
     }
 
     function getAccentHex(accent) {
-      return ACCENT_HEX[accent] || ACCENT_HEX.indigo;
+      return Object.hasOwn(ACCENT_HEX,accent) ? ACCENT_HEX[accent] : ACCENT_HEX.slate;
     }
 
     function getStartOfToday() {
@@ -1768,10 +845,58 @@
       return new Date(now.getFullYear(), now.getMonth(), now.getDate());
     }
 
-    function parseLocalDate(yyyyMmDd) {
-      if (!yyyyMmDd) return new Date(2027, 0, 18);
-      const [y, m, d] = yyyyMmDd.split("-").map(Number);
-      return new Date(y, (m || 1) - 1, d || 1);
+    function parseLocalDate(value) {
+      if (!validDate(value)) return getStartOfToday();
+      const [y,m,d]=value.split("-").map(Number);
+      return new Date(y,m-1,d);
+    }
+    function isoLocal(d) {
+      return String(d.getFullYear()).padStart(4,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    }
+    function addDays(d,n) { const x=new Date(d);x.setDate(x.getDate()+n);return x; }
+    function monday(d){return addDays(d,-((d.getDay()+6)%7));}
+    function rangeLabel(a,b){
+      const fmt = x=>x.toLocaleDateString("en-MY",{day:"numeric",month:"short",year:"numeric"});
+      return fmt(a)+" – "+fmt(b);
+    }
+    function getTermWeeks(){
+      const term=state.data.semester;
+      if(!term || !validDate(term.start)||!validDate(term.end)) return [];
+      if(term.name==="UiTM 20264 · Group B (sample)" && term.start==="2026-09-28" && term.end==="2027-02-07") return SEMESTER_WEEKS;
+      const weeks=[], end=parseLocalDate(term.end);
+      for(let i=0, start=parseLocalDate(term.start);start<=end && i<54;i++,start=addDays(start,7)){
+        const finish=new Date(Math.min(addDays(start,6).getTime(),end.getTime()));
+        const key="Week "+(i+1);
+        weeks.push({key,label:key,range:rangeLabel(start,finish),start:isoLocal(start),end:isoLocal(finish)});
+      }
+      return weeks;
+    }
+    function calendarWeek(date){
+      const first=monday(parseLocalDate(date)),last=addDays(first,6);
+      return {key:"calendar-"+isoLocal(first),label:"Week of "+first.toLocaleDateString("en-MY",{day:"numeric",month:"short"}),range:rangeLabel(first,last),start:isoLocal(first),end:isoLocal(last)};
+    }
+    function weekForItem(item,weeks=getTermWeeks()){
+      const chosen=item.week!=="Auto"&&weeks.find(w=>w.key===item.week);
+      if(chosen)return chosen;
+      return weeks.find(w=>item.date>=w.start&&item.date<=w.end) || calendarWeek(item.date);
+    }
+    function getWeeksForView(items){
+      const weeks=getTermWeeks(), map=new Map(weeks.map(w=>[w.key,{...w,items:[]}]));
+      items.forEach(item=>{
+        const wk=weekForItem(item,weeks);
+        if(!map.has(wk.key))map.set(wk.key,{...wk,items:[]});
+        map.get(wk.key).items.push(item);
+      });
+      if(!weeks.length){
+        const current=calendarWeek(isoLocal(getStartOfToday()));
+        if(!map.has(current.key))map.set(current.key,{...current,items:[]});
+      }
+      return [...map.values()].sort((a,b)=>a.start.localeCompare(b.start));
+    }
+    function renderSemester(){
+      const term=state.data.semester;
+      document.getElementById("semesterLabel").textContent=term?term.name:"Set your semester";
+      document.getElementById("semesterHint").textContent=term?(term.name.includes("(sample)")?"Sample timetable — verify dates · ":"")+rangeLabel(parseLocalDate(term.start),parseLocalDate(term.end)):"Start blank, use calendar weeks, or load a semester template.";
     }
 
     function getDaysDiff(dateStr) {
@@ -1820,6 +945,7 @@
     }
 
     function renderAll() {
+      renderSemester();
       renderHeroAndKpis();
       renderFilters();
       renderView();
@@ -1841,8 +967,8 @@
         .filter(i => !i.completed && getDaysDiff(i.date) >= 0)
         .sort((a, b) => parseLocalDate(a.date) - parseLocalDate(b.date));
 
-      const testsCount = items.filter(i => i.category === "Test" || i.category === "Final Exam").length;
-      const projectsCount = items.filter(i => i.category === "Group Project" || i.category === "Assignment").length;
+      const testsCount = items.filter(i => !i.completed && (i.category === "Test" || i.category === "Final Exam")).length;
+      const projectsCount = items.filter(i => !i.completed && (i.category === "Group Project" || i.category === "Assignment")).length;
       const pendingSows = state.data.courses.filter(c => c.status === "pending").length;
 
       document.getElementById("kpiProgressText").textContent = `${completed}/${total}`;
@@ -1861,8 +987,8 @@
 
       if (!next) {
         nextEl.innerHTML = `
-          <div class="hero-next-title">All Caught Up!</div>
-          <div class="hero-next-meta">No upcoming uncompleted assessments remaining. Add new SOW items anytime.</div>
+          <div class="hero-next-title">${items.length ? "No upcoming deadlines." : "A fresh start."}</div>
+          <div class="hero-next-meta">${items.length ? "You can review past assessments or add new coursework." : "Add a course and your first assessment, or choose the optional UiTM sample."}</div>
         `;
         cdBoxes.innerHTML = "";
         return;
@@ -1878,7 +1004,7 @@
         </div>
         <div class="hero-next-title">${escapeHtml(next.title)}</div>
         <div class="hero-next-meta" style="margin-top:6px;">
-          <span>${escapeHtml(next.week)} · ${escapeHtml(next.displayDate || next.date)}</span>
+          <span>${escapeHtml(weekForItem(next).label)} · ${escapeHtml(next.displayDate || next.date)}</span>
           ${next.notes ? `<span>• ${escapeHtml(next.notes)}</span>` : ""}
         </div>
       `;
@@ -1901,12 +1027,12 @@
       const courseRow = document.getElementById("courseFilterRow");
       const catRow = document.getElementById("categoryFilterRow");
 
-      let cHtml = `<button class="filter-pill ${state.courseFilter === "ALL" ? "active" : ""}" data-course-filter="ALL">All Courses</button>`;
+      let cHtml = `<button class="filter-pill ${state.courseFilter === "ALL" ? "active" : ""}" data-course-filter="ALL" aria-pressed="${state.courseFilter === "ALL"}">All courses</button>`;
       state.data.courses.forEach(c => {
         const hex = getAccentHex(c.accent);
         const active = state.courseFilter === c.code ? "active" : "";
         cHtml += `
-          <button class="filter-pill ${active}" data-course-filter="${escapeHtml(c.code)}">
+          <button class="filter-pill ${active}" data-course-filter="${escapeHtml(c.code)}" aria-pressed="${state.courseFilter===c.code}">
             <span class="color-dot" style="background:${hex};"></span>
             ${escapeHtml(c.code)}
           </button>`;
@@ -1915,7 +1041,7 @@
 
       const cats = ["ALL", "Test", "Group Project", "Practical/Lab", "Assignment", "Event", "Final Exam"];
       catRow.innerHTML = cats.map(cat => `
-        <button class="filter-pill ${state.categoryFilter === cat ? "active" : ""}" data-cat-filter="${cat}">
+        <button class="filter-pill ${state.categoryFilter === cat ? "active" : ""}" data-cat-filter="${cat}" aria-pressed="${state.categoryFilter===cat}">
           ${cat === "ALL" ? "All Categories" : cat}
         </button>
       `).join("");
@@ -1929,7 +1055,7 @@
       return `
         <div class="item-row ${item.completed ? "completed" : ""}" data-id="${escapeHtml(item.id)}">
           <div class="item-left">
-            <button class="check-btn ${item.completed ? "checked" : ""}" data-toggle-complete="${escapeHtml(item.id)}" aria-label="Toggle completed">
+            <button class="check-btn ${item.completed ? "checked" : ""}" data-toggle-complete="${escapeHtml(item.id)}" aria-label="${item.completed ? "Mark incomplete" : "Mark complete"}: ${escapeHtml(item.title)}" aria-pressed="${item.completed}">
               ${item.completed ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ""}
             </button>
             <div class="item-body">
@@ -1947,7 +1073,7 @@
             <div style="display:flex; align-items:center; gap:6px;">
               <span class="countdown-tag tabular ${cd.cls}">${cd.text}</span>
               <div class="item-actions">
-                <button class="icon-mini-btn" data-edit-item="${escapeHtml(item.id)}" title="Edit assessment">
+                <button class="icon-mini-btn" data-edit-item="${escapeHtml(item.id)}" title="Edit assessment" aria-label="Edit assessment: ${escapeHtml(item.title)}">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                 </button>
               </div>
@@ -1958,68 +1084,36 @@
     }
 
     function renderView() {
-      const stage = document.getElementById("viewStage");
-      const items = getFilteredItems();
-
-      if (state.view === "weekly") {
-        renderWeeklyView(stage, items);
-      } else if (state.view === "chronological") {
-        renderChronologicalView(stage, items);
-      } else if (state.view === "split") {
-        renderSplitView(stage, items);
-      } else if (state.view === "courses") {
-        renderCoursesView(stage, items);
+      const stage=document.getElementById("viewStage"),items=getFilteredItems();
+      const labels={weekly:"Weekly planner",chronological:"Upcoming",split:"Assessments",courses:"Courses"};
+      document.getElementById("viewHeading").textContent=labels[state.view];
+      document.getElementById("viewCount").textContent=state.view==="courses" ? state.data.courses.length+" courses" : items.length+" assessment"+(items.length===1?"":"s");
+      stage.setAttribute("aria-labelledby","tab-"+state.view);
+      if(!state.data.courses.length){
+        stage.innerHTML=`<section class="glass empty-state stagger-in"><strong>Make this semester yours.</strong><p>Choose your courses and deadlines, or start with an optional sample timetable. Your completion history stays in your own workspace.</p><div class="empty-state-actions"><button class="btn btn-primary" type="button" data-start-course>Add a course</button><button class="btn" type="button" data-open-settings>Explore starter template</button></div></section>`;
+        return;
       }
+      if(state.view==="weekly")renderWeeklyView(stage,items);
+      else if(state.view==="chronological")renderChronologicalView(stage,items);
+      else if(state.view==="split")renderSplitView(stage,items);
+      else if(state.view==="courses")renderCoursesView(stage,items);
     }
 
-    function renderWeeklyView(stage, items) {
-      const today = getStartOfToday();
-      let html = "";
-      let delay = 0;
-
-      SEMESTER_WEEKS.forEach(wk => {
-        const wkItems = items
-          .filter(i => i.week === wk.key)
-          .sort((a, b) => parseLocalDate(a.date) - parseLocalDate(b.date));
-
-        const start = parseLocalDate(wk.start);
-        const end = parseLocalDate(wk.end);
-        const isCurrent = today >= start && today <= end;
-
-        if (wk.isBreak) {
-          html += `
-            <div class="glass break-banner stagger-in" style="animation-delay:${delay}ms;">
-              <div class="week-title-wrap">
-                <span class="week-title">${wk.label}</span>
-                <span class="week-range tabular">${wk.range}</span>
-                ${isCurrent ? `<span class="current-week-badge">Current Week</span>` : ""}
-              </div>
-              <span style="font-size:0.8rem; color:var(--text-muted);">Academic Break</span>
-            </div>`;
-          delay += 30;
-          return;
+    function renderWeeklyView(stage,items){
+      const today=isoLocal(getStartOfToday());
+      let html="",delay=0;
+      getWeeksForView(items).forEach(wk=>{
+        const wkItems=wk.items.sort((a,b)=>a.date.localeCompare(b.date));
+        const isCurrent=today>=wk.start&&today<=wk.end;
+        if(wk.isBreak&&!wkItems.length){
+          html+=`<div class="glass break-banner stagger-in" style="animation-delay:${Math.min(delay,150)}ms"><div class="week-title-wrap"><span class="week-title">${escapeHtml(wk.label)}</span><span class="week-range tabular">${escapeHtml(wk.range)}</span>${isCurrent?'<span class="current-week-badge">Current week</span>':""}</div><span class="week-range">Academic break</span></div>`;
+          delay+=20;return;
         }
-
-        if (wkItems.length === 0 && !isCurrent) return;
-
-        html += `
-          <div class="glass glass-interactive week-card ${isCurrent ? "is-current-week" : ""} stagger-in" style="animation-delay:${delay}ms;">
-            <div class="week-header">
-              <div class="week-title-wrap">
-                <h3 class="week-title">${wk.label}</h3>
-                <span class="week-range tabular">${wk.range}</span>
-                ${isCurrent ? `<span class="current-week-badge">Current Week</span>` : ""}
-              </div>
-              <span style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">${wkItems.length} item${wkItems.length === 1 ? "" : "s"}</span>
-            </div>
-            <div class="item-list">
-              ${wkItems.length ? wkItems.map(renderItemRow).join("") : `<div style="font-size:0.84rem; color:var(--text-muted); padding:6px 0;">No assessments scheduled for this week under current filters.</div>`}
-            </div>
-          </div>`;
-        delay += 35;
+        if(!wkItems.length&&!isCurrent)return;
+        html+=`<section class="glass week-card ${isCurrent?"is-current-week":""} stagger-in" style="animation-delay:${Math.min(delay,150)}ms"><header class="week-header"><div class="week-title-wrap"><h3 class="week-title">${escapeHtml(wk.label)}</h3><span class="week-range tabular">${escapeHtml(wk.range)}</span>${isCurrent?'<span class="current-week-badge">Current week</span>':""}</div><span class="week-range">${wkItems.length} item${wkItems.length===1?"":"s"}</span></header><div class="item-list">${wkItems.length?wkItems.map(renderItemRow).join(""):'<p class="week-range">Nothing scheduled for this week.</p>'}</div></section>`;
+        delay+=25;
       });
-
-      stage.innerHTML = html || `<div class="glass empty-state">No assessments match your current search or filters.</div>`;
+      stage.innerHTML=html||'<div class="glass empty-state">No assessments match your current search or filters.</div>';
     }
 
     function renderChronologicalView(stage, items) {
@@ -2042,7 +1136,7 @@
 
         <div class="glass glass-interactive week-card stagger-in" style="animation-delay:60ms;">
           <div class="week-header">
-            <h3 class="week-title">Final Examinations (Week 14 &amp; Exam Period)</h3>
+            <h3 class="week-title">Final examinations</h3>
             <span class="week-range tabular">${finals.length} exams</span>
           </div>
           <div class="item-list">
@@ -2052,7 +1146,7 @@
 
         <div class="glass stagger-in" style="animation-delay:120ms;">
           <button class="collapse-toggle" id="btnTogglePast">
-            <span>Completed &amp; Past Assessments (${pastOrDone.length})</span>
+            <span>Completed &amp; past assessments (${pastOrDone.length})</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="transform:rotate(${state.pastCollapsed ? "0deg" : "180deg"}); transition:transform 0.3s ease;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           ${!state.pastCollapsed ? `
@@ -2107,7 +1201,7 @@
     }
 
     function renderCoursesView(stage, items) {
-      const courses = state.data.courses.filter(c => state.courseFilter === "ALL" || c.code === state.courseFilter);
+      const courses = state.data.courses.filter(c => (state.courseFilter === "ALL" || c.code === state.courseFilter) && (!state.search || (c.code+" "+c.name+" "+c.lecturer).toLowerCase().includes(state.search.trim().toLowerCase()) || items.some(i=>i.course===c.code)));
 
       let html = `<div class="courses-grid">`;
       courses.forEach((course, idx) => {
@@ -2127,7 +1221,7 @@
         }).filter(s => s.val > 0);
 
         html += `
-          <div class="glass glass-interactive course-card ${isPending ? "pending" : ""} stagger-in" style="animation-delay:${idx * 35}ms;">
+          <div class="glass glass-interactive course-card ${isPending ? "pending" : ""} stagger-in" style="animation-delay:${Math.min(idx * 25,150)}ms;">
             <div class="course-head">
               <div>
                 <div style="display:flex; align-items:center; gap:8px;">
@@ -2166,46 +1260,59 @@
           </div>`;
       });
       html += `</div>`;
-      stage.innerHTML = html;
+      stage.innerHTML = courses.length?html:'<div class="glass empty-state">No courses match your current search.</div>';
     }
 
-    function attachGlassSheen() {
-      document.querySelectorAll(".glass-interactive").forEach(el => {
-        if (el.dataset.sheenBound) return;
-        el.dataset.sheenBound = "1";
-        el.addEventListener("mousemove", e => {
-          const rect = el.getBoundingClientRect();
-          el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-          el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-        });
-      });
-    }
+    function attachGlassSheen() { /* Transparent glass is reserved for navigation and chrome. */ }
 
     function updateNavPill() {
-      const nav = document.getElementById("viewSwitcher");
-      const activeBtn = nav.querySelector(".seg-btn.active");
-      const indicator = document.getElementById("navPillIndicator");
-      if (!activeBtn || !indicator) return;
-      indicator.style.width = `${activeBtn.offsetWidth}px`;
-      indicator.style.transform = `translateX(${activeBtn.offsetLeft - 5}px)`;
+      const nav=document.getElementById("viewSwitcher"), btn=nav.querySelector(".seg-btn.active"), indicator=document.getElementById("navPillIndicator");
+      if(!btn||!indicator)return;
+      indicator.style.width=btn.offsetWidth+"px";
+      indicator.style.height=btn.offsetHeight+"px";
+      indicator.style.transform="translate("+btn.offsetLeft+"px,"+btn.offsetTop+"px)";
     }
-
+    function updateSettingsForm(){
+      const term=state.data.semester||{};
+      document.getElementById("semesterName").value=term.name||"";
+      document.getElementById("semesterStart").value=term.start||"";
+      document.getElementById("semesterEnd").value=term.end||"";
+    }
     function openModal(id) {
-      document.getElementById(id).classList.add("open");
+      if(state.locked)return;
+      state.previousFocus=document.activeElement;
+      const overlay=document.getElementById(id);
+      if(!overlay)return;
+      if(id==="dataModal")updateSettingsForm();
+      overlay.classList.add("open");overlay.setAttribute("aria-hidden","false");
+      document.getElementById("workspaceBody").inert=true;
+      document.querySelector(".auth-state").inert=true;
+      const top=document.querySelector(".top-dock"); if(top)top.inert=true;
+      document.body.style.overflow="hidden";
+      requestAnimationFrame(()=>overlay.querySelector('input:not([type="hidden"]),select,button')?.focus());
     }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-      state.deleteArmedId = null;
-      state.resetArmed = false;
-      const resetBtn = document.getElementById("btnResetDefaults");
-      if (resetBtn) resetBtn.textContent = "Reset to Default UiTM 20264 Data";
+    function closeModal(id, restore=true) {
+      const overlay=document.getElementById(id);
+      if(!overlay)return;
+      overlay.classList.remove("open");overlay.setAttribute("aria-hidden","true");
+      state.deleteArmedId=null;state.resetArmed=false;
+      const resetBtn=document.getElementById("btnResetDefaults");
+      if(resetBtn)resetBtn.textContent="Start over with a blank workspace";
+      if(!document.querySelector(".modal-overlay.open")){
+        document.body.style.overflow="";
+        document.getElementById("workspaceBody").inert=state.locked;
+        const top=document.querySelector(".top-dock");if(top)top.inert=false;
+      document.querySelector(".auth-state").inert=false;
+        if(restore && !state.locked)state.previousFocus?.focus?.();
+      }
     }
+    function closeAllModals(){document.querySelectorAll(".modal-overlay.open").forEach(m=>closeModal(m.id,false));}
 
-    function populateWeekSelect(selectEl) {
-      selectEl.innerHTML = SEMESTER_WEEKS.filter(w => !w.isBreak)
-        .map(w => `<option value="${w.key}">${w.label} (${w.range})</option>`)
-        .join("");
+    function populateWeekSelect(selectEl, selected="Auto") {
+      const weeks=getTermWeeks().filter(w=>!w.isBreak);
+      let options='<option value="Auto">Automatic (by date)</option>'+weeks.map(w=>`<option value="${escapeHtml(w.key)}">${escapeHtml(w.label)} (${escapeHtml(w.range)})</option>`).join("");
+      if(selected!=="Auto"&&!weeks.some(w=>w.key===selected))options+=`<option value="${escapeHtml(selected)}">${escapeHtml(selected)} (existing label)</option>`;
+      selectEl.innerHTML=options;selectEl.value=selected;
     }
 
     function populateCourseSelect(selectEl, includeNewOption = false) {
@@ -2215,6 +1322,8 @@
     }
 
     function openAddOrEditItem(itemId = null) {
+      if(state.locked)return;
+      if(!state.data.courses.length){showToast("Add a course first.");openSowModal();return;}
       const form = document.getElementById("itemForm");
       form.reset();
       populateCourseSelect(document.getElementById("itemCourse"));
@@ -2233,7 +1342,7 @@
         document.getElementById("itemCourse").value = item.course;
         document.getElementById("itemCategory").value = item.category;
         document.getElementById("itemTitle").value = item.title;
-        document.getElementById("itemWeek").value = item.week;
+        populateWeekSelect(document.getElementById("itemWeek"),item.week||"Auto");
         document.getElementById("itemDate").value = item.date;
         document.getElementById("itemDisplayDate").value = item.displayDate || "";
         document.getElementById("itemWeightage").value = item.weightage || "";
@@ -2242,13 +1351,14 @@
       } else {
         document.getElementById("itemModalTitle").textContent = "Add Assessment";
         document.getElementById("itemId").value = "";
-        document.getElementById("itemDate").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("itemDate").value = isoLocal(getStartOfToday());
         delWrap.style.display = "none";
       }
       openModal("itemModal");
     }
 
     function openSowModal(preselectCourseCode = null, defaultTab = "course") {
+      if(state.locked)return;
       populateCourseSelect(document.getElementById("courseSelectExisting"), true);
       populateCourseSelect(document.getElementById("bulkCourseSelect"), false);
 
@@ -2266,6 +1376,7 @@
 
     function syncCourseFormFromSelect() {
       const val = document.getElementById("courseSelectExisting").value;
+      document.getElementById("btnDeleteCourse").hidden=val==="__NEW__";
       if (val === "__NEW__") {
         document.getElementById("courseCodeInput").value = "";
         document.getElementById("courseCodeInput").readOnly = false;
@@ -2285,20 +1396,20 @@
     }
 
     function switchSowTab(tab) {
+      if(tab==="bulk"&&!state.data.courses.length){showToast("Create a course before importing SOW items.");tab="course";}
       document.querySelectorAll("[data-sow-tab]").forEach(b => b.classList.toggle("active", b.dataset.sowTab === tab));
       document.getElementById("sowTabCourse").style.display = tab === "course" ? "block" : "none";
       document.getElementById("sowTabBulk").style.display = tab === "bulk" ? "block" : "none";
     }
 
     function createBulkRowHtml() {
-      const weekOpts = SEMESTER_WEEKS.filter(w => !w.isBreak)
-        .map(w => `<option value="${w.key}">${w.key}</option>`).join("");
+      const weekOpts = `<option value="Auto">Auto</option>` + getTermWeeks().filter(w=>!w.isBreak).map(w=>`<option value="${escapeHtml(w.key)}">${escapeHtml(w.key)}</option>`).join("");
       return `
         <div class="bulk-row">
-          <input type="text" class="form-control bulk-title" placeholder="Assessment title" />
-          <select class="form-control bulk-week">${weekOpts}</select>
-          <input type="date" class="form-control bulk-date" value="2026-12-18" />
-          <select class="form-control bulk-cat">
+          <input type="text" class="form-control bulk-title" aria-label="Assessment title" maxlength="300" placeholder="Assessment title" />
+          <select class="form-control bulk-week" aria-label="Week">${weekOpts}</select>
+          <input type="date" class="form-control bulk-date" aria-label="Date" value="${isoLocal(getStartOfToday())}" />
+          <select class="form-control bulk-cat" aria-label="Category">
             <option value="Test">Test</option>
             <option value="Group Project">Group Project</option>
             <option value="Practical/Lab">Practical/Lab</option>
@@ -2306,8 +1417,8 @@
             <option value="Event">Event</option>
             <option value="Final Exam">Final Exam</option>
           </select>
-          <input type="text" class="form-control bulk-weight" placeholder="20%" />
-          <button type="button" class="icon-mini-btn bulk-remove" title="Remove row">✕</button>
+          <input type="text" class="form-control bulk-weight" aria-label="Weightage" maxlength="100" placeholder="20%" />
+          <button type="button" class="icon-mini-btn bulk-remove" title="Remove row" aria-label="Remove row">✕</button>
         </div>
       `;
     }
@@ -2323,23 +1434,26 @@
         const html = document.documentElement;
         const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
         html.setAttribute("data-theme", next);
-        try { localStorage.setItem("uitm_sow_theme", next); } catch (e) {}
-        showToast(next === "dark" ? "Twilight Liquid Glass" : "Frosted Daylight Glass");
+        try { localStorage.setItem("sow_hub_theme_v3", next); } catch (e) {}
+        syncThemeButton();showToast(next === "dark" ? "Dark appearance" : "Light appearance");
       });
 
-      document.getElementById("viewSwitcher").addEventListener("click", e => {
-        const btn = e.target.closest(".seg-btn");
-        if (!btn) return;
-        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        state.view = btn.dataset.view;
-        updateNavPill();
-        renderView();
-        attachGlassSheen();
+      function selectView(btn){
+        if(!btn || state.locked)return;
+        document.querySelectorAll(".seg-btn").forEach(b=>{ const active=b===btn;b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active));b.tabIndex=active?0:-1; });
+        state.view=btn.dataset.view;updateNavPill();renderView();attachGlassSheen();
+      }
+      document.getElementById("viewSwitcher").addEventListener("click",e=>selectView(e.target.closest(".seg-btn")));
+      document.getElementById("viewSwitcher").addEventListener("keydown",e=>{
+        const keys=["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"];if(!keys.includes(e.key))return;
+        const tabs=[...document.querySelectorAll(".seg-btn")],active=tabs.findIndex(b=>b.classList.contains("active"));
+        const n=e.key==="Home"?0:e.key==="End"?tabs.length-1:(active+(e.key==="ArrowLeft"||e.key==="ArrowUp"?-1:1)+tabs.length)%tabs.length;
+        e.preventDefault();selectView(tabs[n]);tabs[n].focus();
       });
+      window.addEventListener("resize",updateNavPill,{passive:true});
+      if(typeof ResizeObserver==="function")new ResizeObserver(updateNavPill).observe(document.getElementById("viewSwitcher"));
 
-      window.addEventListener("resize", updateNavPill);
-
+      document.getElementById("btnClearFilters").addEventListener("click",()=>{state.courseFilter="ALL";state.categoryFilter="ALL";state.search="";document.getElementById("searchInput").value="";renderAll();});
       document.getElementById("searchInput").addEventListener("input", e => {
         state.search = e.target.value;
         renderView();
@@ -2365,6 +1479,9 @@
       });
 
       document.getElementById("viewStage").addEventListener("click", e => {
+        if(state.locked)return;
+        if(e.target.closest("[data-start-course]")){openSowModal();return;}
+        if(e.target.closest("[data-open-settings]")){openModal("dataModal");return;}
         const checkBtn = e.target.closest("[data-toggle-complete]");
         if (checkBtn) {
           const item = state.data.items.find(i => i.id === checkBtn.dataset.toggleComplete);
@@ -2394,6 +1511,7 @@
       document.getElementById("btnOpenAddItem").addEventListener("click", () => openAddOrEditItem(null));
       document.getElementById("btnOpenSowModal").addEventListener("click", () => openSowModal(null, "course"));
       document.getElementById("btnOpenDataModal").addEventListener("click", () => openModal("dataModal"));
+      document.getElementById("btnSemesterSettings").addEventListener("click", () => openModal("dataModal"));
 
       document.querySelectorAll("[data-close-modal]").forEach(btn => {
         btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
@@ -2405,11 +1523,11 @@
       });
 
       document.getElementById("itemForm").addEventListener("submit", e => {
-        e.preventDefault();
+        e.preventDefault();if(state.locked)return;
         const id = document.getElementById("itemId").value;
         const courseCode = document.getElementById("itemCourse").value;
         const payload = {
-          id: id || `item-${Date.now()}`,
+          id: id || makeId(),
           course: courseCode,
           category: document.getElementById("itemCategory").value,
           title: document.getElementById("itemTitle").value.trim(),
@@ -2421,6 +1539,8 @@
           completed: false
         };
 
+        if(!payload.title||!validDate(payload.date)||!state.data.courses.some(c=>c.code===payload.course)){showToast("Enter valid assessment details.");return;}
+        if(!id&&state.data.items.length>=1600){showToast("Assessment limit reached. Export your backup.");return;}
         if (id) {
           const idx = state.data.items.findIndex(i => i.id === id);
           if (idx !== -1) {
@@ -2442,7 +1562,7 @@
 
       document.getElementById("btnDeleteItem").addEventListener("click", () => {
         const id = document.getElementById("itemId").value;
-        if (!id) return;
+        if(state.locked||!id)return;
         const btn = document.getElementById("btnDeleteItem");
         if (state.deleteArmedId !== id) {
           state.deleteArmedId = id;
@@ -2462,7 +1582,7 @@
       document.getElementById("courseSelectExisting").addEventListener("change", syncCourseFormFromSelect);
 
       document.getElementById("courseForm").addEventListener("submit", e => {
-        e.preventDefault();
+        e.preventDefault();if(state.locked)return;
         const code = document.getElementById("courseCodeInput").value.trim();
         if (!code) return;
         const existing = state.data.courses.find(c => c.code.toLowerCase() === code.toLowerCase());
@@ -2474,6 +1594,7 @@
           status: document.getElementById("courseStatusInput").value
         };
 
+        if(!existing&&state.data.courses.length>=120){showToast("Course limit reached.");return;}
         if (existing) {
           Object.assign(existing, updated);
           showToast(`Updated ${existing.code}`);
@@ -2488,7 +1609,15 @@
         renderAll();
       });
 
+      document.getElementById("btnDeleteCourse").addEventListener("click",()=>{
+        if(state.locked)return;const code=document.getElementById("courseSelectExisting").value,c=state.data.courses.find(c=>c.code===code);if(!c)return;
+        const count=state.data.items.filter(i=>i.course===code).length;
+        if(!confirm("Remove "+code+" and "+count+" related assessment"+(count===1?"":"s")+"?"))return;
+        state.data.courses=state.data.courses.filter(c=>c.code!==code);state.data.items=state.data.items.filter(i=>i.course!==code);
+        state.courseFilter="ALL";saveData();closeModal("sowModal");renderAll();showToast("Course removed");
+      });
       document.getElementById("btnAddBulkRow").addEventListener("click", () => {
+        if(document.querySelectorAll(".bulk-row").length>=100){showToast("Import up to 100 rows at a time.");return;}
         document.getElementById("bulkRowsContainer").insertAdjacentHTML("beforeend", createBulkRowHtml());
       });
 
@@ -2499,60 +1628,31 @@
       });
 
       document.getElementById("btnSaveBulkSow").addEventListener("click", () => {
-        const courseCode = document.getElementById("bulkCourseSelect").value;
-        let added = 0;
-
-        document.querySelectorAll("#bulkRowsContainer .bulk-row").forEach(row => {
-          const title = row.querySelector(".bulk-title").value.trim();
-          if (!title) return;
-          const date = row.querySelector(".bulk-date").value || "2026-12-18";
-          state.data.items.push({
-            id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            course: courseCode,
-            title,
-            week: row.querySelector(".bulk-week").value,
-            date,
-            displayDate: date,
-            category: row.querySelector(".bulk-cat").value,
-            weightage: row.querySelector(".bulk-weight").value.trim(),
-            notes: "",
-            completed: false
+        if(state.locked)return;
+        const courseCode=document.getElementById("bulkCourseSelect").value;
+        if(!state.data.courses.some(c=>c.code===courseCode)){showToast("Select a valid course.");return;}
+        const newItems=[];
+        const add=(title,week,date,category,weightage,notes)=>{
+          if(!title)return;
+          if(!validDate(date)||!CATEGORY_VALUES.includes(category)||title.length>300||weightage.length>100||notes.length>4000||week.length>100)throw Error("Check dates, categories and text lengths in the import.");
+          newItems.push({id:makeId(),course:courseCode,title,week:week||"Auto",date,displayDate:date,category,weightage,notes,completed:false});
+        };
+        try{
+          document.querySelectorAll("#bulkRowsContainer .bulk-row").forEach(row=>{
+            add(row.querySelector(".bulk-title").value.trim(),row.querySelector(".bulk-week").value,row.querySelector(".bulk-date").value,row.querySelector(".bulk-cat").value,row.querySelector(".bulk-weight").value.trim(),"");
           });
-          added++;
-        });
-
-        const pasted = document.getElementById("bulkQuickPaste").value.trim();
-        if (pasted) {
-          pasted.split("\n").forEach(line => {
-            const parts = line.split("|").map(s => s.trim());
-            if (!parts[0]) return;
-            const date = parts[2] || "2026-12-18";
-            state.data.items.push({
-              id: `item-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-              course: courseCode,
-              title: parts[0],
-              week: parts[1] || "Week 10",
-              date,
-              displayDate: date,
-              category: parts[3] || "Test",
-              weightage: parts[4] || "",
-              notes: parts[5] || "",
-              completed: false
-            });
-            added++;
+          const pasted=document.getElementById("bulkQuickPaste").value.trim();
+          if(pasted)pasted.split(/\r?\n/).forEach(line=>{
+            const p=line.split("|").map(v=>v.trim());
+            if(!p[0])return;
+            add(p[0],p[1]||"Auto",p[2]||"",p[3]||"Assignment",p[4]||"",p.slice(5).join(" | "));
           });
-        }
-
-        if (added > 0) {
-          const c = state.data.courses.find(c => c.code === courseCode);
-          if (c) c.status = "active";
-          saveData();
-          closeModal("sowModal");
-          renderAll();
-          showToast(`Imported ${added} SOW item${added > 1 ? "s" : ""} to ${courseCode}`);
-        } else {
-          showToast("Enter at least one assessment title to import");
-        }
+          if(!newItems.length){showToast("Enter at least one assessment.");return;}
+          if(newItems.length>100||state.data.items.length+newItems.length>1600)throw Error("Import limit reached — up to 100 items at a time.");
+          const next=cloneData(state.data);next.items.push(...newItems);const c=next.courses.find(c=>c.code===courseCode);c.status="active";
+          state.data=window.SOWSync?.validate?window.SOWSync.validate(next):validateWorkspace(next);
+          saveData();closeModal("sowModal");renderAll();showToast("Imported "+newItems.length+" assessment"+(newItems.length===1?"":"s")+".");
+        }catch(e){showToast(e.message||"Import failed");}
       });
 
       document.getElementById("btnExportJson").addEventListener("click", () => {
@@ -2560,63 +1660,99 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "uitm-20264-sow-backup.json";
+        a.download = "sow-hub-backup-"+isoLocal(getStartOfToday())+".json";
         a.click();
-        URL.revokeObjectURL(url);
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
         showToast("Backup downloaded");
       });
 
-      document.getElementById("importJsonInput").addEventListener("change", e => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (Array.isArray(parsed.courses) && Array.isArray(parsed.items)) {
-              state.data = parsed;
-              saveData();
-              closeModal("dataModal");
-              renderAll();
-              showToast("Schedule imported successfully");
-            } else {
-              showToast("Invalid backup file format");
-            }
-          } catch {
-            showToast("Could not read JSON file");
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = "";
+      const applyReplace=(next,reason)=>{
+        state.data=window.SOWSync?.validate?window.SOWSync.validate(next):validateWorkspace(next);
+        state.courseFilter="ALL";state.categoryFilter="ALL";state.search="";
+        document.getElementById("searchInput").value="";
+        saveData();closeAllModals();renderAll();showToast(reason);
+      };
+      function confirmReplace(label){
+        const cloud=window.SOWSync?.mode==="account"?"private Google workspace":"guest workspace on this browser";
+        return confirm(label+" This replaces the current "+cloud+". Export a backup first if you need to keep it.");
+      }
+      document.getElementById("importJsonInput").addEventListener("change",async e=>{
+        const file=e.target.files?.[0];e.target.value="";if(!file||state.locked)return;
+        if(file.size>500000){showToast("Backup is larger than 500 KB.");return;}
+        try{
+          const parsed=JSON.parse(await file.text());
+          const checked=window.SOWSync?.validate ? window.SOWSync.validate(parsed):validateWorkspace(parsed);
+          if(!state.locked&&confirmReplace("Import this backup?"))applyReplace(checked,"Workspace imported.");
+        }catch(e){showToast("Invalid backup: "+(e.message||"could not read file"));}
       });
-
-      document.getElementById("btnResetDefaults").addEventListener("click", () => {
-        const btn = document.getElementById("btnResetDefaults");
-        if (!state.resetArmed) {
-          state.resetArmed = true;
-          btn.textContent = "Click again to confirm reset";
-          return;
-        }
-        state.data = JSON.parse(JSON.stringify(DEFAULT_DATA));
-        saveData();
-        closeModal("dataModal");
-        renderAll();
-        showToast("Reset to default UiTM 20264 schedule");
+      document.getElementById("btnResetDefaults").addEventListener("click",()=>{
+        if(state.locked||!confirmReplace("Start with a blank workspace?"))return;
+        applyReplace(newWorkspace(),"Blank workspace ready.");
+      });
+      document.getElementById("btnLoadTemplate").addEventListener("click",()=>{
+        if(state.locked||!confirmReplace("Load the optional UiTM sample?"))return;
+        applyReplace(cloneData(STARTER_DATA),"Sample timetable loaded. Verify dates before use.");
+      });
+      document.getElementById("btnImportLegacy").addEventListener("click",()=>{
+        if(state.locked)return;
+        try{
+          const raw=localStorage.getItem(LEGACY_STORAGE_KEY);
+          if(!raw){showToast("No older data on this site. Export a backup from your former SOW Hub.");return;}
+          const parsed=JSON.parse(raw);
+          if(!parsed.semester)parsed.semester=cloneData(STARTER_DATA.semester);
+          const checked=window.SOWSync?.validate ? window.SOWSync.validate(parsed):validateWorkspace(parsed);
+          if(confirmReplace("Copy older browser data?"))applyReplace(checked,"Older data copied. Original backup retained.");
+        }catch{showToast("Older workspace could not be read.");}
+      });
+      document.getElementById("semesterForm").addEventListener("submit",e=>{
+        e.preventDefault();if(state.locked)return;
+        const name=document.getElementById("semesterName").value.trim(),start=document.getElementById("semesterStart").value,end=document.getElementById("semesterEnd").value;
+        if(!name||!validDate(start)||!validDate(end)||end<start||(new Date(end)-new Date(start))/86400000>366){showToast("Choose valid semester dates (maximum one year).");return;}
+        state.data.semester={name,start,end};saveData();closeModal("dataModal");renderAll();showToast("Semester updated.");
+      });
+      document.getElementById("btnClearSemester").addEventListener("click",()=>{
+        if(state.locked)return;delete state.data.semester;saveData();closeModal("dataModal");renderAll();showToast("Using calendar weeks.");
+      });
+      document.addEventListener("keydown",e=>{
+        const modal=document.querySelector(".modal-overlay.open");if(!modal)return;
+        if(e.key==="Escape"){e.preventDefault();closeModal(modal.id);return;}
+        if(e.key!=="Tab")return;
+        const focusable=[...modal.querySelectorAll('button:not([disabled]),input:not([type=hidden]):not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href]')].filter(el=>!el.hidden&&el.getClientRects().length);
+        if(!focusable.length)return;
+        if(e.shiftKey&&document.activeElement===focusable[0]){e.preventDefault();focusable.at(-1).focus();}
+        else if(!e.shiftKey&&document.activeElement===focusable.at(-1)){e.preventDefault();focusable[0].focus();}
       });
     }
 
-    (function init() {
-      try {
-        const savedTheme = localStorage.getItem("uitm_sow_theme");
-        if (savedTheme === "light" || savedTheme === "dark") {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-        }
-      } catch (e) {}
-      bindEvents();
+    function makeId(){return typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():"item-"+Date.now()+"-"+Math.random().toString(36).slice(2);}
+    function syncThemeButton(){
+      const isDark=document.documentElement.dataset.theme==="dark";
+      document.getElementById("btnToggleTheme").setAttribute("aria-pressed",String(isDark));
+      document.querySelector('meta[name="theme-color"][media]')?.setAttribute("content",isDark?"#111820":"#f4f4f7");
+    }
+    function replaceData(next){
+      closeAllModals();state.data=window.SOWSync?.validate ? window.SOWSync.validate(next):validateWorkspace(next);
+      state.courseFilter="ALL";state.categoryFilter="ALL";state.search="";
+      document.getElementById("searchInput").value="";
       renderAll();
-      requestAnimationFrame(updateNavPill);
-      setInterval(renderHeroAndKpis, 60000);
+    }
+    function setLocked(locked){
+      state.locked=!!locked;
+      if(state.locked)closeAllModals();
+      const shell=document.getElementById("workspaceBody");
+      shell.classList.toggle("locked-shell",state.locked);shell.inert=state.locked;
+      for(const id of ["btnOpenAddItem","btnOpenSowModal","btnOpenDataModal"])document.getElementById(id).disabled=state.locked;
+    }
+    window.SOWHub=Object.freeze({getData:()=>state.data,replaceData,loadGuest:loadData,saveGuest,newWorkspace,setLocked,notify:showToast});
+    (function init(){
+      try{
+        const saved=localStorage.getItem("sow_hub_theme_v3");
+        const theme=saved==="dark"||saved==="light"?saved:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+        document.documentElement.dataset.theme=theme;
+      }catch{}
+      syncThemeButton();bindEvents();renderAll();requestAnimationFrame(updateNavPill);setInterval(()=>{if(!state.locked)renderHeroAndKpis();},60000);
     })();
   </script>
+  <script type="module" src="./auth-sync.js"></script>
 </body>
 </html>
